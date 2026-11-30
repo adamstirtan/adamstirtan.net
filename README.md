@@ -23,8 +23,8 @@ C# Azure Functions API backed by Airtable, hosted on Azure Static Web Apps.
 Prerequisites: Node.js >= 22, pnpm 10, .NET 10 SDK.
 
 ```sh
-git clone git@github.com:dotexedotdev/website.git
-cd website
+git clone git@github.com:adamstirtan/adamstirtan.net.git
+cd adamstirtan.net
 
 # Frontend — serves on http://127.0.0.1:5173, proxies /api to the Functions host
 pnpm --dir src/app install
