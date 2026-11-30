@@ -18,6 +18,13 @@ export const techLogos = {
   Vue: 'vue.svg',
   Airtable: 'logo-airtable.svg',
   Flutter: 'flutter.svg',
+  JavaScript: 'javascript.svg',
+  WebGL: 'webgl.svg',
+  'Three.js': 'threejs.svg',
+  'p5.js': 'p5js.svg',
+  Java: 'java.svg',
+  Canvas: 'canvas.svg',
+  'Web Audio': 'webaudio.svg',
 } as const
 
 export type Technology = keyof typeof techLogos
