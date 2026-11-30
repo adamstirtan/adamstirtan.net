@@ -17,7 +17,7 @@ import { RouterLink } from 'vue-router'
         <div class="hero-portrait">
           <img src="/adam-photo.png" alt="Adam Stirtan" width="516" height="1058" fetchpriority="high" />
         </div>
-        <figcaption class="eyebrow">Adam Stirtan / Founder, Adam.exe</figcaption>
+        <figcaption class="eyebrow">Adam Stirtan / Software engineer and consultant</figcaption>
       </figure>
     </div>
   </section>

@@ -26,10 +26,10 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
       <div>
         <p class="eyebrow">Portfolio / Selected work</p>
         <h1 id="portfolio-title">Less chasing.<br />More getting done.</h1>
-        <p class="lede">See how Adam.exe helps small teams replace manual work, connect their tools, and build what&rsquo;s missing.</p>
+        <p class="lede">See how I help small teams replace manual work, connect their tools, and build what&rsquo;s missing.</p>
       </div>
       <div class="capabilities glass-panel">
-        <h2 class="eyebrow">What Adam.exe does</h2>
+        <h2 class="eyebrow">What I do</h2>
         <ul class="capability-grid" role="list">
           <li v-for="capability in capabilities" :key="capability.name">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
