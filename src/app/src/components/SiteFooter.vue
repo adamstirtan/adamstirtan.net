@@ -20,11 +20,6 @@ import { RouterLink } from 'vue-router'
           <RouterLink to="/blog">Blog</RouterLink>
           <RouterLink to="/contact">Contact</RouterLink>
         </nav>
-        <nav class="footer-col" aria-label="Work with me">
-          <h3>Work with me</h3>
-          <RouterLink to="/portfolio">Selected work</RouterLink>
-          <RouterLink to="/portfolio#integration-demo">Try the integrations demo</RouterLink>
-        </nav>
         <div class="footer-col">
           <h3>Get in touch</h3>
           <p><a href="tel:+13657781337">(365) 778-1337</a></p>

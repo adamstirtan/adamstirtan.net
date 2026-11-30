@@ -512,7 +512,7 @@ section[id] { scroll-margin-top: 84px; }
 .footer-logo .logo-mark { font-size: 2rem; }
 .footer-grid {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+  grid-template-columns: 2.2fr 1fr 1.2fr;
   gap: 40px;
 }
 .footer-col h3 {
