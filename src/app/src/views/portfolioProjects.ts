@@ -94,13 +94,11 @@ export const portfolioProjects: readonly Project[] = [
     tone: 'amber',
     synopsis: 'A simple always-on music player for quick on/off control during taekwondo drills.',
     description: 'I built DojoBeats for Jack’s taekwondo gym. It is meant to live on a dedicated iPad, with simple controls so music can be started or stopped quickly between drills without hunting through a general-purpose music app.',
+    technologies: ['Vue', 'Azure'],
     media: {
-      kind: 'mockup',
-      title: 'Gym music controls',
-      rows: [
-        { label: 'Music', status: 'Ready' },
-        { label: 'Controls', status: 'Big tap targets' },
-        { label: 'Device', status: 'Dedicated iPad' },
+      kind: 'screenshots',
+      images: [
+        { src: '/assets/dojobeats-player.jpg', title: 'DojoBeats player', width: 1601, height: 1011 },
       ],
     },
     url: 'https://dojobeats.adamstirtan.net',
