@@ -4,7 +4,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.Functions.Worker;
 
-namespace Dotexe.Api;
+namespace AdamStirtan.Api;
 
 /// <summary>
 /// Single catch-all entry point, mirroring the Norgard API's dispatch shape.

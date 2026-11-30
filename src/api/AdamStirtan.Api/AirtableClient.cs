@@ -4,7 +4,7 @@ using System.Net.Http.Json;
 using System.Text.Json.Nodes;
 using Microsoft.Extensions.Configuration;
 
-namespace Dotexe.Api;
+namespace AdamStirtan.Api;
 
 /// <summary>
 /// Minimal Airtable client: creates lead records and lists blog posts via the

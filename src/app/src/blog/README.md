@@ -61,7 +61,7 @@ report rather than shipping a mismatched or placeholder image.
   Excerpt, Body, Image, Sources, Status (single select: Draft/Published).
 - **API** — `GET /api/blog` (published summaries, newest first) and
   `GET /api/blog/{slug}` (one full article). Implemented in
-  `src/api/Dotexe.Api/BlogService.cs` + `ApiFunction.cs`, reading the
+  `src/api/AdamStirtan.Api/BlogService.cs` + `ApiFunction.cs`, reading the
   table through `AirtableClient.ListPostsAsync`. Results are cached in
   memory for 30 minutes to protect the Airtable Free plan's 1,000
   calls/month quota (shared with the lead flow); if a refresh fails, the

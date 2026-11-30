@@ -1,7 +1,7 @@
-# dotexe.dev — .EXE website
+# adamstirtan.net
 
-The website for Adam Stirtan's IT consulting business, **.EXE** — custom
-software, automation, and integrations for small businesses.
+Adam Stirtan's personal site and IT consulting home: custom software,
+automation, and integrations for small businesses.
 
 Built the same way as the Norgard Restoration app: a Vue frontend with a
 C# Azure Functions API backed by Airtable, hosted on Azure Static Web Apps.
@@ -11,10 +11,10 @@ C# Azure Functions API backed by Airtable, hosted on Azure Static Web Apps.
 - **Frontend:** Vue 3 + Vite + TypeScript (`src/app/`, pnpm, Node >= 22).
   Single-page site — no router, no CRM, no auth. The contact form posts to
   the API below.
-- **API:** C# .NET 10 isolated Azure Functions (`src/api/Dotexe.Api/`).
+- **API:** C# .NET 10 isolated Azure Functions (`src/api/AdamStirtan.Api/`).
   Two routes: `GET /api/health` and `POST /api/leads` (anonymous). A lead
   submission is validated and written to Airtable.
-- **Data:** Airtable — one table, `Leads`, in the .EXE base (see below).
+- **Data:** Airtable — one table, `Leads`, in the internal Airtable base (see below).
 - **Hosting:** Azure Static Web Apps. Deploy runs from
   `.github/workflows/cicd.yml` (build job, then deploy on push to `main`).
 
@@ -31,9 +31,9 @@ pnpm --dir src/app install
 pnpm --dir src/app dev
 
 # API — from a second terminal, with Azure Functions Core Tools installed
-cp src/api/Dotexe.Api/local.settings.example.json src/api/Dotexe.Api/local.settings.json
+cp src/api/AdamStirtan.Api/local.settings.example.json src/api/AdamStirtan.Api/local.settings.json
 # fill in AIRTABLE_API_KEY in local.settings.json (see Airtable below)
-cd src/api/Dotexe.Api && func start
+cd src/api/AdamStirtan.Api && func start
 ```
 
 Without the API running, the site still renders — only the contact form
@@ -41,7 +41,7 @@ fails (it shows an error state and the phone/email fallback).
 
 ## Airtable — what the API needs
 
-Adam created the base for .EXE leads:
+Adam created the base for website leads:
 
 - **Base ID:** `appE2GISppe10HTic`
 - **Table:** `Leads`
@@ -64,7 +64,7 @@ Personal access tokens), scoped to base `appE2GISppe10HTic`.
 
 Where the values go — never in the repo:
 
-- **Locally:** `src/api/Dotexe.Api/local.settings.json` (copy the
+- **Locally:** `src/api/AdamStirtan.Api/local.settings.json` (copy the
   `.example.json` file). `local.settings.json` is gitignored.
   - `AIRTABLE_API_KEY` — the token (fill in)
   - `AIRTABLE_BASE_ID` — `appE2GISppe10HTic` (already in the example file)
@@ -73,14 +73,13 @@ Where the values go — never in the repo:
 
 ## Deploy
 
-1. Create the Static Web App (Free tier) in Azure and add its deployment
-   token as the GitHub secret `AZURE_STATIC_WEB_APPS_API_TOKEN`.
-2. Add the three `AIRTABLE_*` settings above to the SWA's Application
+1. Use the Static Web App that already serves `adamstirtan.net`. Add its
+   deployment token as the GitHub secret
+   `AZURE_STATIC_WEB_APPS_API_TOKEN` in `adamstirtan/adamstirtan.net`.
+2. Add the three `AIRTABLE_*` settings above to that SWA's Application
    Settings.
-3. Push to `main` — the workflow builds the frontend and API and deploys.
-4. Custom domain: point `www.dotexe.dev` at the SWA hostname with a CNAME
-   at Porkbun (the domain registrar), then enforce HTTPS in the SWA once
-   the certificate provisions.
+3. Push to `main` — the workflow builds the frontend and API and deploys
+   to that same SWA. No DNS change is needed for `adamstirtan.net`.
 
 ## Notes
 

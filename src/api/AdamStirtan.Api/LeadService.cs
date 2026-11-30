@@ -1,6 +1,6 @@
 using System.Text.Json.Nodes;
 
-namespace Dotexe.Api;
+namespace AdamStirtan.Api;
 
 /// <summary>
 /// Validates a contact-form submission and stores it as a lead in Airtable.

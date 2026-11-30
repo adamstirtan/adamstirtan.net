@@ -38,7 +38,7 @@ jobs:
 
       - name: Publish Functions API
         run: >-
-          dotnet publish src/api/Dotexe.Api/Dotexe.Api.csproj
+          dotnet publish src/api/AdamStirtan.Api/AdamStirtan.Api.csproj
           --configuration Release --runtime win-x64 --self-contained false
           --output artifacts/api
 

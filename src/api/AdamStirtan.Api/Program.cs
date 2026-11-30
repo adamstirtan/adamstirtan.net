@@ -1,4 +1,4 @@
-using Dotexe.Api;
+using AdamStirtan.Api;
 using Microsoft.Azure.Functions.Worker.Builder;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;

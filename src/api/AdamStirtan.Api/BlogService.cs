@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
 
-namespace Dotexe.Api;
+namespace AdamStirtan.Api;
 
 /// <summary>
 /// Blog posts, read from the Airtable Posts table and cached in memory.
