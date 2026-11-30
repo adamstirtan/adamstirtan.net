@@ -59,7 +59,7 @@ async function submit(): Promise<void> {
         <input id="name" v-model="form.name" type="text" autocomplete="name" required />
       </div>
       <div class="field">
-        <label for="business">Business</label>
+        <label for="business">Company or team <span class="optional">(optional)</span></label>
         <input id="business" v-model="form.business" type="text" autocomplete="organization" />
       </div>
       <div class="field">
@@ -71,7 +71,7 @@ async function submit(): Promise<void> {
         <input id="phone" v-model="form.phone" type="tel" autocomplete="tel" />
       </div>
       <div class="field">
-        <label for="message">What&rsquo;s eating your time or budget?</label>
+        <label for="message">What are you trying to build or fix?</label>
         <textarea
           id="message"
           v-model="form.message"
@@ -81,14 +81,14 @@ async function submit(): Promise<void> {
         ></textarea>
       </div>
       <button class="btn btn-primary" type="submit" :disabled="sending">
-        {{ sending ? 'Sending…' : 'Request a free call' }}
+        {{ sending ? 'Sending…' : 'Send message' }}
       </button>
       <p class="form-note">No obligation, no sales pitch. If I can&rsquo;t help, I&rsquo;ll say so.</p>
       <p v-if="error" class="form-error" role="alert">{{ error }}</p>
     </form>
 
     <p v-else class="sent-banner" role="status">
-      Thanks, I received your request. I&rsquo;ll email you to find a time for your free call.
+      Thanks, I received your message. I&rsquo;ll reply by email.
     </p>
   </div>
 </template>

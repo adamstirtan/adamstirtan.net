@@ -8,8 +8,8 @@ import ContactMap from '../components/ContactMap.vue'
     <div class="wrap contact-grid contact-page-grid">
       <div>
         <p class="eyebrow">Contact</p>
-        <h1>Let&rsquo;s talk about what&rsquo;s not working.</h1>
-        <p class="section-intro">Tell me what you need help with. I&rsquo;ll reply by email to find a time for a free call.</p>
+        <h1>Tell me what you&rsquo;re trying to build.</h1>
+        <p class="section-intro">A rough idea is fine. I&rsquo;ll reply by email and we can work out whether I&rsquo;m the right person for it.</p>
 
         <aside class="contact-direct glass-panel">
           <h2>Prefer to reach out directly?</h2>

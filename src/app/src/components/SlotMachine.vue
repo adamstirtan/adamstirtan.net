@@ -290,8 +290,8 @@ onUnmounted(() => {
         </div>
       </div>
       <p class="slot-cta">
-        Want your two systems connected?
-        <RouterLink to="/contact">Book a free call &rarr;</RouterLink>
+        Want two systems connected?
+        <RouterLink to="/contact">Talk to me &rarr;</RouterLink>
       </p>
     </div>
   </section>

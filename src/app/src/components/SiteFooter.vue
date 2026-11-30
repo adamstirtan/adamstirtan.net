@@ -10,8 +10,8 @@ import { RouterLink } from 'vue-router'
           <RouterLink class="logo footer-logo" to="/" aria-label="Adam Stirtan home"
             ><span class="logo-mark">Adam Stirtan</span></RouterLink
           >
-          <p class="muted">Software that works for your business.</p>
-          <p class="muted">Adam Stirtan&rsquo;s small, hands-on technology consultancy in Burlington, Ontario: custom software, automation, and integrations for small businesses.</p>
+          <p class="muted">Software that makes work simpler.</p>
+          <p class="muted">Adam Stirtan is a software engineer in Burlington, Ontario. This is his portfolio, writing, and a place to start a project with him.</p>
         </div>
         <nav class="footer-col" aria-label="Explore">
           <h3>Explore</h3>
@@ -20,17 +20,17 @@ import { RouterLink } from 'vue-router'
           <RouterLink to="/blog">Blog</RouterLink>
           <RouterLink to="/contact">Contact</RouterLink>
         </nav>
-        <nav class="footer-col" aria-label="Services">
-          <h3>Services</h3>
-          <RouterLink to="/portfolio">What I can help with</RouterLink>
-          <RouterLink to="/#integration-demo">Try the integrations demo</RouterLink>
+        <nav class="footer-col" aria-label="Work with me">
+          <h3>Work with me</h3>
+          <RouterLink to="/portfolio">Selected work</RouterLink>
+          <RouterLink to="/portfolio#integration-demo">Try the integrations demo</RouterLink>
         </nav>
         <div class="footer-col">
           <h3>Get in touch</h3>
           <p><a href="tel:+13657781337">(365) 778-1337</a></p>
           <p><a href="mailto:adamstirtan@gmail.com">adamstirtan@gmail.com</a></p>
           <p class="muted">Burlington, Ontario<br />Serving the GTA and beyond, in person and remote.</p>
-          <p><RouterLink class="btn btn-primary btn-small" to="/contact">Book a free call</RouterLink></p>
+          <p><RouterLink class="btn btn-primary btn-small" to="/contact">Start a project</RouterLink></p>
         </div>
       </div>
       <div class="footer-bottom">

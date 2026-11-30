@@ -6,10 +6,10 @@ import { RouterLink } from 'vue-router'
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <h1>Practical IT help for your small business.</h1>
-        <p class="lede">I&rsquo;m Adam Stirtan, an independent IT consultant in Burlington. I help small businesses choose the right tools, fix what isn&rsquo;t working, and build what&rsquo;s missing. You work directly with me.</p>
+        <h1>I build software that makes work simpler.</h1>
+        <p class="lede">I&rsquo;m Adam Stirtan, a software engineer in Burlington. I build custom tools, automations, and small systems for people whose off-the-shelf software almost fits.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">Book a free call</a>
+          <a class="btn btn-primary" href="#contact">Start a project</a>
           <RouterLink class="btn btn-ghost hero-portfolio-link" :to="{ name: 'portfolio' }">View portfolio <span aria-hidden="true">&rarr;</span></RouterLink>
         </div>
       </div>
@@ -17,7 +17,7 @@ import { RouterLink } from 'vue-router'
         <div class="hero-portrait">
           <img src="/adam-photo.png" alt="Adam Stirtan" width="516" height="1058" fetchpriority="high" />
         </div>
-        <figcaption class="eyebrow">Adam Stirtan / Software engineer and consultant</figcaption>
+        <figcaption class="eyebrow">Adam Stirtan / Software engineer</figcaption>
       </figure>
     </div>
   </section>

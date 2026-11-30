@@ -28,7 +28,7 @@ watch(() => props.slug, load)
           <img :src="post.image" :alt="`Illustrative image for: ${post.title}`" class="blog-hero-image" />
           <figcaption class="blog-hero-caption">Illustrative image</figcaption>
         </figure>
-        <p class="eyebrow">{{ formatDate(post.date) }}</p>
+        <p class="eyebrow">{{ formatDate(post.date) }} &middot; Adam Stirtan</p>
         <h1>{{ post.title }}</h1>
         <p class="lede">{{ post.excerpt }}</p>
         <div class="blog-body">

@@ -7,9 +7,9 @@ import TechLogos from './TechLogos.vue'
   <section class="section section-tint" id="about">
     <div class="wrap home-split meet-adam">
       <div>
-        <p class="eyebrow">Meet Adam</p>
-        <h2>15+ years of hands-on engineering experience.</h2>
-        <p class="section-intro">My background spans software development, cloud infrastructure, and automation. I work with clients in person across the GTA and remotely beyond it.</p>
+        <p class="eyebrow">About me</p>
+        <h2>I like hard problems and clean solutions.</h2>
+        <p class="section-intro">I have spent 15+ years building software, cloud systems, and automations. These days I take on select projects where a practical tool can replace a pile of manual work.</p>
         <RouterLink class="section-more" :to="{ name: 'portfolio', hash: '#case-studies' }">See what I&rsquo;ve built <span aria-hidden="true">&rarr;</span></RouterLink>
       </div>
       <div>

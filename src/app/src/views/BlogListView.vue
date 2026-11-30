@@ -32,9 +32,9 @@ function goToPage(n: number): void {
 <template>
   <header class="section blog-index-intro">
     <div class="wrap">
-      <p class="eyebrow">Insights on local tech</p>
-      <h1>Blog</h1>
-      <p class="section-intro">Short reads on local tech and practical IT for small businesses.</p>
+      <p class="eyebrow">Writing</p>
+      <h1>Notes on software and local tech.</h1>
+      <p class="section-intro">Short notes from me on software, security, Halton tech, and the practical details behind the headlines.</p>
     </div>
   </header>
 

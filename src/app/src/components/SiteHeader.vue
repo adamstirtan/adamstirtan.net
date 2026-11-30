@@ -20,7 +20,7 @@ function closeNav(): void {
         <RouterLink to="/portfolio" @click="closeNav">Portfolio</RouterLink>
       </nav>
       <div class="header-actions">
-        <RouterLink class="btn btn-primary btn-small" to="/contact">Book a free call</RouterLink>
+        <RouterLink class="btn btn-primary btn-small" to="/contact">Start a project</RouterLink>
         <button
           class="nav-toggle"
           :aria-expanded="navOpen ? 'true' : 'false'"

@@ -3,7 +3,6 @@ import HeroSection from '../components/HeroSection.vue'
 import FeaturedProject from '../components/FeaturedProject.vue'
 import AboutSection from '../components/AboutSection.vue'
 import ContactSection from '../components/ContactSection.vue'
-import SlotMachine from '../components/SlotMachine.vue'
 </script>
 
 <template>
@@ -11,5 +10,4 @@ import SlotMachine from '../components/SlotMachine.vue'
   <AboutSection />
   <FeaturedProject />
   <ContactSection />
-  <SlotMachine />
 </template>
