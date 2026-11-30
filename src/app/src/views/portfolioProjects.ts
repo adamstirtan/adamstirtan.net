@@ -86,4 +86,23 @@ export const portfolioProjects: readonly Project[] = [
     },
     url: 'https://adamstirtan.github.io/photomosaic-nes/',
   },
+  {
+    name: 'DojoBeats',
+    anchor: 'dojobeats',
+    category: 'Side project / Taekwondo',
+    logo: 'M8 5v14l11-7z',
+    tone: 'amber',
+    synopsis: 'A simple always-on music player for quick on/off control during taekwondo drills.',
+    description: 'I built DojoBeats for Jack’s taekwondo gym. It is meant to live on a dedicated iPad, with simple controls so music can be started or stopped quickly between drills without hunting through a general-purpose music app.',
+    media: {
+      kind: 'mockup',
+      title: 'Gym music controls',
+      rows: [
+        { label: 'Music', status: 'Ready' },
+        { label: 'Controls', status: 'Big tap targets' },
+        { label: 'Device', status: 'Dedicated iPad' },
+      ],
+    },
+    url: 'https://dojobeats.adamstirtan.net',
+  },
 ]
