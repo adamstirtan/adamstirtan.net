@@ -28,7 +28,7 @@ import { RouterLink } from 'vue-router'
         <div class="footer-col">
           <h3>Get in touch</h3>
           <p><a href="tel:+13657781337">(365) 778-1337</a></p>
-          <p><a href="mailto:inbox@dotexe.dev">inbox@dotexe.dev</a></p>
+          <p><a href="mailto:adamstirtan@gmail.com">adamstirtan@gmail.com</a></p>
           <p class="muted">Burlington, Ontario<br />Serving the GTA and beyond, in person and remote.</p>
           <p><RouterLink class="btn btn-primary btn-small" to="/contact">Book a free call</RouterLink></p>
         </div>

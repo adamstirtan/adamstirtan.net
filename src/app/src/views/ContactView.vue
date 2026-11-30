@@ -14,7 +14,7 @@ import ContactMap from '../components/ContactMap.vue'
         <aside class="contact-direct glass-panel">
           <h2>Prefer to reach out directly?</h2>
           <p><a href="tel:+13657781337">(365) 778-1337</a></p>
-          <p><a href="mailto:inbox@dotexe.dev">inbox@dotexe.dev</a></p>
+          <p><a href="mailto:adamstirtan@gmail.com">adamstirtan@gmail.com</a></p>
           <p class="muted">Burlington, Ontario<br />Serving the GTA and beyond, in person and remote.</p>
         </aside>
       </div>

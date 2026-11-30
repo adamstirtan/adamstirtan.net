@@ -26,7 +26,7 @@ async function submit(): Promise<void> {
     const body = (await response.json().catch(() => ({}))) as { message?: string }
     if (!response.ok) {
       throw new Error(
-        body.message ?? 'The message could not be sent. Please try again or email inbox@dotexe.dev directly.',
+        body.message ?? 'The message could not be sent. Please try again or email adamstirtan@gmail.com directly.',
       )
     }
     sent.value = true
@@ -34,7 +34,7 @@ async function submit(): Promise<void> {
     error.value =
       e instanceof Error
         ? e.message
-        : 'The message could not be sent. Please try again or email inbox@dotexe.dev directly.'
+        : 'The message could not be sent. Please try again or email adamstirtan@gmail.com directly.'
   } finally {
     sending.value = false
   }
