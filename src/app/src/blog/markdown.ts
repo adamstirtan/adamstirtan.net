@@ -41,5 +41,21 @@ md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
 
 export function renderMarkdown(body: string | string[]): string {
   const markdown = Array.isArray(body) ? body.join('\n\n') : body
-  return md.render(markdown)
+  const embeds: string[] = []
+  const withTokens = markdown.replace(
+    /^\[demo(?::\s*([^\]]+))?\]\((https:\/\/adamstirtan\.github\.io\/[^\s)]+)\)\s*$/gim,
+    (_match, label: string | undefined, url: string) => {
+      const title = label?.trim() || 'Live demo'
+      const token = `@@DEMO_EMBED_${embeds.length}@@`
+      embeds.push(
+        `<figure class="demo-embed"><iframe src="${escapeHtml(url)}" title="${escapeHtml(title)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allowfullscreen></iframe><figcaption><span>${escapeHtml(title)}</span><a href="${escapeHtml(url)}" target="_blank" rel="noopener">Open full demo</a></figcaption></figure>`,
+      )
+      return token
+    },
+  )
+  let html = md.render(withTokens)
+  embeds.forEach((embed, i) => {
+    html = html.replace(`<p>@@DEMO_EMBED_${i}@@</p>`, embed)
+  })
+  return html
 }

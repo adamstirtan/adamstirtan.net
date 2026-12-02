@@ -823,6 +823,26 @@ section[id] { scroll-margin-top: 84px; }
 }
 .blog-body th { background: #eef1fb; }
 .blog-body hr { border: 0; border-top: 1px solid var(--line); margin: 2em 0; }
+.demo-embed { margin: 1.6em 0; }
+.demo-embed iframe {
+  display: block;
+  width: 100%;
+  height: min(70vh, 560px);
+  min-height: 420px;
+  border: 1px solid #26365e;
+  border-radius: 14px;
+  background: #0d1526;
+  box-shadow: 0 16px 36px rgba(13, 21, 38, 0.16);
+}
+.demo-embed figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+.demo-embed figcaption a { font-weight: 700; white-space: nowrap; }
 .code-terminal {
   margin: 1.5em 0;
   border-radius: 14px;

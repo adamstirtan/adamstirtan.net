@@ -17,6 +17,8 @@ The blog reads from Airtable, not from code. The source of truth is the
      Code fences may include a title, for example
      ` ```xml title="Directory.Build.props" `, and render as terminal
      panels on the article page. Raw HTML is escaped, not rendered.
+     A line containing only `[demo: Title](https://adamstirtan.github.io/...)`
+     embeds that GitHub Pages demo in an iframe with an open-full-demo link.
    - **Image** — the header image path, e.g. `/blog/my-article.jpg`
      (see below).
    - **Sources** — a JSON array of `{"label": "...", "url": "..."}` objects,
