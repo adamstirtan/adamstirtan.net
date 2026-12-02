@@ -1,17 +1,32 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { RouterLink } from 'vue-router'
 import { formatDate, type BlogPost } from '../blog/posts'
 import { fetchPost } from '../blog/api'
+import { renderMarkdown } from '../blog/markdown'
 
 const props = defineProps<{ slug: string }>()
 const post = ref<BlogPost | null>(null)
 const loaded = ref(false)
+const renderedBody = computed(() => (post.value ? renderMarkdown(post.value.body) : ''))
 
 async function load(): Promise<void> {
   loaded.value = false
   post.value = (await fetchPost(props.slug)) ?? null
   loaded.value = true
+}
+
+async function copyCode(event: MouseEvent): Promise<void> {
+  const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-copy-code]')
+  if (!button) return
+  const code = button.closest('.code-terminal')?.querySelector('code')?.textContent ?? ''
+  if (!code) return
+  await navigator.clipboard.writeText(code)
+  const original = button.textContent
+  button.textContent = 'Copied'
+  window.setTimeout(() => {
+    button.textContent = original
+  }, 1600)
 }
 
 onMounted(load)
@@ -31,10 +46,8 @@ watch(() => props.slug, load)
         <p class="eyebrow">{{ formatDate(post.date) }} &middot; Adam Stirtan</p>
         <h1>{{ post.title }}</h1>
         <p class="lede">{{ post.excerpt }}</p>
-        <div class="blog-body">
-          <!-- eslint-disable-next-line vue/no-v-html -->
-          <p v-for="(para, i) in post.body" :key="i" v-html="para"></p>
-        </div>
+        <!-- eslint-disable-next-line vue/no-v-html -->
+        <div class="blog-body" @click="copyCode" v-html="renderedBody"></div>
         <aside v-if="post.sources && post.sources.length" class="blog-sources">
           <h2>Sources</h2>
           <ul>

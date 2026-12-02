@@ -12,8 +12,11 @@ The blog reads from Airtable, not from code. The source of truth is the
    - **Date** — the publish date (ISO, e.g. 2026-11-20).
    - **Excerpt** — one or two sentences; shown on the list page and under
      the title.
-   - **Body** — the article text, paragraphs separated by blank lines.
-     Paragraphs may contain simple HTML (links allowed); keep them short.
+   - **Body** — the article text in Markdown. Headings, lists, tables,
+     blockquotes, inline code, and fenced code blocks are supported.
+     Code fences may include a title, for example
+     ` ```xml title="Directory.Build.props" `, and render as terminal
+     panels on the article page. Raw HTML is escaped, not rendered.
    - **Image** — the header image path, e.g. `/blog/my-article.jpg`
      (see below).
    - **Sources** — a JSON array of `{"label": "...", "url": "..."}` objects,
