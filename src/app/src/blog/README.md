@@ -19,6 +19,9 @@ The blog reads from Airtable, not from code. The source of truth is the
      panels on the article page. Raw HTML is escaped, not rendered.
      A line containing only `[demo: Title](https://adamstirtan.github.io/...)`
      embeds that GitHub Pages demo in an iframe with an open-full-demo link.
+     In-article images use normal Markdown image syntax with descriptive alt
+     text; commit image files under `public/blog/` and reference them as
+     `/blog/<file>`. Use tables for sourced figures before making chart images.
    - **Image** — the header image path, e.g. `/blog/my-article.jpg`
      (see below).
    - **Sources** — a JSON array of `{"label": "...", "url": "..."}` objects,

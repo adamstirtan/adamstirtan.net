@@ -781,6 +781,14 @@ section[id] { scroll-margin-top: 84px; }
 .blog-post h1 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
 .blog-body { font-size: 1.08rem; line-height: 1.75; }
 .blog-body p { margin: 0 0 1.15em; }
+.blog-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.4em auto;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
 .blog-body h2 {
   font-size: 1.55rem;
   line-height: 1.25;
