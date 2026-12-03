@@ -105,7 +105,7 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
     <div class="wrap">
       <h2>Have a software job in mind?</h2>
       <p class="section-intro">I take on select projects. Tell me what you are trying to build, fix, or connect.</p>
-      <RouterLink class="btn btn-primary" to="/contact">Start a project</RouterLink>
+      <RouterLink class="btn btn-primary" to="/contact">Contact</RouterLink>
     </div>
   </section>
 

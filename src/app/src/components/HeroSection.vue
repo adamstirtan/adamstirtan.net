@@ -9,7 +9,7 @@ import { RouterLink } from 'vue-router'
         <h1>I build software that makes work simpler.</h1>
         <p class="lede">I&rsquo;m Adam Stirtan, a software engineer in Burlington. I build custom tools, automations, and small systems for people whose off-the-shelf software almost fits.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">Start a project</a>
+          <a class="btn btn-primary" href="#contact">Contact</a>
           <RouterLink class="btn btn-ghost hero-portfolio-link" :to="{ name: 'portfolio' }">View portfolio <span aria-hidden="true">&rarr;</span></RouterLink>
         </div>
       </div>

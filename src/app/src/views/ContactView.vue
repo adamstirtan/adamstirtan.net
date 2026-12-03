@@ -9,7 +9,7 @@ import ContactMap from '../components/ContactMap.vue'
       <div>
         <p class="eyebrow">Contact</p>
         <h1>Tell me what you&rsquo;re trying to build.</h1>
-        <p class="section-intro">A rough idea is fine. I&rsquo;ll reply by email and we can work out whether I&rsquo;m the right person for it.</p>
+        <p class="section-intro">Answer two quick questions and leave your email. I&rsquo;ll reply and we can work out whether I&rsquo;m the right person for it.</p>
 
         <aside class="contact-direct glass-panel">
           <h2>Prefer to reach out directly?</h2>

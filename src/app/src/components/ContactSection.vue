@@ -8,7 +8,7 @@ import ContactForm from './ContactForm.vue'
       <div>
         <p class="eyebrow">Work with me</p>
         <h2>Have a software job in mind?</h2>
-        <p class="section-intro">A few sentences are enough to start. Tell me what you are trying to build or fix, and I&rsquo;ll reply by email.</p>
+        <p class="section-intro">Answer two quick questions and leave your email. I&rsquo;ll reply by email.</p>
         <div class="contact-direct">
           <h3>Prefer to reach out directly?</h3>
           <p><a href="tel:+13657781337">(365) 778-1337</a></p>

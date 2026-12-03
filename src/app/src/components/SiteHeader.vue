@@ -18,9 +18,10 @@ function closeNav(): void {
       <nav class="site-nav" :class="{ open: navOpen }" aria-label="Main navigation">
         <RouterLink to="/" @click="closeNav">Home</RouterLink>
         <RouterLink to="/portfolio" @click="closeNav">Portfolio</RouterLink>
+        <RouterLink to="/blog" @click="closeNav">Blog</RouterLink>
       </nav>
       <div class="header-actions">
-        <RouterLink class="btn btn-primary btn-small" to="/contact">Start a project</RouterLink>
+        <RouterLink class="btn btn-primary btn-small" to="/contact">Contact</RouterLink>
         <button
           class="nav-toggle"
           :aria-expanded="navOpen ? 'true' : 'false'"
