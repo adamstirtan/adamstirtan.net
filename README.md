@@ -8,19 +8,20 @@ C# Azure Functions API backed by Airtable, hosted on Azure Static Web Apps.
 
 ## Stack
 
-- **Frontend:** Vue 3 + Vite + TypeScript (`src/app/`, pnpm, Node >= 22).
-  Single-page site — no router, no CRM, no auth. The contact form posts to
-  the API below.
+- **Frontend:** Vue 3 + Vue Router + Vite + TypeScript (`src/app/`, pnpm,
+  Node >= 22.12). Home, portfolio, contact, and blog routes; no CRM or
+  user auth. The contact form posts to the API below.
 - **API:** C# .NET 10 isolated Azure Functions (`src/api/AdamStirtan.Api/`).
-  Two routes: `GET /api/health` and `POST /api/leads` (anonymous). A lead
-  submission is validated and written to Airtable.
-- **Data:** Airtable — one table, `Leads`, in the internal Airtable base (see below).
+  Anonymous endpoints: `GET /api/health`, `POST /api/leads`, `GET /api/blog`,
+  and `GET /api/blog/{slug}`.
+- **Data:** Airtable — `Leads` for validated contact submissions and `Posts`
+  for [blog publishing](src/app/src/blog/README.md).
 - **Hosting:** Azure Static Web Apps. Deploy runs from
   `.github/workflows/cicd.yml` (build job, then deploy on push to `main`).
 
 ## Run it locally
 
-Prerequisites: Node.js >= 22, pnpm 10, .NET 10 SDK.
+Prerequisites: Node.js >= 22.12, pnpm 10.28.2, .NET 10 SDK. CI uses Node 24.
 
 ```sh
 git clone git@github.com:adamstirtan/adamstirtan.net.git
@@ -36,8 +37,8 @@ cp src/api/AdamStirtan.Api/local.settings.example.json src/api/AdamStirtan.Api/l
 cd src/api/AdamStirtan.Api && func start
 ```
 
-Without the API running, the site still renders — only the contact form
-fails (it shows an error state and the phone/email fallback).
+Without the API running, the blog uses bundled fallback posts and the
+contact form shows an error with a phone/email fallback.
 
 ## Airtable — what the API needs
 
@@ -59,7 +60,8 @@ Expected `Leads` table schema (the table is built separately):
 | Created | Created time | filled by Airtable, the API does not send it |
 
 The API also needs a **Personal Access Token** with `data.records:write`
-scope on this base. Create it in Airtable (account → Developer hub →
+for leads and `data.records:read` for blog posts on this base. Create it
+in Airtable (account → Developer hub →
 Personal access tokens), scoped to base `appE2GISppe10HTic`.
 
 Where the values go — never in the repo:
@@ -69,14 +71,15 @@ Where the values go — never in the repo:
   - `AIRTABLE_API_KEY` — the token (fill in)
   - `AIRTABLE_BASE_ID` — `appE2GISppe10HTic` (already in the example file)
   - `AIRTABLE_LEADS_TABLE` — `Leads`
-- **In Azure:** the Static Web App's Application Settings, same three names.
+  - `AIRTABLE_POSTS_TABLE` — `Posts` (the default)
+- **In Azure:** the Static Web App's Application Settings, same names.
 
 ## Deploy
 
 1. Use the Static Web App that already serves `adamstirtan.net`. Add its
    deployment token as the GitHub secret
    `AZURE_STATIC_WEB_APPS_API_TOKEN` in `adamstirtan/adamstirtan.net`.
-2. Add the three `AIRTABLE_*` settings above to that SWA's Application
+2. Add the `AIRTABLE_*` settings above to that SWA's Application
    Settings.
 3. Push to `main` — the workflow builds the frontend and API and deploys
    to that same SWA. No DNS change is needed for `adamstirtan.net`.
@@ -90,6 +93,5 @@ Where the values go — never in the repo:
 - Edit the expandable Portfolio entries in `src/app/src/views/portfolioProjects.ts`.
   Screenshots and captioned videos can be served from `src/app/public/assets/`.
   Keep fictional work labeled as a concept and list only confirmed technologies for real projects.
-- The earlier static single-page version of the site lives on `main`
-  (commit `93bbf8f`); this branch (`vue-rebuild`) replaces it with the Vue
-  app. The static files were the design and copy reference for the port.
+- The earlier static single-page version (commit `93bbf8f`) was the design
+  and copy reference for the Vue port.
