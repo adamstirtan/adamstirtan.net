@@ -30,7 +30,6 @@ let bullets: Bullet[] = []
 let particles: Particle[] = []
 let gunsUntil = 0
 let bigUntil = 0
-let pierceLeft = 0
 let nextShot = 0
 let message = ''
 let messageUntil = 0
@@ -91,7 +90,7 @@ function destroyBrick(b: Brick, canDrop = true) {
 }
 function applyPower(kind: PowerKind, now: number) {
   if (kind === 'guns') { gunsUntil = now + 8000; nextShot = 0 }
-  else if (kind === 'big') { bigUntil = now + 10000; pierceLeft = 3 }
+  else if (kind === 'big') bigUntil = now + 10000
   else {
     const alive = bricks.filter(b => b.alive)
     const count = Math.ceil(alive.length * 0.2)
@@ -201,8 +200,8 @@ function step(now: number) {
     if (!b.alive) continue
     if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w && ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
       destroyBrick(b)
-      if (now < bigUntil && pierceLeft > 0) {
-        pierceLeft--
+      if (now < bigUntil) {
+        // Big ball ploughs through blocks; only walls and paddle bounce it.
       } else {
         const overlapX = Math.min(ball.x + ball.r - b.x, b.x + b.w - (ball.x - ball.r))
         const overlapY = Math.min(ball.y + ball.r - b.y, b.y + b.h - (ball.y - ball.r))
