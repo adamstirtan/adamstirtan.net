@@ -292,7 +292,7 @@ onBeforeUnmount(() => {
 </template>
 
 <style scoped>
-.phone-game { position: absolute; inset: 0; z-index: 2; }
+.phone-game { position: absolute; inset: 0; z-index: 2; cursor: pointer; }
 .phone-game canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s ease; }
 .phone-game.playing canvas { opacity: 1; }
 .phone-game.playing { touch-action: none; cursor: none; }
