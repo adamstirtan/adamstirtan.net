@@ -14,8 +14,12 @@ const themes: SeasonalTheme[] = [
 // ?season=halloween previews a theme out of season.
 const theme = computed<SeasonalTheme | null>(() => {
   const preview = route.query.season
-  if (typeof preview === 'string' && themes.includes(preview as SeasonalTheme)) {
-    return preview as SeasonalTheme
+  if (typeof preview === 'string') {
+    // Accept spaces and underscores too: ?season=canada day works.
+    const normalized = preview.toLowerCase().trim().replace(/[\s_]+/g, '-')
+    if (themes.includes(normalized as SeasonalTheme)) {
+      return normalized as SeasonalTheme
+    }
   }
   return seasonalTheme()
 })
