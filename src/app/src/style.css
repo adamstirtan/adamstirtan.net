@@ -190,10 +190,11 @@ section[id] { scroll-margin-top: 84px; }
    Colours switch by event; see src/seasonal.ts for the calendar. */
 .nav-lights {
   --bulb-1: #ff6b6b; --bulb-2: #ffd681; --bulb-3: #8ef0c1; --bulb-4: #7cc7ff; --bulb-5: #ff8fab;
-  position: absolute; left: 0; right: 0; bottom: -15px; height: 18px; display: flex; justify-content: space-between; padding: 0 .4rem; pointer-events: none; z-index: 6;
+  /* Fixed 56px pitch at every window width; extra bulbs clip off the right. */
+  position: absolute; left: 0; right: 0; bottom: -15px; height: 18px; display: flex; justify-content: flex-start; gap: 48px; padding: 0 1rem; overflow: hidden; pointer-events: none; z-index: 6;
 }
 .nav-lights::before { content: ""; position: absolute; left: 0; right: 0; top: 1px; height: 2px; background: rgba(40, 48, 40, .38); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
-.nav-lights span { position: relative; width: 8px; height: 12px; margin-top: 2px; border-radius: 50% 50% 60% 60%; background: var(--bulb, #ffd681); box-shadow: 0 0 10px 2px color-mix(in srgb, var(--bulb, #ffd681) 75%, transparent); animation: nav-twinkle 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * .13s); }
+.nav-lights span { flex: none; position: relative; width: 8px; height: 12px; margin-top: 2px; border-radius: 50% 50% 60% 60%; background: var(--bulb, #ffd681); box-shadow: 0 0 10px 2px color-mix(in srgb, var(--bulb, #ffd681) 75%, transparent); animation: nav-twinkle 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * .13s); }
 .nav-lights span::before { content: ""; position: absolute; left: 50%; top: -3px; width: 3px; height: 4px; transform: translateX(-50%); border-radius: 1px; background: rgba(40, 48, 40, .65); }
 .nav-lights span:nth-child(5n+1) { --bulb: var(--bulb-1); }
 .nav-lights span:nth-child(5n+2) { --bulb: var(--bulb-2); }

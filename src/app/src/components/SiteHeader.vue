@@ -49,7 +49,7 @@ function closeNav(): void {
       </div>
     </div>
     <div v-if="theme" class="nav-lights" :class="`nav-lights--${theme}`" aria-hidden="true">
-      <span v-for="n in 28" :key="n" :style="`--i:${n}`"></span>
+      <span v-for="n in 64" :key="n" :style="`--i:${n}`"></span>
     </div>
   </header>
 </template>
