@@ -372,17 +372,17 @@ onBeforeUnmount(() => {
   transition: width 0.25s ease, height 0.25s ease, bottom 0.25s ease;
 }
 .paddle::before { content: ""; position: absolute; inset: -14px -8px; }
-.phone-game:not(.playing) .paddle { animation: handle-pulse 4.5s ease-in-out infinite; }
+.phone-game:not(.playing) .paddle { animation: handle-pulse 1.8s ease-in-out infinite; }
 @keyframes handle-pulse {
-  0%, 72%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); background: rgba(255, 255, 255, 0.85); }
-  82% { box-shadow: 0 0 14px 3px rgba(255, 255, 255, 0.55); background: #ffffff; }
+  0%, 55%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); background: rgba(255, 255, 255, 0.85); }
+  75% { box-shadow: 0 0 14px 3px rgba(255, 255, 255, 0.55); background: #ffffff; }
 }
 @media (prefers-reduced-motion: reduce) {
   .phone-game:not(.playing) .paddle { animation: none; }
 }
 .phone-game.playing .paddle { width: 24%; height: 8px; bottom: 10px; background: #fff; cursor: none; }
 
-.hint { position:absolute; left:50%; bottom:38px; transform:translateX(-50%) rotate(-3deg); white-space:nowrap; font-family:"Arial Black",Arial,sans-serif; font-style:italic; font-weight:900; font-size:15px; letter-spacing:.02em; padding:8px 14px; border:3px solid #171b3a; border-radius:10px; color:#171b3a; background:linear-gradient(180deg,#fff 0%,#ffe763 45%,#ff65cb 55%,#63fff2 100%); box-shadow:4px 4px 0 #ff65cb, -2px -2px 0 #63fff2; text-shadow:1px 1px 0 #fff; animation:hint-bob 1.6s ease-in-out infinite; }
+.hint { position:absolute; left:50%; bottom:38px; transform:translateX(-50%); white-space:nowrap; font-weight:800; font-size:14px; letter-spacing:.01em; padding:9px 16px; border-radius:999px; color:#fff; background:linear-gradient(120deg,#6366f1,#8b5cf6 45%,#06b6d4); background-size:200% 100%; box-shadow:0 6px 22px rgba(99,102,241,.55), inset 0 1px 0 rgba(255,255,255,.45); animation:hint-glow 2.2s ease-in-out infinite; }
 @keyframes hint-bob { 0%,100%{transform:translate(-50%,0) rotate(-3deg) scale(1)} 50%{transform:translate(-50%,-5px) rotate(-1deg) scale(1.05)} }
 .hud { position:absolute; top:38px; left:0; right:0; display:flex; justify-content:center; gap:8px; color:#fff; font-weight:900; font-size:20px; text-shadow:0 2px 8px rgba(0,0,0,.6); pointer-events:none; }
 .mult { color:#fbbf24; }
