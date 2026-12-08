@@ -261,6 +261,7 @@ function finish() {
   const scores = [1.18,1.09,0.94,0.88,0.81,0.74,0.66,0.57,0.49].map(f => Math.round(you * f / 100) * 100)
   board.value = names.map((name,i)=>({name,score:scores[i]!}))
   board.value.splice(2,0,{name:'You',score:you,you:true})
+  board.value = board.value.slice(0,5)
 }
 async function claim() {
   error.value=''; sending.value=true
@@ -381,11 +382,11 @@ onBeforeUnmount(() => {
 }
 .phone-game.playing .paddle { width: 24%; height: 8px; bottom: 10px; background: #fff; cursor: none; }
 
-.hint { position:absolute; left:50%; bottom:34px; transform:translateX(-50%); white-space:nowrap; background:rgba(23,27,58,.82); color:#fff; font-size:13px; font-weight:700; padding:7px 12px; border-radius:999px; animation:hint-bob 2.4s ease-in-out infinite; }
-@keyframes hint-bob { 0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,-4px)} }
-.hud { position:absolute; top:14px; left:0; right:0; display:flex; justify-content:center; gap:8px; color:#fff; font-weight:900; font-size:20px; text-shadow:0 2px 8px rgba(0,0,0,.6); pointer-events:none; }
+.hint { position:absolute; left:50%; bottom:38px; transform:translateX(-50%) rotate(-3deg); white-space:nowrap; font-family:"Arial Black",Arial,sans-serif; font-style:italic; font-weight:900; font-size:15px; letter-spacing:.02em; padding:8px 14px; border:3px solid #171b3a; border-radius:10px; color:#171b3a; background:linear-gradient(180deg,#fff 0%,#ffe763 45%,#ff65cb 55%,#63fff2 100%); box-shadow:4px 4px 0 #ff65cb, -2px -2px 0 #63fff2; text-shadow:1px 1px 0 #fff; animation:hint-bob 1.6s ease-in-out infinite; }
+@keyframes hint-bob { 0%,100%{transform:translate(-50%,0) rotate(-3deg) scale(1)} 50%{transform:translate(-50%,-5px) rotate(-1deg) scale(1.05)} }
+.hud { position:absolute; top:38px; left:0; right:0; display:flex; justify-content:center; gap:8px; color:#fff; font-weight:900; font-size:20px; text-shadow:0 2px 8px rgba(0,0,0,.6); pointer-events:none; }
 .mult { color:#fbbf24; }
-.banner { position:absolute; top:52px; left:12px; right:12px; text-align:center; color:#fff; font-weight:700; font-size:14px; text-shadow:0 2px 8px rgba(0,0,0,.7); pointer-events:none; }
+.banner { position:absolute; bottom:36px; left:12px; right:12px; text-align:center; color:#fff; font-weight:700; font-size:14px; text-shadow:0 2px 8px rgba(0,0,0,.7); pointer-events:none; }
 .panel { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; gap:10px; padding:22px; color:#fff; cursor:default; }
 .panel h3 { margin:0; font-size:24px; text-align:center; }
 .panel p { margin:0; text-align:center; line-height:1.45; }
