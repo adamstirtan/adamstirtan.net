@@ -4,6 +4,13 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 const root = ref<HTMLElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const playing = ref(false)
+const phase = ref<'idle'|'playing'|'board'|'claim'|'thanks'>('idle')
+const score = ref(0)
+const multiplier = ref(1)
+const email = ref('')
+const sending = ref(false)
+const error = ref('')
+const board = ref<{name:string,score:number,you?:boolean}[]>([])
 const paddleX = ref(0.5)
 
 const FONT: Record<string, string[]> = {
@@ -82,6 +89,7 @@ function burst(b: Brick) {
 function destroyBrick(b: Brick, canDrop = true) {
   if (!b.alive) return
   b.alive = false
+  score.value += 400 * multiplier.value
   burst(b)
   if (canDrop && Math.random() < 0.07) {
     const kinds: PowerKind[] = ['guns', 'big', 'bomb']
@@ -89,6 +97,7 @@ function destroyBrick(b: Brick, canDrop = true) {
   }
 }
 function applyPower(kind: PowerKind, now: number) {
+  multiplier.value = kind === 'bomb' ? 3 : 2
   if (kind === 'guns') { gunsUntil = now + 8000; nextShot = 0 }
   else if (kind === 'big') bigUntil = now + 10000
   else {
@@ -176,6 +185,7 @@ function step(now: number) {
   const dt = Math.min(0.032, last ? (now - last) / 1000 : 0.016)
   last = now
   ball.r = now < bigUntil ? 0.054 : 0.018
+  if (now >= gunsUntil && now >= bigUntil && multiplier.value === 2) multiplier.value = 1
   ball.x += ball.vx * dt
   ball.y += ball.vy * dt
   if (ball.x < ball.r || ball.x > 1 - ball.r) {
@@ -238,14 +248,34 @@ function step(now: number) {
     p.vy += 0.35 * dt
     return p.life > 0
   })
-  if (bricks.every(b => !b.alive)) { message = 'Congratulations!'; messageUntil = now + 1800; buildBricks() }
+  if (bricks.every(b => !b.alive)) { finish(); return }
   draw()
   raf = requestAnimationFrame(step)
 }
 
+function finish() {
+  playing.value = false
+  phase.value = 'board'
+  const you = Math.max(score.value, 1)
+  const names = ['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6','Player 7','Player 8','Player 9']
+  const scores = [1.18,1.09,0.94,0.88,0.81,0.74,0.66,0.57,0.49].map(f => Math.round(you * f / 100) * 100)
+  board.value = names.map((name,i)=>({name,score:scores[i]!}))
+  board.value.splice(2,0,{name:'You',score:you,you:true})
+}
+async function claim() {
+  error.value=''; sending.value=true
+  try {
+    const r = await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Hero game player',business:'',email:email.value,phone:'',message:`Won a free consultation in the hero Breakout game. Score: ${score.value.toLocaleString()}. Source: adamstirtan.net hero game`,website:''})})
+    if(!r.ok) throw new Error('That did not go through. Check your email and try again.')
+    phase.value='thanks'
+  } catch(e){ error.value = e instanceof Error ? e.message : 'That did not go through.' } finally { sending.value=false }
+}
 function start() {
   if (playing.value) return
   playing.value = true
+  phase.value = 'playing'
+  score.value = 0
+  multiplier.value = 1
   buildBricks()
   resetBall()
   last = 0
@@ -283,9 +313,36 @@ onBeforeUnmount(() => {
 </script>
 
 <template>
-  <div ref="root" class="phone-game" :class="{ playing }" @pointermove="move" @pointerdown="move" @click="start">
+  <div ref="root" class="phone-game" :class="{ playing, blurred: phase !== 'idle' }" @pointermove="move" @pointerdown="move" @click="phase === 'idle' && start()">
     <canvas ref="canvas" aria-hidden="true" />
+    <div v-if="phase === 'idle'" class="hint">Tap to win a free consultation</div>
+    <div v-if="phase === 'playing'" class="hud">
+      <span>{{ score.toLocaleString() }}</span>
+      <span v-if="multiplier > 1" class="mult">x{{ multiplier }}</span>
+    </div>
+    <div v-if="phase === 'playing' && score === 0" class="banner">Clear my name for a free consultation</div>
+    <div v-if="phase === 'board'" class="panel" @click.stop>
+      <h3>High scores</h3>
+      <ol>
+        <li v-for="(row,i) in board" :key="i" :class="{ you: row.you }">
+          <span>{{ i+1 }}. {{ row.name }}</span><span>{{ row.score.toLocaleString() }}</span>
+        </li>
+      </ol>
+      <button type="button" class="claim" @click="phase='claim'">Claim your free consultation</button>
+    </div>
+    <form v-else-if="phase === 'claim'" class="panel" @click.stop @submit.prevent="claim">
+      <h3>You earned it</h3>
+      <p>Leave your email and I will be in touch about your free consultation.</p>
+      <input v-model="email" type="email" required placeholder="you@example.com" autocomplete="email" />
+      <p v-if="error" class="err">{{ error }}</p>
+      <button type="submit" class="claim" :disabled="sending">{{ sending ? 'Sending...' : 'Claim it' }}</button>
+    </form>
+    <div v-else-if="phase === 'thanks'" class="panel" @click.stop>
+      <h3>Thanks for playing</h3>
+      <p>I will contact you soon about your free consultation.</p>
+    </div>
     <button
+      v-if="phase === 'idle' || phase === 'playing'"
       type="button"
       class="paddle"
       :style="{ left: `${paddleX * 100}%` }"
@@ -323,4 +380,20 @@ onBeforeUnmount(() => {
   .phone-game:not(.playing) .paddle { animation: none; }
 }
 .phone-game.playing .paddle { width: 24%; height: 8px; bottom: 10px; background: #fff; cursor: none; }
+
+.hint { position:absolute; left:50%; bottom:34px; transform:translateX(-50%); white-space:nowrap; background:rgba(23,27,58,.82); color:#fff; font-size:13px; font-weight:700; padding:7px 12px; border-radius:999px; animation:hint-bob 2.4s ease-in-out infinite; }
+@keyframes hint-bob { 0%,100%{transform:translate(-50%,0)} 50%{transform:translate(-50%,-4px)} }
+.hud { position:absolute; top:14px; left:0; right:0; display:flex; justify-content:center; gap:8px; color:#fff; font-weight:900; font-size:20px; text-shadow:0 2px 8px rgba(0,0,0,.6); pointer-events:none; }
+.mult { color:#fbbf24; }
+.banner { position:absolute; top:52px; left:12px; right:12px; text-align:center; color:#fff; font-weight:700; font-size:14px; text-shadow:0 2px 8px rgba(0,0,0,.7); pointer-events:none; }
+.panel { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; gap:10px; padding:22px; color:#fff; cursor:default; }
+.panel h3 { margin:0; font-size:24px; text-align:center; }
+.panel p { margin:0; text-align:center; line-height:1.45; }
+.panel ol { list-style:none; margin:4px 0; padding:0; display:grid; gap:4px; font-weight:700; }
+.panel li { display:flex; justify-content:space-between; padding:4px 10px; border-radius:8px; background:rgba(255,255,255,.08); }
+.panel li.you { background:#fbbf24; color:#171b3a; }
+.panel input { padding:12px; border-radius:10px; border:0; font-size:16px; }
+.claim { padding:13px; border:0; border-radius:999px; background:#fbbf24; color:#171b3a; font-weight:900; font-size:16px; cursor:pointer; }
+.claim:disabled { opacity:.6; }
+.err { color:#fda4af; }
 </style>

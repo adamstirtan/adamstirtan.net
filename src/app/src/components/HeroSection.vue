@@ -31,5 +31,5 @@ import HeroPhoneGame from './HeroPhoneGame.vue'
 .hero-portfolio-link:hover { background: rgba(165, 180, 252, 0.16); border-color: #fff; }
 .hero-portfolio-link:focus-visible { outline-color: #fff; }
 .hero-portrait :deep(img) { transition: filter 0.4s ease, transform 0.4s ease; }
-.hero-portrait:has(.playing) img { filter: blur(14px) brightness(0.55); }
+.hero-portrait:has(.playing) img, .hero-portrait:has(.blurred) img { filter: blur(14px) brightness(0.55); }
 </style>
