@@ -186,20 +186,38 @@ section[id] { scroll-margin-top: 84px; }
   margin: 4px 0;
 }
 
-/* Christmas lights along the header, same as the Christmas party app */
-.nav-lights { position: absolute; left: 0; right: 0; bottom: -15px; height: 18px; display: flex; justify-content: space-between; padding: 0 .4rem; pointer-events: none; z-index: 6; }
+/* Seasonal lights along the header, same strand as the Christmas party app.
+   Colours switch by event; see src/seasonal.ts for the calendar. */
+.nav-lights {
+  --bulb-1: #ff6b6b; --bulb-2: #ffd681; --bulb-3: #8ef0c1; --bulb-4: #7cc7ff; --bulb-5: #ff8fab;
+  position: absolute; left: 0; right: 0; bottom: -15px; height: 18px; display: flex; justify-content: space-between; padding: 0 .4rem; pointer-events: none; z-index: 6;
+}
 .nav-lights::before { content: ""; position: absolute; left: 0; right: 0; top: 1px; height: 2px; background: rgba(40, 48, 40, .38); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
-.nav-lights span { position: relative; width: 8px; height: 12px; margin-top: 2px; border-radius: 50% 50% 60% 60%; background: #ffd681; box-shadow: 0 0 10px 2px rgba(255, 214, 129, .75); animation: nav-twinkle 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * .13s); }
+.nav-lights span { position: relative; width: 8px; height: 12px; margin-top: 2px; border-radius: 50% 50% 60% 60%; background: var(--bulb, #ffd681); box-shadow: 0 0 10px 2px color-mix(in srgb, var(--bulb, #ffd681) 75%, transparent); animation: nav-twinkle 1.6s ease-in-out infinite; animation-delay: calc(var(--i) * .13s); }
 .nav-lights span::before { content: ""; position: absolute; left: 50%; top: -3px; width: 3px; height: 4px; transform: translateX(-50%); border-radius: 1px; background: rgba(40, 48, 40, .65); }
-.nav-lights span:nth-child(5n+1) { background: #ff6b6b; box-shadow: 0 0 10px 2px rgba(255, 107, 107, .75); }
-.nav-lights span:nth-child(5n+2) { background: #ffd681; box-shadow: 0 0 10px 2px rgba(255, 214, 129, .75); }
-.nav-lights span:nth-child(5n+3) { background: #8ef0c1; box-shadow: 0 0 10px 2px rgba(142, 240, 193, .75); }
-.nav-lights span:nth-child(5n+4) { background: #7cc7ff; box-shadow: 0 0 10px 2px rgba(124, 199, 255, .75); }
-.nav-lights span:nth-child(5n) { background: #ff8fab; box-shadow: 0 0 10px 2px rgba(255, 143, 171, .75); }
+.nav-lights span:nth-child(5n+1) { --bulb: var(--bulb-1); }
+.nav-lights span:nth-child(5n+2) { --bulb: var(--bulb-2); }
+.nav-lights span:nth-child(5n+3) { --bulb: var(--bulb-3); }
+.nav-lights span:nth-child(5n+4) { --bulb: var(--bulb-4); }
+.nav-lights span:nth-child(5n) { --bulb: var(--bulb-5); }
 .nav-lights span:nth-child(3n) { margin-top: 5px; }
 .nav-lights span:nth-child(4n) { margin-top: 1px; }
 @keyframes nav-twinkle { 0%, 100% { opacity: .45; transform: scale(.88); } 50% { opacity: 1; transform: scale(1.12); } }
 @media (prefers-reduced-motion: reduce) { .nav-lights span { animation: none; opacity: .9; } }
+
+.nav-lights--new-year { --bulb-1: #ffd700; --bulb-2: #f4f6fb; --bulb-3: #ffb84d; --bulb-4: #c9d4e8; --bulb-5: #fff3b0; }
+.nav-lights--valentines { --bulb-1: #e63950; --bulb-2: #ff8fab; --bulb-3: #ffc2d1; --bulb-4: #d90429; --bulb-5: #fff0f3; }
+.nav-lights--valentines span { border-radius: 60% 60% 50% 50% / 70% 70% 40% 40%; }
+.nav-lights--st-patricks { --bulb-1: #169b62; --bulb-2: #2fbf71; --bulb-3: #ffd700; --bulb-4: #0e7a4f; --bulb-5: #a7e8bd; }
+.nav-lights--easter { --bulb-1: #ffc8dd; --bulb-2: #bde0fe; --bulb-3: #caffbf; --bulb-4: #fdffb6; --bulb-5: #e0aaff; }
+.nav-lights--easter span { width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
+.nav-lights--pride { --bulb-1: #e40303; --bulb-2: #ff8c00; --bulb-3: #ffed00; --bulb-4: #008026; --bulb-5: #732982; }
+.nav-lights--canada-day { --bulb-1: #d80621; --bulb-2: #ffffff; --bulb-3: #ff4d5e; --bulb-4: #ffffff; --bulb-5: #b3001b; }
+.nav-lights--thanksgiving { --bulb-1: #d95d39; --bulb-2: #e8a13a; --bulb-3: #a63d2f; --bulb-4: #7a8450; --bulb-5: #f2cc8f; }
+.nav-lights--halloween { --bulb-1: #ff7b00; --bulb-2: #9d4edd; --bulb-3: #70e000; --bulb-4: #ff9e00; --bulb-5: #5a189a; }
+.nav-lights--halloween span { width: 10px; height: 11px; border-radius: 50%; }
+.nav-lights--remembrance { --bulb-1: #c8102e; --bulb-2: #8f0f24; --bulb-3: #2b2b2b; --bulb-4: #c8102e; --bulb-5: #5c5c5c; }
+.nav-lights--remembrance span { animation: none; opacity: .92; }
 
 /* Grid texture for dark sections */
 .hero, .featured-project, .contact-page-hero, .blog-index-intro {

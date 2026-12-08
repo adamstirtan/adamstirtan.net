@@ -1,8 +1,23 @@
 <script setup lang="ts">
-import { ref } from 'vue'
-import { RouterLink } from 'vue-router'
+import { computed, ref } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
+import { seasonalTheme, type SeasonalTheme } from '../seasonal'
 
 const navOpen = ref(false)
+const route = useRoute()
+
+const themes: SeasonalTheme[] = [
+  'christmas', 'new-year', 'valentines', 'st-patricks', 'easter',
+  'pride', 'canada-day', 'thanksgiving', 'halloween', 'remembrance',
+]
+// ?season=halloween previews a theme out of season.
+const theme = computed<SeasonalTheme | null>(() => {
+  const preview = route.query.season
+  if (typeof preview === 'string' && themes.includes(preview as SeasonalTheme)) {
+    return preview as SeasonalTheme
+  }
+  return seasonalTheme()
+})
 
 function closeNav(): void {
   navOpen.value = false
@@ -33,7 +48,7 @@ function closeNav(): void {
         </button>
       </div>
     </div>
-    <div class="nav-lights" aria-hidden="true">
+    <div v-if="theme" class="nav-lights" :class="`nav-lights--${theme}`" aria-hidden="true">
       <span v-for="n in 28" :key="n" :style="`--i:${n}`"></span>
     </div>
   </header>
