@@ -315,5 +315,13 @@ onBeforeUnmount(() => {
   transition: width 0.25s ease, height 0.25s ease, bottom 0.25s ease;
 }
 .paddle::before { content: ""; position: absolute; inset: -14px -8px; }
+.phone-game:not(.playing) .paddle { animation: handle-pulse 4.5s ease-in-out infinite; }
+@keyframes handle-pulse {
+  0%, 72%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); background: rgba(255, 255, 255, 0.85); }
+  82% { box-shadow: 0 0 14px 3px rgba(255, 255, 255, 0.55); background: #ffffff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .phone-game:not(.playing) .paddle { animation: none; }
+}
 .phone-game.playing .paddle { width: 24%; height: 8px; bottom: 10px; background: #fff; cursor: none; }
 </style>
