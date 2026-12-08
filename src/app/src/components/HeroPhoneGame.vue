@@ -31,6 +31,8 @@ let particles: Particle[] = []
 let gunsUntil = 0
 let bigUntil = 0
 let nextShot = 0
+let message = ''
+let messageUntil = 0
 let ball = { x: 0.5, y: 0.72, vx: 0.28, vy: -0.42, r: 0.018 }
 let raf = 0
 let last = 0
@@ -81,7 +83,7 @@ function destroyBrick(b: Brick, canDrop = true) {
   if (!b.alive) return
   b.alive = false
   burst(b)
-  if (canDrop && Math.random() < 0.18) {
+  if (canDrop && Math.random() < 0.07) {
     const kinds: PowerKind[] = ['guns', 'big', 'bomb']
     drops.push({ x: b.x + b.w / 2, y: b.y + b.h / 2, kind: kinds[Math.floor(Math.random() * kinds.length)]! })
   }
@@ -144,6 +146,29 @@ function draw() {
   ctx.beginPath()
   ctx.arc(ball.x * width, ball.y * height, ball.r * width, 0, Math.PI * 2)
   ctx.fill()
+  if (message && performance.now() < messageUntil) {
+    const size = Math.min(width * 0.16, 44)
+    ctx.save()
+    ctx.translate(width / 2, height * 0.52)
+    ctx.rotate(-0.04)
+    ctx.font = `italic 900 ${size}px "Arial Black", Arial, sans-serif`
+    ctx.textAlign = 'center'
+    ctx.textBaseline = 'middle'
+    const gradient = ctx.createLinearGradient(0, -size / 2, 0, size / 2)
+    gradient.addColorStop(0, '#ffffff')
+    gradient.addColorStop(0.45, '#ffe763')
+    gradient.addColorStop(0.55, '#ff65cb')
+    gradient.addColorStop(1, '#63fff2')
+    ctx.shadowColor = '#ff65cb'
+    ctx.shadowOffsetX = 3
+    ctx.shadowOffsetY = 3
+    ctx.lineWidth = size / 7
+    ctx.strokeStyle = '#171b3a'
+    ctx.strokeText(message, 0, 0)
+    ctx.fillStyle = gradient
+    ctx.fillText(message, 0, 0)
+    ctx.restore()
+  }
 }
 
 function step(now: number) {
@@ -170,7 +195,7 @@ function step(now: number) {
     ball.vy = -Math.sqrt(Math.max(0.12, speed * speed - ball.vx * ball.vx))
     ball.y = paddleY - ball.r
   }
-  if (ball.y > 1.05) resetBall()
+  if (ball.y > 1.05) { message = 'Try again!'; messageUntil = now + 1400; resetBall() }
   for (const b of bricks) {
     if (!b.alive) continue
     if (ball.x + ball.r > b.x && ball.x - ball.r < b.x + b.w && ball.y + ball.r > b.y && ball.y - ball.r < b.y + b.h) {
@@ -209,7 +234,7 @@ function step(now: number) {
     p.vy += 0.35 * dt
     return p.life > 0
   })
-  if (bricks.every(b => !b.alive)) buildBricks()
+  if (bricks.every(b => !b.alive)) { message = 'Congratulations!'; messageUntil = now + 1800; buildBricks() }
   draw()
   raf = requestAnimationFrame(step)
 }
