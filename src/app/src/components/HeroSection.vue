@@ -19,7 +19,6 @@ import HeroPhoneGame from './HeroPhoneGame.vue'
           <img src="/adam-photo.png" alt="Adam Stirtan" width="516" height="1058" fetchpriority="high" />
           <HeroPhoneGame />
         </div>
-        <figcaption class="eyebrow">Adam Stirtan / Software engineer</figcaption>
       </figure>
     </div>
   </section>
