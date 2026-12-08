@@ -2,6 +2,7 @@
 import { computed, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { seasonalTheme, type SeasonalTheme } from '../seasonal'
+import SeasonalDecor from './SeasonalDecor.vue'
 
 const navOpen = ref(false)
 const route = useRoute()
@@ -48,8 +49,9 @@ function closeNav(): void {
         </button>
       </div>
     </div>
-    <div v-if="theme" class="nav-lights" :class="`nav-lights--${theme}`" aria-hidden="true">
+    <div v-if="theme === 'christmas'" class="nav-lights" aria-hidden="true">
       <span v-for="n in 28" :key="n" :style="`--i:${n}`"></span>
     </div>
+    <SeasonalDecor v-else-if="theme" :theme="theme" />
   </header>
 </template>

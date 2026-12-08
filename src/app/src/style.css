@@ -208,19 +208,20 @@ section[id] { scroll-margin-top: 84px; }
 @media (prefers-reduced-motion: reduce) { .nav-lights span { animation: none; opacity: .9; } }
 @media (max-width: 620px) { .site-header .nav-lights span:nth-child(even) { display: none; } }
 
-.nav-lights--new-year { --bulb-1: #ffd700; --bulb-2: #f4f6fb; --bulb-3: #ffb84d; --bulb-4: #c9d4e8; --bulb-5: #fff3b0; }
-.nav-lights--valentines { --bulb-1: #e63950; --bulb-2: #ff8fab; --bulb-3: #ffc2d1; --bulb-4: #d90429; --bulb-5: #fff0f3; }
-.nav-lights--valentines span { border-radius: 60% 60% 50% 50% / 70% 70% 40% 40%; }
-.nav-lights--st-patricks { --bulb-1: #169b62; --bulb-2: #2fbf71; --bulb-3: #ffd700; --bulb-4: #0e7a4f; --bulb-5: #a7e8bd; }
-.nav-lights--easter { --bulb-1: #ffc8dd; --bulb-2: #bde0fe; --bulb-3: #caffbf; --bulb-4: #fdffb6; --bulb-5: #e0aaff; }
-.nav-lights--easter span { width: 9px; height: 13px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; }
-.nav-lights--pride { --bulb-1: #e40303; --bulb-2: #ff8c00; --bulb-3: #ffed00; --bulb-4: #008026; --bulb-5: #732982; }
-.nav-lights--canada-day { --bulb-1: #d80621; --bulb-2: #ffffff; --bulb-3: #ff4d5e; --bulb-4: #ffffff; --bulb-5: #b3001b; }
-.nav-lights--thanksgiving { --bulb-1: #d95d39; --bulb-2: #e8a13a; --bulb-3: #a63d2f; --bulb-4: #7a8450; --bulb-5: #f2cc8f; }
-.nav-lights--halloween { --bulb-1: #ff7b00; --bulb-2: #9d4edd; --bulb-3: #70e000; --bulb-4: #ff9e00; --bulb-5: #5a189a; }
-.nav-lights--halloween span { width: 10px; height: 11px; border-radius: 50%; }
-.nav-lights--remembrance { --bulb-1: #c8102e; --bulb-2: #8f0f24; --bulb-3: #2b2b2b; --bulb-4: #c8102e; --bulb-5: #5c5c5c; }
-.nav-lights--remembrance span { animation: none; opacity: .92; }
+/* Hanging decorations for the other events: same wire and spacing rule as
+   the Christmas lights, different shapes per event (SeasonalDecor.vue). */
+.nav-decor { position: absolute; left: 0; right: 0; bottom: -24px; height: 26px; display: flex; justify-content: space-between; padding: 0 .4rem; pointer-events: none; z-index: 6; }
+.nav-decor::before { content: ""; position: absolute; left: 0; right: 0; top: 1px; height: 2px; background: rgba(40, 48, 40, .38); box-shadow: 0 1px 2px rgba(0,0,0,.25); }
+.nav-decor span { position: relative; margin-top: 3px; line-height: 0; transform-origin: 50% 0; animation: nav-sway 3.2s ease-in-out infinite; animation-delay: calc(var(--i) * .17s); }
+.nav-decor span::before { content: ""; position: absolute; left: 50%; top: -3px; width: 2px; height: 4px; transform: translateX(-50%); background: rgba(40, 48, 40, .55); }
+.nav-decor span:nth-child(3n) { margin-top: 7px; }
+.nav-decor span:nth-child(4n) { margin-top: 2px; }
+.nav-decor svg { filter: drop-shadow(0 2px 3px rgba(0,0,0,.3)); }
+.nav-decor--remembrance span { animation: none; }
+.nav-decor--canada-day svg, .nav-decor--halloween svg { width: 23px; height: 23px; }
+@keyframes nav-sway { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@media (prefers-reduced-motion: reduce) { .nav-decor span { animation: none; } }
+@media (max-width: 620px) { .site-header .nav-decor span:nth-child(even) { display: none; } }
 
 /* Grid texture for dark sections */
 .hero, .featured-project, .contact-page-hero, .blog-index-intro {
