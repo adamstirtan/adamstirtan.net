@@ -5,6 +5,7 @@ const root = ref<HTMLElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const playing = ref(false)
 const phase = ref<'idle'|'playing'|'board'|'claim'|'thanks'>('idle')
+const showHint = ref(false)
 const score = ref(0)
 const multiplier = ref(1)
 const email = ref('')
@@ -303,6 +304,7 @@ function resize() {
 
 let observer: ResizeObserver | undefined
 onMounted(() => {
+  setTimeout(() => { showHint.value = true }, 2000)
   resize()
   observer = new ResizeObserver(resize)
   if (root.value) observer.observe(root.value)
@@ -316,7 +318,11 @@ onBeforeUnmount(() => {
 <template>
   <div ref="root" class="phone-game" :class="{ playing, blurred: phase !== 'idle' }" @pointermove="move" @pointerdown="move" @click="phase === 'idle' && start()">
     <canvas ref="canvas" aria-hidden="true" />
-    <div v-if="phase === 'idle'" class="hint">Tap to win a free consultation</div>
+    <div v-if="phase === 'idle' && showHint" class="hint">
+      <span class="hint-app">ADAM STIRTAN</span>
+      <span class="hint-title">Tap to win a free consultation</span>
+      <span class="hint-body">Clear my name, claim your prize.</span>
+    </div>
     <div v-if="phase === 'playing'" class="hud">
       <span>{{ score.toLocaleString() }}</span>
       <span v-if="multiplier > 1" class="mult">x{{ multiplier }}</span>
@@ -382,7 +388,10 @@ onBeforeUnmount(() => {
 }
 .phone-game.playing .paddle { width: 24%; height: 8px; bottom: 10px; background: #fff; cursor: none; }
 
-.hint { position:absolute; left:50%; bottom:38px; transform:translateX(-50%); white-space:nowrap; font-weight:800; font-size:14px; letter-spacing:.01em; padding:9px 16px; border-radius:999px; color:#fff; background:linear-gradient(120deg,#6366f1,#8b5cf6 45%,#06b6d4); background-size:200% 100%; box-shadow:0 6px 22px rgba(99,102,241,.55), inset 0 1px 0 rgba(255,255,255,.45); animation:hint-glow 2.2s ease-in-out infinite; }
+.hint { position:absolute; top:44px; left:12px; right:12px; display:flex; flex-direction:column; gap:1px; padding:10px 14px; border-radius:22px; color:#fff; background:rgba(28,30,58,.72); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.18); box-shadow:0 10px 30px rgba(0,0,0,.35); animation:hint-in .55s cubic-bezier(.2,.9,.25,1.2) both; }
+.hint-app { font-size:10px; font-weight:700; letter-spacing:.12em; opacity:.65; }
+.hint-title { font-size:15px; font-weight:800; }
+.hint-body { font-size:13px; opacity:.85; }
 @keyframes hint-bob { 0%,100%{transform:translate(-50%,0) rotate(-3deg) scale(1)} 50%{transform:translate(-50%,-5px) rotate(-1deg) scale(1.05)} }
 .hud { position:absolute; top:26px; left:0; right:0; display:flex; justify-content:center; gap:8px; color:#fff; font-weight:900; font-size:20px; text-shadow:0 2px 8px rgba(0,0,0,.6); pointer-events:none; }
 .mult { color:#fbbf24; }
