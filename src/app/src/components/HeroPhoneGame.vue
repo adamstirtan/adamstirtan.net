@@ -384,7 +384,7 @@ onBeforeUnmount(() => {
 
 .hint { position:absolute; left:50%; bottom:38px; transform:translateX(-50%); white-space:nowrap; font-weight:800; font-size:14px; letter-spacing:.01em; padding:9px 16px; border-radius:999px; color:#fff; background:linear-gradient(120deg,#6366f1,#8b5cf6 45%,#06b6d4); background-size:200% 100%; box-shadow:0 6px 22px rgba(99,102,241,.55), inset 0 1px 0 rgba(255,255,255,.45); animation:hint-glow 2.2s ease-in-out infinite; }
 @keyframes hint-bob { 0%,100%{transform:translate(-50%,0) rotate(-3deg) scale(1)} 50%{transform:translate(-50%,-5px) rotate(-1deg) scale(1.05)} }
-.hud { position:absolute; top:38px; left:0; right:0; display:flex; justify-content:center; gap:8px; color:#fff; font-weight:900; font-size:20px; text-shadow:0 2px 8px rgba(0,0,0,.6); pointer-events:none; }
+.hud { position:absolute; top:26px; left:0; right:0; display:flex; justify-content:center; gap:8px; color:#fff; font-weight:900; font-size:20px; text-shadow:0 2px 8px rgba(0,0,0,.6); pointer-events:none; }
 .mult { color:#fbbf24; }
 .banner { position:absolute; bottom:36px; left:12px; right:12px; text-align:center; color:#fff; font-weight:700; font-size:14px; text-shadow:0 2px 8px rgba(0,0,0,.7); pointer-events:none; }
 .panel { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; gap:10px; padding:22px; color:#fff; cursor:default; }
