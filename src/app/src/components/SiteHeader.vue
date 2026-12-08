@@ -33,5 +33,8 @@ function closeNav(): void {
         </button>
       </div>
     </div>
+    <div class="nav-lights" aria-hidden="true">
+      <span v-for="n in 28" :key="n" :style="`--i:${n}`"></span>
+    </div>
   </header>
 </template>
