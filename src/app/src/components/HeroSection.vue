@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import HeroPhoneGame from './HeroPhoneGame.vue'
 </script>
 
 <template>
@@ -16,6 +17,7 @@ import { RouterLink } from 'vue-router'
       <figure class="hero-profile">
         <div class="hero-portrait">
           <img src="/adam-photo.png" alt="Adam Stirtan" width="516" height="1058" fetchpriority="high" />
+          <HeroPhoneGame />
         </div>
         <figcaption class="eyebrow">Adam Stirtan / Software engineer</figcaption>
       </figure>
@@ -28,4 +30,6 @@ import { RouterLink } from 'vue-router'
 .hero-portfolio-link { color: #fff; border-color: var(--indigo-light); }
 .hero-portfolio-link:hover { background: rgba(165, 180, 252, 0.16); border-color: #fff; }
 .hero-portfolio-link:focus-visible { outline-color: #fff; }
+.hero-portrait :deep(img) { transition: filter 0.4s ease, transform 0.4s ease; }
+.hero-portrait:has(.playing) img { filter: blur(14px) brightness(0.55); }
 </style>
