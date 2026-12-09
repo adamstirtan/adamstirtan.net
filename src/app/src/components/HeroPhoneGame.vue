@@ -327,7 +327,6 @@ onBeforeUnmount(() => {
       <span>{{ score.toLocaleString() }}</span>
       <span v-if="multiplier > 1" class="mult">x{{ multiplier }}</span>
     </div>
-    <div v-if="phase === 'playing' && score === 0" class="banner">Clear my name for a free consultation</div>
     <div v-if="phase === 'board'" class="panel" @click.stop>
       <h3>High scores</h3>
       <ol>
@@ -338,7 +337,7 @@ onBeforeUnmount(() => {
       <button type="button" class="claim" @click="phase='claim'">Claim your free consultation</button>
     </div>
     <form v-else-if="phase === 'claim'" class="panel" @click.stop @submit.prevent="claim">
-      <h3>You earned it</h3>
+      <h3>You win!</h3>
       <p>Leave your email and I will be in touch about your free consultation.</p>
       <input v-model="email" type="email" required placeholder="you@example.com" autocomplete="email" />
       <p v-if="error" class="err">{{ error }}</p>
