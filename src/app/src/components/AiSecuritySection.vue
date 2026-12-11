@@ -2,26 +2,28 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
-const cards = [
+const incidents = [
   {
-    title: 'The fake boss on a video call',
-    body: 'In 2024 an Arup finance employee sent about US$25 million after a video call where the CFO and colleagues were deepfakes. Seeing a familiar face is no longer proof.',
+    stat: 'US$25M',
+    label: 'sent after one deepfake video call',
     href: 'https://www.bleepingcomputer.com/news/security/from-deepfakes-to-helpdesk-impersonation-why-stronger-verification-matters/',
     link: 'The Arup case',
   },
   {
-    title: 'The invoice that looks routine',
-    body: 'Business email compromise cost victims US$3.05 billion in reported losses in 2025. It usually looks like a supplier invoice or a bank-detail change, not a hacker in a hoodie.',
+    stat: 'US$3.05B',
+    label: 'lost to fake invoices and email in 2025',
     href: 'https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf',
-    link: 'FBI IC3 2025 report',
+    link: 'FBI IC3 report',
   },
   {
-    title: 'The morning nothing opens',
-    body: 'Ransomware disrupted operations at Ganong Bros. in New Brunswick in 2025. For a small team, the question is simple: could you restore yesterday and keep working?',
+    stat: '1 morning',
+    label: 'of ransomware shutdown at Ganong',
     href: 'https://acadiabroadcasting.ca/ganong-in-st-stephen-hit-by-ransomware-cyber-attack/',
     link: 'The Ganong incident',
   },
 ]
+
+const checks = ['Email', 'MFA', 'Backups', 'Access', 'Exposed services']
 
 // Reported internet-crime losses, FBI IC3 annual reports (US$ billions).
 const losses = [
@@ -68,16 +70,16 @@ onBeforeUnmount(() => observer?.disconnect())
 <template>
   <section class="section ai-security" id="ai-security-audit" aria-labelledby="ai-security-title">
     <div class="wrap">
-      <p class="eyebrow">AI Security Audit</p>
-      <h2 id="ai-security-title">AI made attacks faster. The defences are still mostly boring.</h2>
-      <p class="section-intro">
-        The FBI numbers are abstract. The way in is usually familiar: a boss, an invoice, a login page. AI just makes the fake convincing, fast, and cheap to send to everyone.
-      </p>
+      <div class="ai-hero">
+        <p class="eyebrow">AI Security Audit</p>
+        <h2 id="ai-security-title">The con got convincing.<br />Get hard to con.</h2>
+        <p class="ai-sub">A familiar face. A perfect invoice. AI removed every tell.</p>
+      </div>
 
       <figure ref="chart" class="ai-chart" :class="{ visible }">
         <figcaption>
-          <strong>Reported internet-crime losses keep climbing</strong>
-          <span>US$ billions per year, FBI Internet Crime Complaint Center</span>
+          <strong>US$20.9B</strong>
+          <span>reported losses in 2025. Fourteen times a decade ago.</span>
         </figcaption>
         <div class="ai-chart-bars" role="img" aria-label="Bar chart of reported internet crime losses rising from 1.5 billion US dollars in 2016 to 20.9 billion in 2025, with projected estimates of 23.7 billion in 2026 and 27.2 billion in 2027">
           <div v-for="(d, i) in losses" :key="d.year" class="ai-bar-col" :class="{ projected: d.projected }">
@@ -92,56 +94,75 @@ onBeforeUnmount(() => observer?.disconnect())
           </div>
         </div>
         <p class="ai-chart-source">
-          Source: FBI IC3 annual reports, 2016 to 2025.
-          <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener">2025 report (PDF)</a>.
-          Reported losses only. Most incidents are never reported. 2026 and 2027 are projections, estimated from the linear trend in reported losses from 2021 to 2025. They are not FBI figures.
+          FBI IC3 reported losses, US$ billions, 2016 to 2025.
+          <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener">Source</a>.
+          2026 and 2027 projected from the 2021 to 2025 trend, not FBI figures.
         </p>
       </figure>
 
-      <p class="ai-security-bridge">That is the pattern behind the chart. Not movie hacking. A trusted person, a routine payment, or one weak account, with AI removing the spelling mistakes and awkward pauses that used to give it away.</p>
-
-      <div class="ai-security-cards">
-        <article v-for="card in cards" :key="card.title" class="ai-security-card">
-          <h3>{{ card.title }}</h3>
-          <p>{{ card.body }}</p>
-          <a :href="card.href" target="_blank" rel="noopener">{{ card.link }} <span aria-hidden="true">&rarr;</span></a>
-        </article>
+      <div class="ai-incidents">
+        <a v-for="item in incidents" :key="item.stat" class="ai-incident" :href="item.href" target="_blank" rel="noopener">
+          <strong>{{ item.stat }}</strong>
+          <span>{{ item.label }}</span>
+          <em>{{ item.link }} <span aria-hidden="true">&rarr;</span></em>
+        </a>
       </div>
 
-      <div class="ai-security-offer">
-        <h3 class="ai-security-offer-title">Free to review. Yours to keep, if you want it.</h3>
-        <div>
-          <p>
-            I build and run business systems, so I check the places attackers actually use: email that can be faked, accounts without MFA, backups nobody has tested, and payment habits a convincing fake can exploit. I scan the basics, then walk you through the findings on a call, free, in plain language and in priority order. A written copy of the assessment, or the work to fix what it finds, is paid work we agree on up front.
-          </p>
-          <p class="ai-security-scope">Practical hardening, not a formal penetration test or compliance audit. If you need one of those, I will say so.</p>
-          <div class="ai-security-actions">
-            <RouterLink class="btn btn-primary" :to="{ name: 'contact', query: { topic: 'ai-security-audit' } }">Book a free review call</RouterLink>
-            <RouterLink class="ai-security-blog" :to="{ name: 'blog' }">Security notes <span aria-hidden="true">&rarr;</span></RouterLink>
-          </div>
-        </div>
-        <ul class="ai-security-covers">
-          <li>Email authentication and impersonation</li>
-          <li>MFA, passwords, and access</li>
-          <li>Backups and restore testing</li>
-          <li>Exposed services, forgotten accounts</li>
-          <li>AI-written phishing, what to watch for</li>
+      <div class="ai-close">
+        <h3>I find the weak spots<br />before they do.</h3>
+        <p>I build business systems. I know where they break.</p>
+        <ul class="ai-checks" aria-label="What the audit checks">
+          <li v-for="check in checks" :key="check">{{ check }}</li>
         </ul>
+        <RouterLink class="btn btn-primary ai-cta" :to="{ name: 'contact', query: { topic: 'ai-security-audit' } }">Book a free review call</RouterLink>
+        <p class="ai-terms">Scan and review call free. Written assessment or fixes: paid, agreed up front.</p>
+        <p class="ai-scope">Practical hardening, not a formal penetration test.</p>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
+.ai-security { padding-block: clamp(88px, 12vw, 144px); }
+.ai-hero { text-align: center; margin-bottom: clamp(48px, 7vw, 80px); }
+.ai-hero .eyebrow { margin-bottom: 18px; }
+.ai-hero h2 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(2.7rem, 7vw, 5.2rem);
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.035em;
+}
+.ai-sub {
+  margin: 24px auto 0;
+  color: var(--muted);
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+}
+
 .ai-chart {
-  margin: 36px 0 0;
-  padding: clamp(20px, 4vw, 32px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  margin: 0;
+  padding: clamp(28px, 5vw, 56px);
+  border-radius: 28px;
   background: var(--bg-soft);
 }
-.ai-chart figcaption { display: grid; gap: 2px; margin-bottom: 20px; }
-.ai-chart figcaption span { color: var(--muted); font-size: 0.95rem; }
+.ai-chart figcaption { text-align: center; margin-bottom: clamp(28px, 4vw, 44px); }
+.ai-chart figcaption strong {
+  display: block;
+  font-size: clamp(3rem, 8vw, 5.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--indigo);
+}
+.ai-chart figcaption span {
+  display: block;
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+}
 .ai-chart-bars {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -168,14 +189,14 @@ onBeforeUnmount(() => observer?.disconnect())
   align-items: flex-end;
   box-sizing: border-box;
   width: min(100%, 56px);
-  height: 180px;
+  height: 200px;
   border-bottom: 2px solid var(--line-strong);
 }
 .ai-bar {
   box-sizing: border-box;
   width: 100%;
   min-height: 0;
-  border-radius: 6px 6px 0 0;
+  border-radius: 8px 8px 0 0;
   background: linear-gradient(180deg, var(--lavender), var(--indigo));
   transition: height 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -186,65 +207,82 @@ onBeforeUnmount(() => observer?.disconnect())
 }
 .ai-bar-col.projected .ai-bar-value, .ai-bar-col.projected .ai-bar-year { color: #b03a30; }
 .ai-bar-year { max-width: 100%; text-align: center; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
-.ai-chart-source { margin: 16px 0 0; color: var(--muted); font-size: 0.88rem; }
+.ai-chart-source { margin: 22px 0 0; text-align: center; color: var(--muted); font-size: 0.82rem; }
 @media (prefers-reduced-motion: reduce) {
   .ai-bar { transition: none; }
 }
-.ai-security-bridge { max-width: 760px; margin: 28px 0 0; font-size: 1.08rem; }
-.ai-security-card a { display: inline-block; margin-top: 14px; font-weight: 700; }
-.ai-security-cards {
+
+.ai-incidents {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  margin-top: 20px;
+  gap: clamp(28px, 5vw, 64px);
+  margin-top: clamp(56px, 8vw, 88px);
+  text-align: center;
 }
-.ai-security-card {
-  background: var(--bg-card);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 22px 26px;
-  box-shadow: 0 1px 3px rgba(26, 34, 51, 0.05);
+.ai-incident { display: grid; justify-items: center; gap: 8px; color: var(--text); }
+.ai-incident:hover { text-decoration: none; }
+.ai-incident:hover em { text-decoration: underline; }
+.ai-incident strong {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
-.ai-security-card p { color: var(--muted); margin-bottom: 0; }
-.ai-security-offer {
-  display: grid;
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  gap: clamp(24px, 4vw, 48px);
-  align-items: center;
-  margin-top: 20px;
-  padding: clamp(24px, 4vw, 40px);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--gradient-light);
+.ai-incident span { color: var(--muted); line-height: 1.4; max-width: 24ch; }
+.ai-incident em { font-style: normal; font-weight: 600; font-size: 0.92rem; color: var(--indigo); }
+
+.ai-close { text-align: center; margin-top: clamp(72px, 10vw, 120px); }
+.ai-close h3 {
+  margin: 0;
+  font-size: clamp(2.2rem, 5.5vw, 4rem);
+  font-weight: 800;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
 }
-.ai-security-offer h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
-.ai-security-offer-title { grid-column: 1 / -1; margin: 0; }
-.ai-security-covers { margin: 0; }
-.ai-security-scope { color: var(--muted); }
-.ai-security-actions {
+.ai-close > p:first-of-type {
+  margin: 20px auto 0;
+  color: var(--muted);
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+}
+.ai-checks {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 16px 24px;
-  margin-top: 20px;
+  justify-content: center;
+  gap: 10px;
+  margin: 36px auto 0;
+  padding: 0;
+  list-style: none;
 }
-.ai-security-blog { font-weight: 700; }
+.ai-checks li {
+  margin: 0;
+  padding: 8px 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+.ai-cta {
+  margin-top: 40px;
+  padding: 16px 34px;
+  border-radius: 999px;
+  font-size: 1.05rem;
+}
+.ai-terms { margin: 22px auto 0; color: var(--muted); font-size: 0.95rem; }
+.ai-scope { margin: 6px auto 0; color: var(--muted); font-size: 0.85rem; }
+
 @media (max-width: 820px) {
-  .ai-security-cards, .ai-security-offer { grid-template-columns: minmax(0, 1fr); }
-  .ai-bar-track { height: 130px; }
+  .ai-bar-track { height: 140px; }
   .ai-bar-value { font-size: 0.68rem; }
   .ai-bar-year { font-size: 0.66rem; }
 }
 @media (max-width: 640px) {
-  /* Skip every other label so values and years stay readable on phones.
-     Even columns stay visible, which keeps the latest 2027 projection. */
+  .ai-incidents { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  /* Skip every other label so values and years stay readable on phones. */
   .ai-bar-col:nth-child(odd) .ai-bar-value,
   .ai-bar-col:nth-child(odd) .ai-bar-year { visibility: hidden; }
   .ai-bar-value, .ai-bar-year { white-space: nowrap; }
-  /* The hatched bars and source note already mark projections. Dropping
-     the suffix keeps the last label inside the chart on phones. */
   .ai-bar-est { display: none; }
-  .ai-chart { padding-inline: 14px; }
+  .ai-chart { padding-inline: 16px; border-radius: 22px; }
   .ai-chart-bars { gap: 3px; }
 }
 </style>
