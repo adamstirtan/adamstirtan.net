@@ -73,7 +73,7 @@ onBeforeUnmount(() => observer?.disconnect())
                 :style="{ height: visible ? `${(d.value / max) * 100}%` : '0%', transitionDelay: `${i * 90}ms` }"
               ></div>
             </div>
-            <span class="ai-bar-year">{{ d.year }}{{ d.projected ? ' proj.' : '' }}</span>
+            <span class="ai-bar-year">{{ d.year }}</span>
           </div>
         </div>
         <p class="ai-chart-source">
