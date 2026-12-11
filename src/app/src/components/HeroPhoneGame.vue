@@ -325,7 +325,7 @@ onBeforeUnmount(() => {
           <span class="hint-app">Adam Stirtan</span>
           <span class="hint-time">now</span>
         </div>
-        <span class="hint-title">Tap to win a free consultation</span>
+        <span class="hint-title">Tap to play breakout and win a free consultation!</span>
       </div>
     </div>
     <div v-if="phase === 'playing'" class="hud">
@@ -413,7 +413,7 @@ onBeforeUnmount(() => {
 }
 .hint-icon {
   flex: 0 0 auto;
-  margin-top: 3px;
+  margin-top: 6px;
   width: 24px;
   height: 24px;
   border-radius: 6px;
