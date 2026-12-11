@@ -81,7 +81,7 @@ onBeforeUnmount(() => observer?.disconnect())
         </figcaption>
         <div class="ai-chart-bars" role="img" aria-label="Bar chart of reported internet crime losses rising from 1.5 billion US dollars in 2016 to 20.9 billion in 2025, with projected estimates of 23.7 billion in 2026 and 27.2 billion in 2027">
           <div v-for="(d, i) in losses" :key="d.year" class="ai-bar-col" :class="{ projected: d.projected }">
-            <span class="ai-bar-value">{{ d.value.toFixed(1) }}{{ d.projected ? ' est.' : '' }}</span>
+            <span class="ai-bar-value">{{ d.value.toFixed(1) }}<span v-if="d.projected" class="ai-bar-est"> est.</span></span>
             <div class="ai-bar-track">
               <div
                 class="ai-bar"
@@ -148,17 +148,31 @@ onBeforeUnmount(() => observer?.disconnect())
   gap: clamp(4px, 1.5vw, 14px);
   align-items: end;
 }
-.ai-bar-col { display: grid; justify-items: center; gap: 6px; }
-.ai-bar-value { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--indigo); }
+.ai-bar-col {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.ai-bar-value {
+  max-width: 100%;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--indigo);
+}
 .ai-bar-track {
   display: flex;
   align-items: flex-end;
-  width: 100%;
-  max-width: 56px;
+  box-sizing: border-box;
+  width: min(100%, 56px);
   height: 180px;
   border-bottom: 2px solid var(--line-strong);
 }
 .ai-bar {
+  box-sizing: border-box;
   width: 100%;
   min-height: 0;
   border-radius: 6px 6px 0 0;
@@ -171,7 +185,7 @@ onBeforeUnmount(() => observer?.disconnect())
   border-bottom: 0;
 }
 .ai-bar-col.projected .ai-bar-value, .ai-bar-col.projected .ai-bar-year { color: #b03a30; }
-.ai-bar-year { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+.ai-bar-year { max-width: 100%; text-align: center; font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
 .ai-chart-source { margin: 16px 0 0; color: var(--muted); font-size: 0.88rem; }
 @media (prefers-reduced-motion: reduce) {
   .ai-bar { transition: none; }
@@ -227,5 +241,10 @@ onBeforeUnmount(() => observer?.disconnect())
   .ai-bar-col:nth-child(odd) .ai-bar-value,
   .ai-bar-col:nth-child(odd) .ai-bar-year { visibility: hidden; }
   .ai-bar-value, .ai-bar-year { white-space: nowrap; }
+  /* The hatched bars and source note already mark projections. Dropping
+     the suffix keeps the last label inside the chart on phones. */
+  .ai-bar-est { display: none; }
+  .ai-chart { padding-inline: 14px; }
+  .ai-chart-bars { gap: 3px; }
 }
 </style>
