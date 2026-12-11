@@ -20,6 +20,9 @@ const losses = [
   { year: 2023, value: 12.5 },
   { year: 2024, value: 16.6 },
   { year: 2025, value: 20.9 },
+  // Projected: linear trend fitted to 2021 to 2025 reported losses.
+  { year: 2026, value: 23.7, projected: true },
+  { year: 2027, value: 27.2, projected: true },
 ]
 const max = Math.max(...losses.map((d) => d.value))
 
@@ -61,22 +64,22 @@ onBeforeUnmount(() => observer?.disconnect())
           <strong>Reported internet-crime losses keep climbing</strong>
           <span>US$ billions per year, FBI Internet Crime Complaint Center</span>
         </figcaption>
-        <div class="ai-chart-bars" role="img" aria-label="Bar chart of reported internet crime losses rising from 1.5 billion US dollars in 2016 to 20.9 billion in 2025">
-          <div v-for="(d, i) in losses" :key="d.year" class="ai-bar-col">
-            <span class="ai-bar-value">{{ d.value.toFixed(1) }}</span>
+        <div class="ai-chart-bars" role="img" aria-label="Bar chart of reported internet crime losses rising from 1.5 billion US dollars in 2016 to 20.9 billion in 2025, with projected estimates of 23.7 billion in 2026 and 27.2 billion in 2027">
+          <div v-for="(d, i) in losses" :key="d.year" class="ai-bar-col" :class="{ projected: d.projected }">
+            <span class="ai-bar-value">{{ d.value.toFixed(1) }}{{ d.projected ? ' est.' : '' }}</span>
             <div class="ai-bar-track">
               <div
                 class="ai-bar"
                 :style="{ height: visible ? `${(d.value / max) * 100}%` : '0%', transitionDelay: `${i * 90}ms` }"
               ></div>
             </div>
-            <span class="ai-bar-year">{{ d.year }}</span>
+            <span class="ai-bar-year">{{ d.year }}{{ d.projected ? ' proj.' : '' }}</span>
           </div>
         </div>
         <p class="ai-chart-source">
           Source: FBI IC3 annual reports, 2016 to 2025.
           <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener">2025 report (PDF)</a>.
-          Reported losses only. Most incidents are never reported.
+          Reported losses only. Most incidents are never reported. 2026 and 2027 are projections, estimated from the linear trend in reported losses from 2021 to 2025. They are not FBI figures.
         </p>
       </figure>
 
@@ -88,8 +91,8 @@ onBeforeUnmount(() => observer?.disconnect())
       </div>
 
       <div class="ai-security-offer">
+        <h3 class="ai-security-offer-title">Free to review. Yours to keep, if you want it.</h3>
         <div>
-          <h3>Free to review. Yours to keep, if you want it.</h3>
           <p>
             I scan the basics, then walk you through the findings on a call, free. A written copy of the assessment, or the work to fix what it finds, is paid work we agree on up front.
           </p>
@@ -123,7 +126,7 @@ onBeforeUnmount(() => observer?.disconnect())
 .ai-chart figcaption span { color: var(--muted); font-size: 0.95rem; }
 .ai-chart-bars {
   display: grid;
-  grid-template-columns: repeat(10, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: clamp(4px, 1.5vw, 14px);
   align-items: end;
 }
@@ -144,8 +147,12 @@ onBeforeUnmount(() => observer?.disconnect())
   background: linear-gradient(180deg, var(--lavender), var(--indigo));
   transition: height 900ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.ai-bar-col:last-child .ai-bar { background: linear-gradient(180deg, #e0655a, #b03a30); }
-.ai-bar-col:last-child .ai-bar-value { color: #b03a30; }
+.ai-bar-col.projected .ai-bar {
+  background: repeating-linear-gradient(45deg, rgba(224, 101, 90, 0.45) 0 6px, rgba(176, 58, 48, 0.18) 6px 12px);
+  border: 1px dashed rgba(176, 58, 48, 0.65);
+  border-bottom: 0;
+}
+.ai-bar-col.projected .ai-bar-value, .ai-bar-col.projected .ai-bar-year { color: #b03a30; }
 .ai-bar-year { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
 .ai-chart-source { margin: 16px 0 0; color: var(--muted); font-size: 0.88rem; }
 @media (prefers-reduced-motion: reduce) {
@@ -177,6 +184,7 @@ onBeforeUnmount(() => observer?.disconnect())
   background: var(--gradient-light);
 }
 .ai-security-offer h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
+.ai-security-offer-title { grid-column: 1 / -1; margin: 0; }
 .ai-security-covers { margin: 0; }
 .ai-security-scope { color: var(--muted); }
 .ai-security-actions {
