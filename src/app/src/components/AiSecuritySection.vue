@@ -3,9 +3,24 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
 const cards = [
-  { title: 'Email that is hard to fake', body: 'SPF, DKIM, and DMARC, set up properly.' },
-  { title: 'Accounts that are hard to steal', body: 'MFA, unique passwords, stale access removed.' },
-  { title: 'Systems that recover', body: 'Tested backups, updates, no forgotten open doors.' },
+  {
+    title: 'The fake boss on a video call',
+    body: 'In 2024 an Arup finance employee sent about US$25 million after a video call where the CFO and colleagues were deepfakes. Seeing a familiar face is no longer proof.',
+    href: 'https://www.bleepingcomputer.com/news/security/from-deepfakes-to-helpdesk-impersonation-why-stronger-verification-matters/',
+    link: 'The Arup case',
+  },
+  {
+    title: 'The invoice that looks routine',
+    body: 'Business email compromise cost victims US$3.05 billion in reported losses in 2025. It usually looks like a supplier invoice or a bank-detail change, not a hacker in a hoodie.',
+    href: 'https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf',
+    link: 'FBI IC3 2025 report',
+  },
+  {
+    title: 'The morning nothing opens',
+    body: 'Ransomware disrupted operations at Ganong Bros. in New Brunswick in 2025. For a small team, the question is simple: could you restore yesterday and keep working?',
+    href: 'https://acadiabroadcasting.ca/ganong-in-st-stephen-hit-by-ransomware-cyber-attack/',
+    link: 'The Ganong incident',
+  },
 ]
 
 // Reported internet-crime losses, FBI IC3 annual reports (US$ billions).
@@ -56,7 +71,7 @@ onBeforeUnmount(() => observer?.disconnect())
       <p class="eyebrow">AI Security Audit</p>
       <h2 id="ai-security-title">AI made attacks faster. The defences are still mostly boring.</h2>
       <p class="section-intro">
-        Attackers use AI to find weak spots and write convincing phishing. The fixes have not changed much. They are just easier to neglect.
+        The FBI numbers are abstract. The way in is usually familiar: a boss, an invoice, a login page. AI just makes the fake convincing, fast, and cheap to send to everyone.
       </p>
 
       <figure ref="chart" class="ai-chart" :class="{ visible }">
@@ -83,10 +98,13 @@ onBeforeUnmount(() => observer?.disconnect())
         </p>
       </figure>
 
+      <p class="ai-security-bridge">That is the pattern behind the chart. Not movie hacking. A trusted person, a routine payment, or one weak account, with AI removing the spelling mistakes and awkward pauses that used to give it away.</p>
+
       <div class="ai-security-cards">
         <article v-for="card in cards" :key="card.title" class="ai-security-card">
           <h3>{{ card.title }}</h3>
           <p>{{ card.body }}</p>
+          <a :href="card.href" target="_blank" rel="noopener">{{ card.link }} <span aria-hidden="true">&rarr;</span></a>
         </article>
       </div>
 
@@ -94,7 +112,7 @@ onBeforeUnmount(() => observer?.disconnect())
         <h3 class="ai-security-offer-title">Free to review. Yours to keep, if you want it.</h3>
         <div>
           <p>
-            I scan the basics, then walk you through the findings on a call, free. A written copy of the assessment, or the work to fix what it finds, is paid work we agree on up front.
+            I build and run business systems, so I check the places attackers actually use: email that can be faked, accounts without MFA, backups nobody has tested, and payment habits a convincing fake can exploit. I scan the basics, then walk you through the findings on a call, free, in plain language and in priority order. A written copy of the assessment, or the work to fix what it finds, is paid work we agree on up front.
           </p>
           <p class="ai-security-scope">Practical hardening, not a formal penetration test or compliance audit. If you need one of those, I will say so.</p>
           <div class="ai-security-actions">
@@ -158,6 +176,8 @@ onBeforeUnmount(() => observer?.disconnect())
 @media (prefers-reduced-motion: reduce) {
   .ai-bar { transition: none; }
 }
+.ai-security-bridge { max-width: 760px; margin: 28px 0 0; font-size: 1.08rem; }
+.ai-security-card a { display: inline-block; margin-top: 14px; font-weight: 700; }
 .ai-security-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
