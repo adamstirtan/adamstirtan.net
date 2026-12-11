@@ -62,7 +62,7 @@ onBeforeUnmount(() => observer?.disconnect())
 
       <figure ref="chart" class="ai-chart" :class="{ visible }">
         <figcaption>
-          <strong>US$20.9B</strong>
+          <strong>$20.9B</strong>
           <span>reported losses in 2025, fourteen times a decade ago.</span>
         </figcaption>
         <div class="ai-chart-bars" role="img" aria-label="Bar chart of reported internet crime losses rising from 1.5 billion US dollars in 2016 to 20.9 billion in 2025, with projected estimates of 23.7 billion in 2026 and 27.2 billion in 2027">
