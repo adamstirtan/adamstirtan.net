@@ -413,6 +413,7 @@ onBeforeUnmount(() => {
 }
 .hint-icon {
   flex: 0 0 auto;
+  margin-top: 3px;
   width: 24px;
   height: 24px;
   border-radius: 6px;
