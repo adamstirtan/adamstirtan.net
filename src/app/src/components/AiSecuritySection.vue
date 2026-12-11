@@ -1,38 +1,84 @@
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { RouterLink } from 'vue-router'
 
 const cards = [
-  {
-    title: 'Email that is hard to fake',
-    body: 'SPF, DKIM, and DMARC set up properly, so your domain is harder to impersonate and real mail still gets through.',
-  },
-  {
-    title: 'Accounts that are hard to steal',
-    body: 'Multi-factor authentication everywhere it matters, unique passwords in a manager, and old accounts and access cleaned up.',
-  },
-  {
-    title: 'Systems that recover',
-    body: 'Backups that are tested, not just scheduled. Updates applied. Exposed services reviewed, so the only doors open are the ones you meant to open.',
-  },
+  { title: 'Email that is hard to fake', body: 'SPF, DKIM, and DMARC, set up properly.' },
+  { title: 'Accounts that are hard to steal', body: 'MFA, unique passwords, stale access removed.' },
+  { title: 'Systems that recover', body: 'Tested backups, updates, no forgotten open doors.' },
 ]
 
-const covers = [
-  'Email authentication and impersonation risk',
-  'MFA, passwords, and who has access to what',
-  'Backups and whether a restore actually works',
-  'Publicly exposed services and forgotten accounts',
-  'What your staff should watch for in AI-written phishing',
+// Reported internet-crime losses, FBI IC3 annual reports (US$ billions).
+const losses = [
+  { year: 2016, value: 1.5 },
+  { year: 2017, value: 1.4 },
+  { year: 2018, value: 2.7 },
+  { year: 2019, value: 3.5 },
+  { year: 2020, value: 4.2 },
+  { year: 2021, value: 6.9 },
+  { year: 2022, value: 10.3 },
+  { year: 2023, value: 12.5 },
+  { year: 2024, value: 16.6 },
+  { year: 2025, value: 20.9 },
 ]
+const max = Math.max(...losses.map((d) => d.value))
+
+const chart = ref<HTMLElement | null>(null)
+const visible = ref(false)
+let observer: IntersectionObserver | null = null
+
+onMounted(() => {
+  if (!chart.value || typeof IntersectionObserver === 'undefined') {
+    visible.value = true
+    return
+  }
+  observer = new IntersectionObserver(
+    (entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        visible.value = true
+        observer?.disconnect()
+      }
+    },
+    { threshold: 0.35 },
+  )
+  observer.observe(chart.value)
+})
+
+onBeforeUnmount(() => observer?.disconnect())
 </script>
 
 <template>
   <section class="section ai-security" id="ai-security-audit" aria-labelledby="ai-security-title">
     <div class="wrap">
-      <p class="eyebrow">Security, in plain language</p>
+      <p class="eyebrow">AI Security Audit</p>
       <h2 id="ai-security-title">AI made attacks faster. The defences are still mostly boring.</h2>
       <p class="section-intro">
-        Attackers now use AI to find weak spots, write convincing phishing emails, and move faster than a small team can patch. That sounds dramatic, but the things that actually stop most break-ins have not changed much. They are just easier to neglect than they used to be.
+        Attackers use AI to find weak spots and write convincing phishing. The fixes have not changed much. They are just easier to neglect.
       </p>
+
+      <figure ref="chart" class="ai-chart" :class="{ visible }">
+        <figcaption>
+          <strong>Reported internet-crime losses keep climbing</strong>
+          <span>US$ billions per year, FBI Internet Crime Complaint Center</span>
+        </figcaption>
+        <div class="ai-chart-bars" role="img" aria-label="Bar chart of reported internet crime losses rising from 1.5 billion US dollars in 2016 to 20.9 billion in 2025">
+          <div v-for="(d, i) in losses" :key="d.year" class="ai-bar-col">
+            <span class="ai-bar-value">{{ d.value.toFixed(1) }}</span>
+            <div class="ai-bar-track">
+              <div
+                class="ai-bar"
+                :style="{ height: visible ? `${(d.value / max) * 100}%` : '0%', transitionDelay: `${i * 90}ms` }"
+              ></div>
+            </div>
+            <span class="ai-bar-year">{{ d.year }}</span>
+          </div>
+        </div>
+        <p class="ai-chart-source">
+          Source: FBI IC3 annual reports, 2016 to 2025.
+          <a href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener">2025 report (PDF)</a>.
+          Reported losses only. Most incidents are never reported.
+        </p>
+      </figure>
 
       <div class="ai-security-cards">
         <article v-for="card in cards" :key="card.title" class="ai-security-card">
@@ -43,45 +89,79 @@ const covers = [
 
       <div class="ai-security-offer">
         <div>
-          <p class="eyebrow">AI Security Audit</p>
-          <h3>A practical security audit for small teams</h3>
+          <h3>Free to review. Yours to keep, if you want it.</h3>
           <p>
-            I review the basics that matter most for a business your size and walk you through what I find, in order of importance. No scare tactics, no 90-page report, no tools you do not need.
+            I scan the basics, then walk you through the findings on a call, free. A written copy of the assessment, or the work to fix what it finds, is paid work we agree on up front.
           </p>
-          <p>
-            The initial scans and assessment are free to review with me over a call, so you can hear the findings and ask questions before deciding anything. If you want a written copy of the assessment to keep, or you would like me to do the work it recommends, that is paid work we agree on up front.
-          </p>
-          <p class="ai-security-scope">
-            This is practical hardening and hygiene. It is not a formal penetration test or compliance audit. If you need one of those, I will tell you and help you find the right person.
-          </p>
+          <p class="ai-security-scope">Practical hardening, not a formal penetration test or compliance audit. If you need one of those, I will say so.</p>
           <div class="ai-security-actions">
             <RouterLink class="btn btn-primary" :to="{ name: 'contact' }">Book a free review call</RouterLink>
-            <RouterLink class="ai-security-blog" :to="{ name: 'blog' }">Read my notes on security <span aria-hidden="true">&rarr;</span></RouterLink>
+            <RouterLink class="ai-security-blog" :to="{ name: 'blog' }">Security notes <span aria-hidden="true">&rarr;</span></RouterLink>
           </div>
         </div>
-        <div>
-          <h4>What it covers</h4>
-          <ul>
-            <li v-for="item in covers" :key="item">{{ item }}</li>
-          </ul>
-        </div>
+        <ul class="ai-security-covers">
+          <li>Email authentication and impersonation</li>
+          <li>MFA, passwords, and access</li>
+          <li>Backups and restore testing</li>
+          <li>Exposed services, forgotten accounts</li>
+          <li>AI-written phishing, what to watch for</li>
+        </ul>
       </div>
     </div>
   </section>
 </template>
 
 <style scoped>
+.ai-chart {
+  margin: 36px 0 0;
+  padding: clamp(20px, 4vw, 32px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+}
+.ai-chart figcaption { display: grid; gap: 2px; margin-bottom: 20px; }
+.ai-chart figcaption span { color: var(--muted); font-size: 0.95rem; }
+.ai-chart-bars {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: clamp(4px, 1.5vw, 14px);
+  align-items: end;
+}
+.ai-bar-col { display: grid; justify-items: center; gap: 6px; }
+.ai-bar-value { font-family: var(--font-mono); font-size: 0.8rem; font-weight: 700; color: var(--indigo); }
+.ai-bar-track {
+  display: flex;
+  align-items: flex-end;
+  width: 100%;
+  max-width: 56px;
+  height: 180px;
+  border-bottom: 2px solid var(--line-strong);
+}
+.ai-bar {
+  width: 100%;
+  min-height: 0;
+  border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--lavender), var(--indigo));
+  transition: height 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ai-bar-col:last-child .ai-bar { background: linear-gradient(180deg, #e0655a, #b03a30); }
+.ai-bar-col:last-child .ai-bar-value { color: #b03a30; }
+.ai-bar-year { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+.ai-chart-source { margin: 16px 0 0; color: var(--muted); font-size: 0.88rem; }
+@media (prefers-reduced-motion: reduce) {
+  .ai-bar { transition: none; }
+}
 .ai-security-cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
-  margin-top: 36px;
+  margin-top: 20px;
 }
 .ai-security-card {
   background: var(--bg-card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: 26px;
+  padding: 22px 26px;
   box-shadow: 0 1px 3px rgba(26, 34, 51, 0.05);
 }
 .ai-security-card p { color: var(--muted); margin-bottom: 0; }
@@ -89,6 +169,7 @@ const covers = [
   display: grid;
   grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   gap: clamp(24px, 4vw, 48px);
+  align-items: center;
   margin-top: 20px;
   padding: clamp(24px, 4vw, 40px);
   border: 1px solid var(--line);
@@ -96,18 +177,20 @@ const covers = [
   background: var(--gradient-light);
 }
 .ai-security-offer h3 { font-size: clamp(1.4rem, 3vw, 1.9rem); }
-.ai-security-offer h4 { margin: 0 0 0.75em; font-size: 1.05rem; }
-.ai-security-offer ul { margin-bottom: 0; }
+.ai-security-covers { margin: 0; }
 .ai-security-scope { color: var(--muted); }
 .ai-security-actions {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 16px 24px;
-  margin-top: 24px;
+  margin-top: 20px;
 }
 .ai-security-blog { font-weight: 700; }
 @media (max-width: 820px) {
   .ai-security-cards, .ai-security-offer { grid-template-columns: minmax(0, 1fr); }
+  .ai-bar-track { height: 130px; }
+  .ai-bar-value { font-size: 0.68rem; }
+  .ai-bar-year { font-size: 0.66rem; }
 }
 </style>
