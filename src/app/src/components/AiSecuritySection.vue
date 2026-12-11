@@ -221,4 +221,11 @@ onBeforeUnmount(() => observer?.disconnect())
   .ai-bar-value { font-size: 0.68rem; }
   .ai-bar-year { font-size: 0.66rem; }
 }
+@media (max-width: 640px) {
+  /* Skip every other label so values and years stay readable on phones.
+     Even columns stay visible, which keeps the latest 2027 projection. */
+  .ai-bar-col:nth-child(odd) .ai-bar-value,
+  .ai-bar-col:nth-child(odd) .ai-bar-year { visibility: hidden; }
+  .ai-bar-value, .ai-bar-year { white-space: nowrap; }
+}
 </style>
