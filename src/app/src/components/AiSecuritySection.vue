@@ -49,7 +49,7 @@ onBeforeUnmount(() => observer?.disconnect())
     <div class="wrap ai-grid">
       <div class="ai-copy">
         <p class="eyebrow">AI Security Audit</p>
-        <h2 id="ai-security-title">The con got convincing. Get hard to con.</h2>
+        <h2 id="ai-security-title">The next cybercrime story doesn't have to be yours.</h2>
         <p class="ai-sub">
           AI removed every tell from the fake invoice and the familiar voice. I check the weak
           spots in your email, accounts, backups, and access, then tell you what to fix first.
