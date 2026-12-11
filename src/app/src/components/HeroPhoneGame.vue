@@ -398,7 +398,7 @@ onBeforeUnmount(() => {
   left: 10px;
   right: 10px;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 10px;
   padding: 12px;
   border-radius: 24px;
