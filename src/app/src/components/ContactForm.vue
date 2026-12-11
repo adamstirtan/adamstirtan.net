@@ -1,10 +1,15 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
+const isAuditRequest = route.query.topic === 'ai-security-audit'
 
 const topics = [
   'Build something new',
   'Fix or improve existing software',
   'Connect tools or automate work',
+  'AI Security Audit',
   'Not sure yet',
 ]
 
@@ -13,12 +18,13 @@ const goals = [
   'Reduce manual work',
   'Launch or improve a product',
   'Clean up a messy process',
+  'Reduce security risk',
   'Something else',
 ]
 
-const step = ref(1)
-const topic = ref('')
-const goal = ref('')
+const step = ref(isAuditRequest ? 3 : 1)
+const topic = ref(isAuditRequest ? 'AI Security Audit' : '')
+const goal = ref(isAuditRequest ? 'Reduce security risk' : '')
 
 const form = reactive({
   name: '',

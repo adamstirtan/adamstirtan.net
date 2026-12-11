@@ -95,7 +95,7 @@ onBeforeUnmount(() => observer?.disconnect())
           </p>
           <p class="ai-security-scope">Practical hardening, not a formal penetration test or compliance audit. If you need one of those, I will say so.</p>
           <div class="ai-security-actions">
-            <RouterLink class="btn btn-primary" :to="{ name: 'contact' }">Book a free review call</RouterLink>
+            <RouterLink class="btn btn-primary" :to="{ name: 'contact', query: { topic: 'ai-security-audit' } }">Book a free review call</RouterLink>
             <RouterLink class="ai-security-blog" :to="{ name: 'blog' }">Security notes <span aria-hidden="true">&rarr;</span></RouterLink>
           </div>
         </div>

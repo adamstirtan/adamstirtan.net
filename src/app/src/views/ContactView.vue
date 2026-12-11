@@ -1,15 +1,20 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useRoute } from 'vue-router'
 import ContactForm from '../components/ContactForm.vue'
 import ContactMap from '../components/ContactMap.vue'
+
+const route = useRoute()
+const isAuditRequest = computed(() => route.query.topic === 'ai-security-audit')
 </script>
 
 <template>
   <section class="section contact-page-hero">
     <div class="wrap contact-grid contact-page-grid">
       <div>
-        <p class="eyebrow">Contact</p>
-        <h1>Tell me what you&rsquo;re trying to build.</h1>
-        <p class="section-intro">Answer two quick questions and leave your email. I&rsquo;ll reply and we can work out whether I&rsquo;m the right person for it.</p>
+        <p class="eyebrow">{{ isAuditRequest ? 'AI Security Audit' : 'Contact' }}</p>
+        <h1>{{ isAuditRequest ? 'Book your free review call.' : 'Tell me what you’re trying to build.' }}</h1>
+        <p class="section-intro">{{ isAuditRequest ? 'Leave your name and email. I’ll reply to set up a call to walk through the findings.' : 'Answer two quick questions and leave your email. I’ll reply and we can work out whether I’m the right person for it.' }}</p>
 
         <aside class="contact-direct glass-panel">
           <h2>Prefer to reach out directly?</h2>
