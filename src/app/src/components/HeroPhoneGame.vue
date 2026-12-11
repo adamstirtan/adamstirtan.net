@@ -319,14 +319,13 @@ onBeforeUnmount(() => {
   <div ref="root" class="phone-game" :class="{ playing, blurred: phase !== 'idle' }" @pointermove="move" @pointerdown="move" @click="phase === 'idle' && start()">
     <canvas ref="canvas" aria-hidden="true" />
     <div v-if="phase === 'idle' && showHint" class="hint" role="status">
-      <img class="hint-icon" src="/logo-icon.png" alt="" width="38" height="38" />
+      <img class="hint-icon" src="/logo-icon.png" alt="" width="28" height="28" />
       <div class="hint-text">
         <div class="hint-meta">
           <span class="hint-app">Adam Stirtan</span>
           <span class="hint-time">now</span>
         </div>
         <span class="hint-title">Tap to win a free consultation</span>
-        <span class="hint-body">Clear my name, claim your prize.</span>
       </div>
     </div>
     <div v-if="phase === 'playing'" class="hud">
@@ -414,9 +413,9 @@ onBeforeUnmount(() => {
 }
 .hint-icon {
   flex: 0 0 auto;
-  width: 38px;
-  height: 38px;
-  border-radius: 9px;
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
   object-fit: cover;
   box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08);
 }
@@ -434,7 +433,6 @@ onBeforeUnmount(() => {
 }
 .hint-time { flex: 0 0 auto; font-size: 12px; color: rgba(60, 60, 67, 0.6); }
 .hint-title { font-size: 15px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
-.hint-body { font-size: 15px; line-height: 1.3; font-weight: 400; color: rgba(28, 28, 30, 0.88); }
 @keyframes hint-in {
   from { opacity: 0; transform: translateY(-18px) scale(0.97); }
   to { opacity: 1; transform: translateY(0) scale(1); }
