@@ -56,7 +56,7 @@ onBeforeUnmount(() => observer?.disconnect())
           incident.
         </p>
         <div class="ai-actions">
-          <RouterLink class="btn btn-primary ai-cta" :to="{ name: 'contact', query: { topic: 'ai-security-audit' } }">Book a free review call</RouterLink>
+          <RouterLink class="btn btn-primary" :to="{ name: 'contact', query: { topic: 'ai-security-audit' } }">Book a free review call</RouterLink>
         </div>
       </div>
 
@@ -112,8 +112,6 @@ onBeforeUnmount(() => observer?.disconnect())
   max-width: 46ch;
 }
 .ai-actions { margin-top: 28px; }
-.ai-cta { padding: 14px 30px; border-radius: 999px; font-size: 1.02rem; }
-.ai-terms { margin: 14px 0 0; color: var(--muted); font-size: 0.88rem; }
 
 .ai-chart {
   margin: 0;
