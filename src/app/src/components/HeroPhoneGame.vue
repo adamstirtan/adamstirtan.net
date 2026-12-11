@@ -318,10 +318,16 @@ onBeforeUnmount(() => {
 <template>
   <div ref="root" class="phone-game" :class="{ playing, blurred: phase !== 'idle' }" @pointermove="move" @pointerdown="move" @click="phase === 'idle' && start()">
     <canvas ref="canvas" aria-hidden="true" />
-    <div v-if="phase === 'idle' && showHint" class="hint">
-      <span class="hint-app">ADAM STIRTAN</span>
-      <span class="hint-title">Tap to win a free consultation</span>
-      <span class="hint-body">Clear my name, claim your prize.</span>
+    <div v-if="phase === 'idle' && showHint" class="hint" role="status">
+      <img class="hint-icon" src="/logo-icon.png" alt="" width="38" height="38" />
+      <div class="hint-text">
+        <div class="hint-meta">
+          <span class="hint-app">Adam Stirtan</span>
+          <span class="hint-time">now</span>
+        </div>
+        <span class="hint-title">Tap to win a free consultation</span>
+        <span class="hint-body">Clear my name, claim your prize.</span>
+      </div>
     </div>
     <div v-if="phase === 'playing'" class="hud">
       <span>{{ score.toLocaleString() }}</span>
@@ -387,10 +393,55 @@ onBeforeUnmount(() => {
 }
 .phone-game.playing .paddle { width: 24%; height: 8px; bottom: 10px; background: #fff; cursor: none; }
 
-.hint { position:absolute; top:44px; left:12px; right:12px; display:flex; flex-direction:column; gap:1px; padding:10px 14px; border-radius:22px; color:#fff; background:rgba(28,30,58,.72); backdrop-filter:blur(14px); border:1px solid rgba(255,255,255,.18); box-shadow:0 10px 30px rgba(0,0,0,.35); animation:hint-in .55s cubic-bezier(.2,.9,.25,1.2) both; }
-.hint-app { font-size:10px; font-weight:700; letter-spacing:.12em; opacity:.65; }
-.hint-title { font-size:15px; font-weight:800; }
-.hint-body { font-size:13px; opacity:.85; }
+.hint {
+  position: absolute;
+  top: 44px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 24px;
+  color: #1c1c1e;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  background: rgba(248, 248, 250, 0.78);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  backdrop-filter: blur(24px) saturate(180%);
+  border: 0.5px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 0.5px 0 rgba(255, 255, 255, 0.65);
+  animation: hint-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hint-icon {
+  flex: 0 0 auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  object-fit: cover;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08);
+}
+.hint-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
+.hint-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.hint-app {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: rgba(60, 60, 67, 0.72);
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.hint-time { flex: 0 0 auto; font-size: 12px; color: rgba(60, 60, 67, 0.6); }
+.hint-title { font-size: 15px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
+.hint-body { font-size: 15px; line-height: 1.3; font-weight: 400; color: rgba(28, 28, 30, 0.88); }
+@keyframes hint-in {
+  from { opacity: 0; transform: translateY(-18px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hint { animation: none; }
+}
 @keyframes hint-bob { 0%,100%{transform:translate(-50%,0) rotate(-3deg) scale(1)} 50%{transform:translate(-50%,-5px) rotate(-1deg) scale(1.05)} }
 .hud { position:absolute; top:26px; left:0; right:0; display:flex; justify-content:center; gap:8px; color:#fff; font-weight:900; font-size:20px; text-shadow:0 2px 8px rgba(0,0,0,.6); pointer-events:none; }
 .mult { color:#fbbf24; }
