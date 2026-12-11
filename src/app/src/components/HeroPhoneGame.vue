@@ -319,7 +319,7 @@ onBeforeUnmount(() => {
   <div ref="root" class="phone-game" :class="{ playing, blurred: phase !== 'idle' }" @pointermove="move" @pointerdown="move" @click="phase === 'idle' && start()">
     <canvas ref="canvas" aria-hidden="true" />
     <div v-if="phase === 'idle' && showHint" class="hint" role="status">
-      <img class="hint-icon" src="/logo-icon.png" alt="" width="28" height="28" />
+      <img class="hint-icon" src="/logo-icon.png" alt="" width="24" height="24" />
       <div class="hint-text">
         <div class="hint-meta">
           <span class="hint-app">Adam Stirtan</span>
@@ -398,9 +398,9 @@ onBeforeUnmount(() => {
   left: 10px;
   right: 10px;
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   gap: 10px;
-  padding: 10px 12px;
+  padding: 12px;
   border-radius: 24px;
   color: #1c1c1e;
   font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
@@ -413,9 +413,9 @@ onBeforeUnmount(() => {
 }
 .hint-icon {
   flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
-  border-radius: 7px;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
   object-fit: cover;
   box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08);
 }
