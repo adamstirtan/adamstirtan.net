@@ -90,10 +90,10 @@ export const portfolioProjects: readonly Project[] = [
     logo: { src: '/assets/icons/christmas-party.webp' },
     tone: 'amber',
     synopsis: 'A Christmas party games app with a live leaderboard, guestbook, movie voting, and an AI photo booth.',
-    description: 'Guests join with just a name and play nine phone games for party points, from a mouth-controlled cookie crunch to a Super Mario Bros. 3 score race. A guestbook takes signatures and framed photos, candy canes vote on the best Christmas movie, and a TV screensaver shows the leaderboard, highlights, and a join QR code. An AI photo booth turns guest photos into Christmas scenes, and the results scroll through the games page. Built for our family party, so it is seasonal and may be offline after Christmas.',
+    description: 'Guests joined with just a name and played nine phone games for party points, from a mouth-controlled cookie crunch to a Super Mario Bros. 3 score race. A guestbook took signatures and framed photos, candy canes voted on the best Christmas movie, and a TV screensaver showed the leaderboard, highlights, and a join QR code. An AI photo booth turned guest photos into Christmas scenes, and the results scrolled through the games page. The party is over and the app is archived, with the final leaderboard, guestbook, and photos preserved in the repo.',
     technologies: ['Vue', 'Azure', 'C# / .NET', 'Airtable'],
     media: { kind: 'screenshots', images: [{ src: '/assets/christmas-party.jpg', title: 'Christmas party games, leaderboard, and photo booth', width: 1600, height: 533 }] },
-    url: 'https://christmas.adamstirtan.net',
+    url: 'https://github.com/adamstirtan/christmas-party-2026',
   },
   {
     name: 'Photomosaic NES',
