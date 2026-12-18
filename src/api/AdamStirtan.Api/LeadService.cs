@@ -3,10 +3,11 @@ using System.Text.Json.Nodes;
 namespace AdamStirtan.Api;
 
 /// <summary>
-/// Validates a contact-form submission and stores it as a lead in Airtable.
-/// Mirrors Norgard's LeadService.SubmitAsync, adapted to the .EXE form fields.
+/// Validates a contact-form submission and emails it to Adam via Gmail SMTP.
+/// The hero Breakout lead claim posts to the same endpoint and also arrives
+/// as an email.
 /// </summary>
-public sealed class LeadService(AirtableClient airtable)
+public sealed class LeadService(GmailSmtpClient mail)
 {
     public async Task<JsonObject> SubmitAsync(JsonObject input, CancellationToken ct)
     {
@@ -25,7 +26,7 @@ public sealed class LeadService(AirtableClient airtable)
         Require(phone.Length == 0 || (phone.Length is >= 7 and <= 50 && phone.Count(char.IsDigit) >= 7), "Enter a phone number with at least 7 digits.");
         Require(message.Length is > 0 and <= 5000, "Tell us what's slowing you down (up to 5000 characters).");
 
-        var id = await airtable.CreateLeadAsync(name, business, email, phone, message, ct);
+        var id = await mail.SendLeadAsync(name, business, email, phone, message, ct);
         return new JsonObject { ["id"] = id };
     }
 

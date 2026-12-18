@@ -1,21 +1,15 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, ref } from 'vue'
 import { RouterLink } from 'vue-router'
-import { formatDate } from '../blog/posts'
-import { fetchPosts, type BlogPostSummary } from '../blog/api'
+import { formatDate, posts } from '../blog/posts'
 
 const PAGE_SIZE = 6
 
-const posts = ref<BlogPostSummary[] | null>(null)
-
-onMounted(async () => {
-  posts.value = await fetchPosts()
-})
 
 // posts is newest first: the first article is the featured one, the rest
 // fill a paginated 2-column grid, also newest first.
-const featured = computed(() => (posts.value ?? [])[0])
-const rest = computed(() => (posts.value ?? []).slice(1))
+const featured = computed(() => posts[0])
+const rest = computed(() => posts.slice(1))
 const page = ref(1)
 const pageCount = computed(() => Math.max(1, Math.ceil(rest.value.length / PAGE_SIZE)))
 const pagePosts = computed(() =>
@@ -40,9 +34,7 @@ function goToPage(n: number): void {
 
   <section class="section section-tint" aria-label="Blog articles">
     <div class="wrap">
-      <p v-if="posts === null">Loading articles&hellip;</p>
-
-      <template v-else>
+      <template>
         <article v-if="featured" class="card blog-card blog-featured">
           <img
             v-if="featured.image"

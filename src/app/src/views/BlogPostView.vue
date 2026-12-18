@@ -1,20 +1,12 @@
 <script setup lang="ts">
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { formatDate, type BlogPost } from '../blog/posts'
-import { fetchPost } from '../blog/api'
+import { formatDate, getPost } from '../blog/posts'
 import { renderMarkdown } from '../blog/markdown'
 
 const props = defineProps<{ slug: string }>()
-const post = ref<BlogPost | null>(null)
-const loaded = ref(false)
+const post = computed(() => getPost(props.slug) ?? null)
 const renderedBody = computed(() => (post.value ? renderMarkdown(post.value.body) : ''))
-
-async function load(): Promise<void> {
-  loaded.value = false
-  post.value = (await fetchPost(props.slug)) ?? null
-  loaded.value = true
-}
 
 async function copyCode(event: MouseEvent): Promise<void> {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-copy-code]')
@@ -28,16 +20,12 @@ async function copyCode(event: MouseEvent): Promise<void> {
     button.textContent = original
   }, 1600)
 }
-
-onMounted(load)
-watch(() => props.slug, load)
 </script>
 
 <template>
   <section class="section">
     <div class="wrap blog-wrap">
-      <p v-if="!loaded">Loading article&hellip;</p>
-      <template v-else-if="post">
+      <template v-if="post">
         <p><RouterLink to="/blog" class="blog-back">&larr; All articles</RouterLink></p>
         <figure v-if="post.image" class="blog-hero">
           <img :src="post.image" :alt="`Illustrative image for: ${post.title}`" class="blog-hero-image" />
