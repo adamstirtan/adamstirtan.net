@@ -20,7 +20,10 @@ const routes: RouteRecordRaw[] = [
 export const router = createRouter({
   history: createWebHistory(),
   routes,
-  scrollBehavior(to, _from, savedPosition) {
+  scrollBehavior(to, from, savedPosition) {
+    // Blog pagination changes only the ?page= query on the same route;
+    // BlogListView scrolls to the top of the list itself after rendering.
+    if (to.name === 'blog' && from.name === 'blog') return false
     if (savedPosition) return savedPosition
     if (to.hash) {
       // Wait a tick so the target view has mounted before scrolling to it.
