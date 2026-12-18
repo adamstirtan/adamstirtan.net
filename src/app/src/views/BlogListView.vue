@@ -34,73 +34,71 @@ function goToPage(n: number): void {
 
   <section class="section section-tint" aria-label="Blog articles">
     <div class="wrap">
-      <template>
-        <article v-if="featured" class="card blog-card blog-featured">
+      <article v-if="featured" class="card blog-card blog-featured">
+        <img
+          v-if="featured.image"
+          :src="featured.image"
+          :alt="`Illustrative image for: ${featured.title}`"
+          class="blog-card-image"
+        />
+        <p class="eyebrow">Latest article</p>
+        <p class="blog-date">{{ formatDate(featured.date) }}</p>
+        <h2>
+          <RouterLink :to="`/blog/${featured.slug}`">{{ featured.title }}</RouterLink>
+        </h2>
+        <p>{{ featured.excerpt }}</p>
+        <RouterLink :to="`/blog/${featured.slug}`" class="blog-read">Read the article &rarr;</RouterLink>
+      </article>
+
+      <div v-if="rest.length > 0" id="more-articles" ref="gridEl" class="blog-grid">
+        <article v-for="post in pagePosts" :key="post.slug" class="card blog-card">
           <img
-            v-if="featured.image"
-            :src="featured.image"
-            :alt="`Illustrative image for: ${featured.title}`"
+            v-if="post.image"
+            :src="post.image"
+            :alt="`Illustrative image for: ${post.title}`"
             class="blog-card-image"
           />
-          <p class="eyebrow">Latest article</p>
-          <p class="blog-date">{{ formatDate(featured.date) }}</p>
+          <p class="blog-date">{{ formatDate(post.date) }}</p>
           <h2>
-            <RouterLink :to="`/blog/${featured.slug}`">{{ featured.title }}</RouterLink>
+            <RouterLink :to="`/blog/${post.slug}`">{{ post.title }}</RouterLink>
           </h2>
-          <p>{{ featured.excerpt }}</p>
-          <RouterLink :to="`/blog/${featured.slug}`" class="blog-read">Read the article &rarr;</RouterLink>
+          <p>{{ post.excerpt }}</p>
+          <RouterLink :to="`/blog/${post.slug}`" class="blog-read">Read the article &rarr;</RouterLink>
         </article>
+      </div>
 
-        <div v-if="rest.length > 0" id="more-articles" ref="gridEl" class="blog-grid">
-          <article v-for="post in pagePosts" :key="post.slug" class="card blog-card">
-            <img
-              v-if="post.image"
-              :src="post.image"
-              :alt="`Illustrative image for: ${post.title}`"
-              class="blog-card-image"
-            />
-            <p class="blog-date">{{ formatDate(post.date) }}</p>
-            <h2>
-              <RouterLink :to="`/blog/${post.slug}`">{{ post.title }}</RouterLink>
-            </h2>
-            <p>{{ post.excerpt }}</p>
-            <RouterLink :to="`/blog/${post.slug}`" class="blog-read">Read the article &rarr;</RouterLink>
-          </article>
-        </div>
-
-        <nav v-if="rest.length > 0" class="pagination" aria-label="Blog pages">
-          <button
-            type="button"
-            class="page-btn"
-            :disabled="page === 1"
-            aria-label="Previous page"
-            @click="goToPage(page - 1)"
-          >
-            &larr; Prev
-          </button>
-          <button
-            v-for="n in pageCount"
-            :key="n"
-            type="button"
-            class="page-btn"
-            :class="{ active: n === page }"
-            :aria-current="n === page ? 'page' : undefined"
-            :aria-label="`Page ${n}`"
-            @click="goToPage(n)"
-          >
-            {{ n }}
-          </button>
-          <button
-            type="button"
-            class="page-btn"
-            :disabled="page === pageCount"
-            aria-label="Next page"
-            @click="goToPage(page + 1)"
-          >
-            Next &rarr;
-          </button>
-        </nav>
-      </template>
+      <nav v-if="rest.length > 0" class="pagination" aria-label="Blog pages">
+        <button
+          type="button"
+          class="page-btn"
+          :disabled="page === 1"
+          aria-label="Previous page"
+          @click="goToPage(page - 1)"
+        >
+          &larr; Prev
+        </button>
+        <button
+          v-for="n in pageCount"
+          :key="n"
+          type="button"
+          class="page-btn"
+          :class="{ active: n === page }"
+          :aria-current="n === page ? 'page' : undefined"
+          :aria-label="`Page ${n}`"
+          @click="goToPage(n)"
+        >
+          {{ n }}
+        </button>
+        <button
+          type="button"
+          class="page-btn"
+          :disabled="page === pageCount"
+          aria-label="Next page"
+          @click="goToPage(page + 1)"
+        >
+          Next &rarr;
+        </button>
+      </nav>
     </div>
   </section>
 </template>
