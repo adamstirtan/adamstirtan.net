@@ -35,6 +35,10 @@ cd src/api/AdamStirtan.Api && func start
 
 The blog works without the API. The contact wizard needs the API to send notes.
 
+The homepage demo phone also works without the API. Swipe or drag up, or use
+the Unlock button. The phone's right-side button locks it from any app. The apps
+reset when you reload the page; only the Breakout high score is saved in the browser.
+
 ## Contact delivery
 
 The API delivers notes through Gmail SMTP. Set `GMAIL_SMTP_APP_PASSWORD` to

@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 
 const root = ref<HTMLElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const playing = ref(false)
 const phase = ref<'idle' | 'playing' | 'results'>('idle')
-const showHint = ref(false)
 const score = ref(0)
 const highScore = ref(0)
 const multiplier = ref(1)
@@ -262,6 +261,7 @@ function finish() {
     } catch (error) {
       console.warn('Could not save the Breakout high score.', error)
     }
+    void nextTick(() => root.value?.querySelector('button')?.focus({ preventScroll: true }))
   }
 }
 
@@ -285,12 +285,29 @@ function start() {
   last = 0
   draw()
   raf = requestAnimationFrame(step)
+  void nextTick(() => root.value?.focus({ preventScroll: true }))
 }
 
 function move(event: PointerEvent) {
   if (!playing.value || !root.value) return
   const rect = root.value.getBoundingClientRect()
-  paddleX.value = Math.max(0.12, Math.min(0.88, (event.clientX - rect.left) / rect.width))
+  movePaddle((event.clientX - rect.left) / rect.width)
+}
+
+function movePaddle(position: number) {
+  paddleX.value = Math.max(0.12, Math.min(0.88, position))
+}
+
+function grabPaddle(event: PointerEvent) {
+  if (!playing.value || !event.isPrimary || event.button !== 0) return
+  root.value?.setPointerCapture(event.pointerId)
+  move(event)
+}
+
+function moveWithKeys(event: KeyboardEvent) {
+  if (!playing.value || (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight')) return
+  event.preventDefault()
+  movePaddle(paddleX.value + (event.key === 'ArrowLeft' ? -0.055 : 0.055))
 }
 
 function resize() {
@@ -306,7 +323,6 @@ function resize() {
 }
 
 let observer: ResizeObserver | undefined
-let hintTimer: number | undefined
 onMounted(() => {
   try {
     const savedScore = Number(localStorage.getItem(highScoreKey))
@@ -314,135 +330,62 @@ onMounted(() => {
   } catch (error) {
     console.warn('Could not load the Breakout high score.', error)
   }
-  hintTimer = window.setTimeout(() => { showHint.value = true }, 2000)
   resize()
   observer = new ResizeObserver(resize)
   if (root.value) observer.observe(root.value)
 })
 onBeforeUnmount(() => {
-  window.clearTimeout(hintTimer)
   cancelAnimationFrame(raf)
   observer?.disconnect()
 })
 </script>
 
 <template>
-  <div ref="root" class="phone-game" :class="{ playing, blurred: phase !== 'idle' }" @pointermove="move" @pointerdown="move" @click="phase === 'idle' && start()">
+  <div ref="root" class="phone-game" :class="{ playing }" role="group" aria-label="Breakout play area" tabindex="-1" @pointermove="move" @pointerdown="grabPaddle" @keydown="moveWithKeys">
     <canvas ref="canvas" aria-hidden="true" />
-    <div v-if="phase === 'idle' && showHint" class="hint" role="status">
-      <img class="hint-icon" src="/logo-icon.png" alt="" width="24" height="24" />
-      <div class="hint-text">
-        <div class="hint-meta">
-          <span class="hint-app">Adam Stirtan</span>
-          <span class="hint-time">now</span>
-        </div>
-        <span class="hint-title">Tap to play Breakout!</span>
-      </div>
+    <div v-if="phase === 'idle'" class="panel">
+      <p>Clear the bricks without dropping the ball. Move with your mouse, drag, or use the arrow keys.</p>
+      <p v-if="highScore">High score: {{ highScore.toLocaleString('en-CA') }}</p>
+      <button type="button" class="replay" @click="start">Play</button>
     </div>
     <div v-if="phase === 'playing'" class="hud">
       <span>{{ score.toLocaleString() }}</span>
       <span v-if="multiplier > 1" class="mult">x{{ multiplier }}</span>
     </div>
-    <div v-if="phase === 'results'" class="panel" @click.stop>
+    <div v-if="phase === 'results'" class="panel">
       <div class="scores" role="status">
         <h3>High score: {{ highScore.toLocaleString('en-CA') }}</h3>
         <p>Your score: {{ score.toLocaleString('en-CA') }}</p>
       </div>
       <button type="button" class="replay" @click="start">Play again</button>
     </div>
-    <button
-      v-if="phase === 'idle' || phase === 'playing'"
-      type="button"
+    <span
+      v-if="phase === 'playing'"
       class="paddle"
       :style="{ left: `${paddleX * 100}%` }"
-      aria-label="Play"
-      @click="start"
+      aria-hidden="true"
     />
   </div>
 </template>
 
 <style scoped>
-.phone-game { position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+.phone-game { position: absolute; inset: 0; }
+.phone-game:focus-visible { outline-offset: -3px; }
 .phone-game canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.35s ease; }
 .phone-game.playing canvas { opacity: 1; }
 .phone-game.playing { touch-action: none; cursor: none; }
 .paddle {
   position: absolute;
-  bottom: 7px;
-  width: 32%;
-  height: 4px;
-  padding: 0;
-  border: 0;
+  top: 95.5%;
+  width: 24%;
+  height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.85);
+  background: #fff;
   transform: translateX(-50%);
-  cursor: pointer;
-  transition: width 0.25s ease, height 0.25s ease, bottom 0.25s ease;
+  pointer-events: none;
 }
-.paddle::before { content: ""; position: absolute; inset: -14px -8px; }
-.phone-game:not(.playing) .paddle { animation: handle-pulse 1.8s ease-in-out infinite; }
-@keyframes handle-pulse {
-  0%, 55%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); background: rgba(255, 255, 255, 0.85); }
-  75% { box-shadow: 0 0 14px 3px rgba(255, 255, 255, 0.55); background: #ffffff; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .phone-game:not(.playing) .paddle { animation: none; }
-}
-.phone-game.playing .paddle { width: 24%; height: 8px; bottom: 10px; background: #fff; cursor: none; }
-
-.hint {
-  position: absolute;
-  top: 44px;
-  left: 10px;
-  right: 10px;
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 24px;
-  color: #1c1c1e;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-  background: rgba(248, 248, 250, 0.78);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
-  border: 0.5px solid rgba(255, 255, 255, 0.55);
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), inset 0 0.5px 0 rgba(255, 255, 255, 0.65);
-  animation: hint-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-.hint-icon {
-  flex: 0 0 auto;
-  margin-top: 6px;
-  width: 24px;
-  height: 24px;
-  border-radius: 6px;
-  object-fit: cover;
-  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.08);
-}
-.hint-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; }
-.hint-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.hint-app {
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.01em;
-  color: rgba(60, 60, 67, 0.72);
-  text-transform: uppercase;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.hint-time { flex: 0 0 auto; font-size: 12px; color: rgba(60, 60, 67, 0.6); }
-.hint-title { font-size: 15px; line-height: 1.25; font-weight: 600; letter-spacing: -0.01em; }
-@keyframes hint-in {
-  from { opacity: 0; transform: translateY(-18px) scale(0.97); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
-}
-@media (prefers-reduced-motion: reduce) {
-  .hint { animation: none; }
-}
-@keyframes hint-bob { 0%,100%{transform:translate(-50%,0) rotate(-3deg) scale(1)} 50%{transform:translate(-50%,-5px) rotate(-1deg) scale(1.05)} }
-.hud { position:absolute; top:26px; left:0; right:0; display:flex; justify-content:center; gap:8px; color:#fff; font-weight:900; font-size:20px; text-shadow:0 2px 8px rgba(0,0,0,.6); pointer-events:none; }
+.hud { position:absolute; top:4px; left:0; right:0; display:flex; justify-content:center; gap:8px; color:#fff; font-weight:900; font-size:20px; text-shadow:0 2px 8px rgba(0,0,0,.6); pointer-events:none; }
 .mult { color:#fbbf24; }
-.banner { position:absolute; bottom:36px; left:12px; right:12px; text-align:center; color:#fff; font-weight:700; font-size:14px; text-shadow:0 2px 8px rgba(0,0,0,.7); pointer-events:none; }
 .panel { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; gap:10px; padding:22px; color:#fff; cursor:default; }
 .panel h3 { margin:0; font-size:24px; text-align:center; }
 .panel p { margin:0; text-align:center; line-height:1.45; }

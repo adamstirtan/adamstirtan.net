@@ -268,7 +268,7 @@ section[id] { scroll-margin-top: 84px; }
 }
 .hero-portrait {
   position: relative;
-  aspect-ratio: 5 / 9;
+  aspect-ratio: 5 / 10.5;
   overflow: hidden;
   isolation: isolate;
   border: 8px solid #10121a;
@@ -291,14 +291,6 @@ section[id] { scroll-margin-top: 84px; }
   height: 16px;
   background: #10121a;
 }
-.hero-portrait img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(1.25);
-}
-.hero-profile figcaption { margin: 18px 0 0; color: #e0e5ff; }
 
 /* Sections */
 .section { padding: 72px 0; border-top: 1px solid var(--line); }
@@ -835,7 +827,7 @@ a.page-btn.active:hover { color: #fff; }
   body { font-size: 16px; }
   .hero { padding: 64px 0 56px; }
   .hero-grid { grid-template-columns: minmax(0, 1fr); }
-  .hero-profile { max-width: 220px; justify-self: center; text-align: center; }
+  .hero-profile { max-width: 268px; }
   .section { padding: 56px 0; }
   .grid-2 { grid-template-columns: 1fr; }
   .blog-grid { grid-template-columns: 1fr; }
