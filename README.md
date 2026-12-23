@@ -38,6 +38,7 @@ The blog works without the API. The contact wizard needs the API to send notes.
 The homepage demo phone also works without the API. Swipe or drag up, or use
 the Unlock button. The phone's right-side button locks it from any app. The apps
 reset when you reload the page; only the Breakout high score is saved in the browser.
+Music plays three original synthwave tracks bundled with the site.
 
 ## Contact delivery
 

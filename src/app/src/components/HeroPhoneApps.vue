@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, ref } from 'vue'
+import HeroPhoneMusic from './HeroPhoneMusic.vue'
 
 const props = defineProps<{
   active: 'Calendar' | 'Photos' | 'Clock' | 'Weather' | 'Notes' | 'Calculator' | 'Settings' | 'Messages' | 'Music' | null
@@ -117,62 +118,6 @@ const forecast = [
 ]
 const forecastDay = ref(0)
 const weather = computed(() => forecast[forecastDay.value]!)
-
-const tracks = [
-  { name: 'First Light', notes: [261.63, 329.63, 392, 523.25, 392, 329.63, 293.66, 261.63] },
-  { name: 'After Hours', notes: [220, 261.63, 329.63, 293.66, 261.63, 196, 220, 164.81] },
-]
-const playingTrack = ref<string>()
-const audioError = ref(false)
-let audio: AudioContext | undefined
-let previewTimer: number | undefined
-
-function stopPreview() {
-  window.clearTimeout(previewTimer)
-  playingTrack.value = undefined
-  const previous = audio
-  audio = undefined
-  if (previous) void previous.close().catch(error => console.warn('Could not close the demo audio.', error))
-}
-
-async function preview(track: typeof tracks[number]) {
-  const wasPlaying = playingTrack.value === track.name
-  stopPreview()
-  audioError.value = false
-  if (wasPlaying) return
-
-  let context: AudioContext | undefined
-  try {
-    context = new AudioContext()
-    audio = context
-    playingTrack.value = track.name
-    await context.resume()
-    if (audio !== context) return
-    const beat = 0.24
-    const start = context.currentTime
-    for (const [index, frequency] of track.notes.entries()) {
-      const tone = context.createOscillator()
-      const envelope = context.createGain()
-      const at = start + index * beat
-      tone.frequency.value = frequency
-      envelope.gain.setValueAtTime(0, at)
-      envelope.gain.linearRampToValueAtTime(0.1, at + 0.03)
-      envelope.gain.linearRampToValueAtTime(0, at + beat)
-      tone.connect(envelope).connect(context.destination)
-      tone.start(at)
-      tone.stop(at + beat)
-    }
-    previewTimer = window.setTimeout(stopPreview, track.notes.length * beat * 1000)
-  } catch (error) {
-    if (context && audio !== context) return
-    console.warn('Could not play the demo audio.', error)
-    stopPreview()
-    audioError.value = true
-  }
-}
-
-watch(() => props.active, () => stopPreview())
-onBeforeUnmount(stopPreview)
 </script>
 
 <template>
@@ -259,16 +204,7 @@ onBeforeUnmount(stopPreview)
       </div>
     </template>
 
-    <template v-else-if="active === 'Music'">
-      <p class="eyebrow">Library · Synth sketches</p>
-      <ul class="cards">
-        <li v-for="track in tracks" :key="track.name" class="card track">
-          <span>{{ track.name }}</span>
-          <button type="button" :aria-label="`${playingTrack === track.name ? 'Stop' : 'Play'} ${track.name}`" @click="preview(track)">{{ playingTrack === track.name ? 'Stop' : 'Play' }}</button>
-        </li>
-      </ul>
-      <p v-if="audioError" role="status">Audio preview is unavailable in this browser.</p>
-    </template>
+    <HeroPhoneMusic v-else-if="active === 'Music'" />
 
     <template v-else-if="active === 'Settings'">
       <p class="eyebrow">Appearance</p>
@@ -329,7 +265,6 @@ onBeforeUnmount(stopPreview)
 .calc-keys button:first-child { grid-column: span 3; }
 .forecast strong { font-size: 40px; }
 .forecast-days button { flex: 1; padding-inline: 3px; }
-.track, .setting { display: flex; justify-content: space-between; align-items: center; }
-.track button { color: var(--app-accent); }
+.setting { display: flex; justify-content: space-between; align-items: center; }
 .setting input { accent-color: var(--app-accent); }
 </style>
