@@ -4,8 +4,6 @@ namespace AdamStirtan.Api;
 
 /// <summary>
 /// Validates a contact-form submission and emails it to Adam via Gmail SMTP.
-/// The hero Breakout lead claim posts to the same endpoint and also arrives
-/// as an email.
 /// </summary>
 public sealed class LeadService(GmailSmtpClient mail)
 {

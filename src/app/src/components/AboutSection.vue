@@ -1,25 +1,13 @@
-<script setup lang="ts">
-import { RouterLink } from 'vue-router'
-import TechLogos from './TechLogos.vue'
-</script>
-
 <template>
-  <section class="section section-tint" id="about">
-    <div class="wrap home-split meet-adam">
+  <section class="section" id="about" aria-labelledby="about-title">
+    <div class="wrap home-split">
+      <h2 id="about-title">About me</h2>
       <div>
-        <p class="eyebrow">About me</p>
-        <h2>I like hard problems and clean solutions.</h2>
-        <p class="section-intro">I have spent 15+ years building software, cloud systems, and automations. These days I take on select projects where a practical tool can replace a pile of manual work.</p>
-        <RouterLink class="section-more" :to="{ name: 'portfolio', hash: '#case-studies' }">See what I&rsquo;ve built <span aria-hidden="true">&rarr;</span></RouterLink>
-      </div>
-      <div>
-        <h3 class="eyebrow">Tools I work with</h3>
-        <TechLogos />
+        <p>I&rsquo;m a software engineer, husband, dad, and (by my own completely impartial ranking) the world&rsquo;s best <i>Super Mario Bros. 35</i> player.</p>
+        <p>I was a lead software development engineer at Meta, a development manager and then a senior developer at Paper, and an architect and lead at Fern. Earlier stops included Geotab, RBC, and WhereSafe.</p>
+        <p>I earned a BSc and an MSc in computer science at Brock University, where I was a teaching assistant and guest lecturer. My thesis was on particle swarm optimization, which still finds its way into the things I make for fun.</p>
+        <a href="https://www.linkedin.com/in/adamstirtan/">Work history on LinkedIn</a>
       </div>
     </div>
   </section>
 </template>
-
-<style scoped>
-.meet-adam :deep(.tech-logos) { margin-top: 12px; }
-</style>

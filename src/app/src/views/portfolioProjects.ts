@@ -52,6 +52,7 @@ export const portfolioProjects: readonly Project[] = [
   },
   {
     name: 'ClassZoo',
+    anchor: 'classzoo',
     category: 'Preschool operations',
     logo: { src: '/assets/classzoo-icon.png' },
     tone: 'indigo',
@@ -70,6 +71,7 @@ export const portfolioProjects: readonly Project[] = [
   },
   {
     name: 'NES Championship',
+    anchor: 'nes-championship',
     category: 'Side project / Multiplayer game',
     logo: { src: '/assets/nes-championship-icon.png' },
     tone: 'amber',
@@ -120,7 +122,7 @@ export const portfolioProjects: readonly Project[] = [
     logo: { src: '/assets/icons/dojobeats.webp' },
     tone: 'amber',
     synopsis: 'A simple always-on music player for quick on/off control during taekwondo drills.',
-    description: 'I built DojoBeats for Jack’s taekwondo gym. It is meant to live on a dedicated iPad, with simple controls so music can be started or stopped quickly between drills without hunting through a general-purpose music app.',
+    description: 'I built DojoBeats for a taekwondo gym. It is meant to live on a dedicated iPad, with simple controls so music can be started or stopped quickly between drills without hunting through a general-purpose music app.',
     technologies: ['Vue', 'Azure'],
     media: {
       kind: 'screenshots',
@@ -132,6 +134,7 @@ export const portfolioProjects: readonly Project[] = [
   },
   {
     name: 'Shader Loop Evolver',
+    anchor: 'shader-loop-evolver',
     category: 'Side project / Creative coding',
     logo: { src: '/assets/icons/shader-loop-evolver.webp' },
     tone: 'violet',

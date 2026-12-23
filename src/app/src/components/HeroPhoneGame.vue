@@ -4,15 +4,13 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 const root = ref<HTMLElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const playing = ref(false)
-const phase = ref<'idle'|'playing'|'board'|'claim'|'thanks'>('idle')
+const phase = ref<'idle' | 'playing' | 'results'>('idle')
 const showHint = ref(false)
 const score = ref(0)
+const highScore = ref(0)
 const multiplier = ref(1)
-const email = ref('')
-const sending = ref(false)
-const error = ref('')
-const board = ref<{name:string,score:number,you?:boolean}[]>([])
 const paddleX = ref(0.5)
+const highScoreKey = 'breakout-high-score'
 
 const FONT: Record<string, string[]> = {
   A: ['01110', '10001', '10001', '11111', '10001', '10001', '10001'],
@@ -256,31 +254,36 @@ function step(now: number) {
 
 function finish() {
   playing.value = false
-  phase.value = 'board'
-  const you = Math.max(score.value, 1)
-  const names = ['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6','Player 7','Player 8','Player 9']
-  const scores = [1.18,1.09,0.94,0.88,0.81,0.74,0.66,0.57,0.49].map(f => Math.round(you * f / 100) * 100)
-  board.value = names.map((name,i)=>({name,score:scores[i]!}))
-  board.value.splice(2,0,{name:'You',score:you,you:true})
-  board.value = board.value.slice(0,5)
+  phase.value = 'results'
+  if (score.value > highScore.value) {
+    highScore.value = score.value
+    try {
+      localStorage.setItem(highScoreKey, String(highScore.value))
+    } catch (error) {
+      console.warn('Could not save the Breakout high score.', error)
+    }
+  }
 }
-async function claim() {
-  error.value=''; sending.value=true
-  try {
-    const r = await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Hero game player',business:'',email:email.value,phone:'',message:`Won a free consultation in the hero Breakout game. Score: ${score.value.toLocaleString()}. Source: adamstirtan.net hero game`,website:''})})
-    if(!r.ok) throw new Error('That did not go through. Check your email and try again.')
-    phase.value='thanks'
-  } catch(e){ error.value = e instanceof Error ? e.message : 'That did not go through.' } finally { sending.value=false }
-}
+
 function start() {
   if (playing.value) return
   playing.value = true
   phase.value = 'playing'
   score.value = 0
   multiplier.value = 1
+  paddleX.value = 0.5
+  drops = []
+  bullets = []
+  particles = []
+  gunsUntil = 0
+  bigUntil = 0
+  nextShot = 0
+  message = ''
+  messageUntil = 0
   buildBricks()
   resetBall()
   last = 0
+  draw()
   raf = requestAnimationFrame(step)
 }
 
@@ -303,13 +306,21 @@ function resize() {
 }
 
 let observer: ResizeObserver | undefined
+let hintTimer: number | undefined
 onMounted(() => {
-  setTimeout(() => { showHint.value = true }, 2000)
+  try {
+    const savedScore = Number(localStorage.getItem(highScoreKey))
+    if (Number.isSafeInteger(savedScore) && savedScore > 0) highScore.value = savedScore
+  } catch (error) {
+    console.warn('Could not load the Breakout high score.', error)
+  }
+  hintTimer = window.setTimeout(() => { showHint.value = true }, 2000)
   resize()
   observer = new ResizeObserver(resize)
   if (root.value) observer.observe(root.value)
 })
 onBeforeUnmount(() => {
+  window.clearTimeout(hintTimer)
   cancelAnimationFrame(raf)
   observer?.disconnect()
 })
@@ -325,32 +336,19 @@ onBeforeUnmount(() => {
           <span class="hint-app">Adam Stirtan</span>
           <span class="hint-time">now</span>
         </div>
-        <span class="hint-title">Tap to play breakout and win a free consultation!</span>
+        <span class="hint-title">Tap to play Breakout!</span>
       </div>
     </div>
     <div v-if="phase === 'playing'" class="hud">
       <span>{{ score.toLocaleString() }}</span>
       <span v-if="multiplier > 1" class="mult">x{{ multiplier }}</span>
     </div>
-    <div v-if="phase === 'board'" class="panel" @click.stop>
-      <h3>High scores</h3>
-      <ol>
-        <li v-for="(row,i) in board" :key="i" :class="{ you: row.you }">
-          <span>{{ i+1 }}. {{ row.name }}</span><span>{{ row.score.toLocaleString() }}</span>
-        </li>
-      </ol>
-      <button type="button" class="claim" @click="phase='claim'">Claim your free consultation</button>
-    </div>
-    <form v-else-if="phase === 'claim'" class="panel" @click.stop @submit.prevent="claim">
-      <h3>You win!</h3>
-      <p>Leave your email and I will be in touch about your free consultation.</p>
-      <input v-model="email" type="email" required placeholder="you@example.com" autocomplete="email" />
-      <p v-if="error" class="err">{{ error }}</p>
-      <button type="submit" class="claim" :disabled="sending">{{ sending ? 'Sending...' : 'Claim it' }}</button>
-    </form>
-    <div v-else-if="phase === 'thanks'" class="panel" @click.stop>
-      <h3>Thanks for playing</h3>
-      <p>I will contact you soon about your free consultation.</p>
+    <div v-if="phase === 'results'" class="panel" @click.stop>
+      <div class="scores" role="status">
+        <h3>High score: {{ highScore.toLocaleString('en-CA') }}</h3>
+        <p>Your score: {{ score.toLocaleString('en-CA') }}</p>
+      </div>
+      <button type="button" class="replay" @click="start">Play again</button>
     </div>
     <button
       v-if="phase === 'idle' || phase === 'playing'"
@@ -448,11 +446,6 @@ onBeforeUnmount(() => {
 .panel { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:center; gap:10px; padding:22px; color:#fff; cursor:default; }
 .panel h3 { margin:0; font-size:24px; text-align:center; }
 .panel p { margin:0; text-align:center; line-height:1.45; }
-.panel ol { list-style:none; margin:4px 0; padding:0; display:grid; gap:4px; font-weight:700; }
-.panel li { display:flex; justify-content:space-between; padding:4px 10px; border-radius:8px; background:rgba(255,255,255,.08); }
-.panel li.you { background:#fbbf24; color:#171b3a; }
-.panel input { padding:12px; border-radius:10px; border:0; font-size:16px; }
-.claim { padding:13px; border:0; border-radius:999px; background:#fbbf24; color:#171b3a; font-weight:900; font-size:16px; cursor:pointer; }
-.claim:disabled { opacity:.6; }
-.err { color:#fda4af; }
+.replay { padding:13px; border:0; border-radius:999px; background:#fbbf24; color:#171b3a; font-weight:900; font-size:16px; cursor:pointer; }
+.replay:focus-visible { outline-color:#fff; }
 </style>

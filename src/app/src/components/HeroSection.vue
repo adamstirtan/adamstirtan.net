@@ -7,11 +7,11 @@ import HeroPhoneGame from './HeroPhoneGame.vue'
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <h1>I build software that makes work simpler.</h1>
-        <p class="lede">I&rsquo;m Adam Stirtan, a software engineer in Burlington. I build custom tools, automations, and small systems for people whose off-the-shelf software almost fits.</p>
+        <h1>Hi, I&rsquo;m Adam Stirtan.</h1>
+        <p class="lede">I&rsquo;m a software engineer, husband, and dad in Burlington, Ontario. I write about building with AI and running my own tech at home, and I make things for work and for fun.</p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">Contact</a>
-          <RouterLink class="btn btn-ghost hero-portfolio-link" :to="{ name: 'portfolio' }">View portfolio <span aria-hidden="true">&rarr;</span></RouterLink>
+          <RouterLink class="btn btn-primary" :to="{ name: 'blog' }">Read the blog</RouterLink>
+          <RouterLink class="btn btn-ghost hero-portfolio-link" :to="{ name: 'portfolio' }">View portfolio</RouterLink>
         </div>
       </div>
       <figure class="hero-profile">

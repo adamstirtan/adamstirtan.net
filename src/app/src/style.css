@@ -224,11 +224,11 @@ section[id] { scroll-margin-top: 84px; }
 @media (max-width: 620px) { .site-header .nav-decor span:nth-child(even) { display: none; } }
 
 /* Grid texture for dark sections */
-.hero, .featured-project, .contact-page-hero, .blog-index-intro {
+.hero, .contact-page-hero, .blog-index-intro {
   position: relative;
   isolation: isolate;
 }
-.hero::before, .featured-project::before,
+.hero::before,
 .contact-page-hero::before, .blog-index-intro::before {
   content: "";
   position: absolute;
@@ -434,27 +434,14 @@ section[id] { scroll-margin-top: 84px; }
   gap: clamp(28px, 6vw, 72px);
   align-items: start;
 }
-.home-contact .contact-direct { margin-top: 2em; }
-.home-contact .contact-direct a { overflow-wrap: anywhere; }
 
 /* Contact */
 .contact { background: var(--bg-soft); }
 .contact-page-hero { background: var(--gradient-dark); color: #fff; }
-.contact-page-hero .eyebrow,
-.contact-page-hero .contact-direct a { color: var(--indigo-light); }
-.contact-page-hero .section-intro,
-.contact-page-hero .contact-direct .muted { color: #dce2f1; }
-.contact-page-hero .contact-direct {
-  margin-top: 2em;
-  padding: 20px 24px;
-}
-.contact-page-hero .contact-direct h2 { font-size: 1.15rem; }
-.contact-page-hero .contact-direct a { overflow-wrap: anywhere; }
-.contact-page-hero .contact-direct a:focus-visible { outline-color: var(--indigo-light); }
+.contact-page-hero .section-intro { color: #dce2f1; }
 .contact-page-hero #contact-form,
 .contact-page-hero .sent-banner { color: var(--text); }
 .contact-page-hero .sent-banner { background: var(--bg-soft); }
-.contact-page-location .map-embed { margin-top: 1.5em; }
 .contact-grid {
   display: grid;
   grid-template-columns: 1.5fr 1fr;
@@ -577,9 +564,6 @@ section[id] { scroll-margin-top: 84px; }
   margin-top: 18px;
 }
 .form-note { color: var(--muted); font-size: 0.9rem; margin: 14px 0 0; }
-.contact-direct h3 { margin-bottom: 0.6em; }
-.contact-direct p { font-size: 1.1rem; margin-bottom: 0.4em; }
-.contact-direct .muted { font-size: 0.95rem; margin-top: 1.2em; }
 .sent-banner {
   background: var(--indigo-soft);
   border: 1px solid rgba(63, 81, 181, 0.35);
@@ -596,16 +580,6 @@ section[id] { scroll-margin-top: 84px; }
   padding: 18px 24px;
   margin-top: 24px;
   font-weight: 600;
-}
-
-/* Map */
-.map-embed { margin-top: 2.5em; }
-.map-embed iframe {
-  width: 100%;
-  height: 340px;
-  border: 0;
-  border-radius: 12px;
-  display: block;
 }
 
 /* Footer — stays dark */
@@ -647,117 +621,6 @@ section[id] { scroll-margin-top: 84px; }
 }
 .site-footer p { margin-bottom: 0.4em; }
 
-/* Slot machine — integrations */
-.slot { background: var(--bg-soft); }
-.slot-reels {
-  --slot-tile-height: 64px;
-  position: relative;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
-  gap: 16px;
-  align-items: stretch;
-  margin-top: 20px;
-}
-.slot-connector {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.8rem;
-  line-height: 1;
-  color: var(--indigo);
-  font-weight: 800;
-}
-.slot-reel {
-  background: #ffffff;
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius);
-  height: calc(5 * var(--slot-tile-height) + 2px);
-  overflow: hidden;
-  box-shadow: 0 1px 3px rgba(26, 34, 51, 0.06);
-  -webkit-mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, black 8%, black 92%, transparent);
-  position: relative;
-}
-/* The scrolling strip: a long vertical list of tiles. Its translateY is
-   driven from SlotMachine.vue with a long ease-out transition, so the reel
-   scrolls fast, blurs while moving, and decelerates onto the landing tile. */
-.slot-strip {
-  transition-property: transform;
-  transition-timing-function: cubic-bezier(0.12, 0.8, 0.1, 1);
-  transition-duration: 0ms;
-  will-change: transform;
-}
-.slot-reel.blur .slot-strip { filter: blur(1.5px); }
-.slot-tile {
-  height: var(--slot-tile-height);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  white-space: nowrap;
-  overflow: hidden;
-}
-.slot-tile-logo { height: 28px; width: auto; max-width: 120px; object-fit: contain; display: block; }
-.slot-tile-name { font-size: 0.85rem; font-weight: 600; color: var(--muted); line-height: 1.1; }
-/* Payline: the winning row, marked like a real slot machine. */
-.slot-payline {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(2 * var(--slot-tile-height));
-  height: var(--slot-tile-height);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  background: var(--indigo-soft);
-  pointer-events: none;
-}
-.slot-explainer {
-  margin-top: 20px;
-  background: #ffffff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 24px 28px;
-  text-align: center;
-  font-size: 1.15rem;
-  box-shadow: 0 1px 3px rgba(26, 34, 51, 0.05);
-}
-.slot-explainer p { margin-bottom: 0; }
-.slot-explainer strong {
-  display: block;
-  margin-bottom: 4px;
-  color: var(--indigo);
-  font-size: clamp(1.25rem, 3vw, 1.85rem);
-  line-height: 1.2;
-}
-.slot-controls {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-.slot-spin {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.35em;
-  width: min(calc(100% - 24px), 22rem);
-  padding: clamp(14px, 3vw, 20px) 12px;
-  border-radius: 999px;
-  background: linear-gradient(155deg, #5836ac, #322375);
-  box-shadow: 0 5px 0 #24174f, 0 10px 24px rgba(49, 34, 117, 0.35);
-  color: #fff;
-  font-size: clamp(1.45rem, 5vw, 2.3rem);
-  font-weight: 800;
-  pointer-events: auto;
-}
-.slot-spin:hover { background: linear-gradient(155deg, #643fbe, #392987); }
-.slot-spin:active { box-shadow: 0 2px 0 #24174f; }
-.slot-spin[aria-disabled="true"] { opacity: 0; pointer-events: none; }
-.slot-cta { text-align: center; margin-top: 1.5em; }
-
 /* Reviews */
 .review-quote { font-size: 1.15rem; }
 .review-author { font-weight: 700; margin-bottom: 0; }
@@ -774,64 +637,8 @@ section[id] { scroll-margin-top: 84px; }
   box-shadow: none;
 }
 
-/* Featured project */
-.featured-project {
-  background: var(--gradient-dark);
-  color: #fff;
-}
-.featured-project .eyebrow, .featured-project-link { color: var(--indigo-light); }
-.featured-project-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-  gap: clamp(24px, 4vw, 48px);
-  align-items: center;
-}
-.featured-project h2 { font-size: clamp(2rem, 4.5vw, 3rem); }
-.featured-project-grid > div > p:not(.eyebrow) { color: #dce2f1; }
-.featured-project-link { font-weight: 700; }
-.featured-project-link:focus-visible, .featured-project-link:hover { color: #fff; }
-.featured-project-link:focus-visible { outline-color: var(--indigo-light); }
-.project-flow {
-  padding: clamp(8px, 1.5vw, 16px);
-  border: 1px solid rgba(165, 180, 252, 0.3);
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.06);
-}
-.project-flow figure { margin: 0; }
-.project-screenshot {
-  display: grid;
-  place-items: center;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  border-radius: 8px;
-  background: #12182a;
-  color: var(--indigo-light);
-  font: 0.85rem var(--font-mono);
-}
-.project-screenshot img { display: block; width: 100%; height: 100%; object-fit: contain; }
-.project-flow figcaption { margin-top: 12px; }
-.project-flow figcaption p { margin: 0; color: #dce2f1; font-size: 0.95rem; }
-.project-gallery-controls {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: 16px;
-  font-family: var(--font-mono);
-}
-.project-gallery-controls button {
-  min-width: 44px;
-  min-height: 44px;
-  border: 1px solid var(--indigo-light);
-  border-radius: 8px;
-  background: transparent;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
-}
-.project-gallery-controls button:hover { background: rgba(165, 180, 252, 0.2); }
-.project-gallery-controls button:focus-visible { outline-color: var(--indigo-light); }
 @media (max-width: 700px) {
-  .featured-project-grid, .home-split { grid-template-columns: minmax(0, 1fr); }
+  .home-split { grid-template-columns: minmax(0, 1fr); }
 }
 /* Blog */
 .blog-index-intro { background: var(--gradient-dark); color: #fff; }
@@ -1068,11 +875,6 @@ a.page-btn.active:hover { color: #fff; }
   .case-study { padding: 24px; }
   #contact-form { padding: 24px; }
   .footer-grid { grid-template-columns: 1fr; }
-  .slot-reels { --slot-tile-height: 56px; gap: 8px; }
-  .slot-connector { font-size: 1.4rem; padding: 0; }
-  .slot-tile-logo { height: 24px; max-width: 90px; }
-  .slot-tile-name { font-size: 0.78rem; }
-  .map-embed iframe { height: 280px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

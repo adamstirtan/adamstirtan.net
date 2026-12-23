@@ -1,30 +1,27 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
-import { useRoute } from 'vue-router'
-
-const route = useRoute()
-const isAuditRequest = route.query.topic === 'ai-security-audit'
 
 const topics = [
-  'Build something new',
-  'Fix or improve existing software',
-  'Connect tools or automate work',
-  'AI Security Audit',
-  'Not sure yet',
-]
-
-const goals = [
-  'Save time',
-  'Reduce manual work',
-  'Launch or improve a product',
-  'Clean up a messy process',
-  'Reduce security risk',
+  'Speaking or workshops',
+  'Mentoring',
+  'Something I wrote',
+  'Something I made',
   'Something else',
 ]
 
-const step = ref(isAuditRequest ? 3 : 1)
-const topic = ref(isAuditRequest ? 'AI Security Audit' : '')
-const goal = ref(isAuditRequest ? 'Reduce security risk' : '')
+const goals = [
+  'Send an invitation',
+  'Ask a question',
+  'Share feedback',
+  'Compare notes',
+  'Get in touch',
+  'Something else',
+]
+const sendFailure = 'The message could not be sent. Please try again.'
+
+const step = ref(1)
+const topic = ref('')
+const goal = ref('')
 
 const form = reactive({
   name: '',
@@ -69,7 +66,7 @@ async function submit(): Promise<void> {
 
   if (!goal.value) {
     step.value = 2
-    error.value = 'Choose your main goal first.'
+    error.value = 'Choose why you’re reaching out.'
     return
   }
 
@@ -89,7 +86,7 @@ async function submit(): Promise<void> {
     const body = (await response.json().catch(() => ({}))) as { message?: string }
     if (!response.ok) {
       throw new Error(
-        body.message ?? 'The message could not be sent. Please try again or email adamstirtan@gmail.com directly.',
+        response.status >= 500 ? sendFailure : (body.message ?? sendFailure),
       )
     }
     sent.value = true
@@ -97,7 +94,7 @@ async function submit(): Promise<void> {
     error.value =
       e instanceof Error
         ? e.message
-        : 'The message could not be sent. Please try again or email adamstirtan@gmail.com directly.'
+        : sendFailure
   } finally {
     sending.value = false
   }
@@ -140,7 +137,7 @@ async function submit(): Promise<void> {
       </fieldset>
 
       <fieldset v-else-if="step === 2" class="wizard-panel">
-        <legend>What is your main goal?</legend>
+        <legend>Why are you reaching out?</legend>
         <div class="choice-grid">
           <button
             v-for="option in goals"
@@ -176,17 +173,17 @@ async function submit(): Promise<void> {
         <div class="wizard-actions">
           <button class="btn btn-ghost" type="button" @click="back">Back</button>
           <button class="btn btn-primary" type="submit" :disabled="sending">
-            {{ sending ? 'Sending…' : 'Send' }}
+            {{ sending ? 'Sending…' : 'Send note' }}
           </button>
         </div>
       </div>
 
-      <p class="form-note">No long form. Pick what fits, and I&rsquo;ll reply by email.</p>
+      <p class="form-note">Pick what fits and leave your email so I can get back to you.</p>
       <p v-if="error" class="form-error" role="alert">{{ error }}</p>
     </form>
 
     <p v-else class="sent-banner" role="status">
-      Thanks, I received your note. I&rsquo;ll reply by email.
+      Thanks for getting in touch. I&rsquo;ll get back to you by email.
     </p>
   </div>
 </template>

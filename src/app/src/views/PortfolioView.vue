@@ -1,16 +1,7 @@
 <script setup lang="ts">
 import { shallowRef, useTemplateRef } from 'vue'
-import { RouterLink } from 'vue-router'
-import SlotMachine from '../components/SlotMachine.vue'
 import TechLogos from '../components/TechLogos.vue'
 import { portfolioProjects, type ProjectScreenshot } from './portfolioProjects'
-
-const capabilities = [
-  { name: 'Custom software', description: 'Apps shaped around the work, not the other way around.', icon: 'M4 5h16v14H4zM4 9h16m-12 4-2 2 2 2m8-4 2 2-2 2' },
-  { name: 'Automation', description: 'Paperwork, reminders, and handoffs that run on their own.', icon: 'm13 3-8 11h6l-1 7 9-11h-6l1-7z' },
-  { name: 'Integrations', description: 'Tools that share updates without double entry.', icon: 'm10 13 4-4m-6 6-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m2 2a3 3 0 0 0 4 0l4-4a3 3 0 0 0-4-4l-1 1' },
-  { name: 'Technical advice', description: 'A clear second opinion on what to keep, change, or replace.', icon: 'M5 5h14v11h-8l-4 4v-4H5zM8 9h8m-8 3h5' },
-]
 
 const screenshotDialog = useTemplateRef<HTMLDialogElement>('screenshotDialog')
 const activeScreenshot = shallowRef<ProjectScreenshot>()
@@ -23,31 +14,16 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
 
 <template>
   <section class="hero portfolio-hero" aria-labelledby="portfolio-title">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Portfolio / Selected work</p>
-        <h1 id="portfolio-title">Things I&rsquo;ve built.</h1>
-        <p class="lede">Selected projects, case studies, and experiments. This is the work behind the pitch: practical software, built and supported by me.</p>
-      </div>
-      <div class="capabilities glass-panel">
-        <h2 class="eyebrow">What I do</h2>
-        <ul class="capability-grid" role="list">
-          <li v-for="capability in capabilities" :key="capability.name">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-              <path :d="capability.icon" />
-            </svg>
-            <strong>{{ capability.name }}</strong>
-            <span>{{ capability.description }}</span>
-          </li>
-        </ul>
-      </div>
+    <div class="wrap">
+      <p class="eyebrow">Portfolio</p>
+      <h1 id="portfolio-title">Things I&rsquo;ve built.</h1>
+      <p class="lede">Apps for real-world problems, games for friends, and experiments I couldn&rsquo;t leave alone.</p>
     </div>
   </section>
 
   <section id="case-studies" class="section section-tint" aria-labelledby="case-studies-title">
     <div class="wrap">
-      <p class="eyebrow">Case studies</p>
-      <h2 id="case-studies-title">A closer look at the work.</h2>
+      <h2 id="case-studies-title">Projects and experiments</h2>
       <div class="case-studies">
         <details v-for="project in portfolioProjects" :id="project.anchor" :key="project.name" :open="project.initiallyOpen" class="project-panel" :data-tone="project.tone">
           <summary class="project-summary">
@@ -101,16 +77,6 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <h2>Have a software job in mind?</h2>
-      <p class="section-intro">I take on select projects. Tell me what you are trying to build, fix, or connect.</p>
-      <RouterLink class="btn btn-primary" to="/contact">Contact</RouterLink>
-    </div>
-  </section>
-
-  <SlotMachine />
-
   <dialog ref="screenshotDialog" class="screenshot-dialog" aria-label="Enlarged screenshot" @click="screenshotDialog?.close()" @close="activeScreenshot = undefined">
     <button type="button" autofocus aria-label="Close enlarged screenshot">
       <img v-if="activeScreenshot" :src="activeScreenshot.src" :alt="activeScreenshot.title" :width="activeScreenshot.width" :height="activeScreenshot.height" />
@@ -122,33 +88,6 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
 <style scoped>
 .portfolio-hero .eyebrow { color: var(--indigo-light); }
 .portfolio-hero .lede { margin-bottom: 0; }
-.portfolio-hero .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); }
-.capabilities {
-  width: 100%;
-  padding: clamp(14px, 2.5vw, 22px);
-}
-.capabilities h2 { margin: 0 0 14px; font-weight: 600; }
-.capability-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 140px), 1fr));
-  gap: 10px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.capability-grid li {
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  margin: 0;
-  padding: clamp(10px, 1.5vw, 15px);
-  border: 1px solid rgba(165, 180, 252, 0.16);
-  border-radius: 10px;
-  background: rgba(12, 17, 36, 0.2);
-}
-.capability-grid svg { width: 22px; height: 22px; margin-bottom: 3px; color: var(--indigo-light); }
-.capability-grid strong { font-size: 0.98rem; line-height: 1.25; }
-.capability-grid span { color: #dce2f1; font-size: 0.86rem; line-height: 1.45; }
 
 .case-studies { display: grid; gap: 14px; margin-top: 28px; }
 .project-panel {
@@ -315,8 +254,7 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
 .mockup-status { color: var(--project-ink); font-size: 0.8rem; font-weight: 700; }
 
 @media (max-width: 700px) {
-  .portfolio-hero .hero-grid, .project-body { grid-template-columns: minmax(0, 1fr); }
-  .capabilities { max-width: 460px; }
+  .project-body { grid-template-columns: minmax(0, 1fr); }
   .project-summary { align-items: start; }
 }
 </style>
