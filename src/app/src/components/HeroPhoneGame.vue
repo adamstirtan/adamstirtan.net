@@ -4,11 +4,13 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 const root = ref<HTMLElement | null>(null)
 const canvas = ref<HTMLCanvasElement | null>(null)
 const playing = ref(false)
-const phase = ref<'idle'|'playing'|'board'>('idle')
-const highScore = ref(0)
+const phase = ref<'idle'|'playing'|'board'|'claim'|'thanks'>('idle')
 const showHint = ref(false)
 const score = ref(0)
 const multiplier = ref(1)
+const email = ref('')
+const sending = ref(false)
+const error = ref('')
 const board = ref<{name:string,score:number,you?:boolean}[]>([])
 const paddleX = ref(0.5)
 
@@ -256,12 +258,19 @@ function finish() {
   playing.value = false
   phase.value = 'board'
   const you = Math.max(score.value, 1)
-  highScore.value = Math.max(highScore.value, you)
   const names = ['Player 1','Player 2','Player 3','Player 4','Player 5','Player 6','Player 7','Player 8','Player 9']
   const scores = [1.18,1.09,0.94,0.88,0.81,0.74,0.66,0.57,0.49].map(f => Math.round(you * f / 100) * 100)
   board.value = names.map((name,i)=>({name,score:scores[i]!}))
   board.value.splice(2,0,{name:'You',score:you,you:true})
   board.value = board.value.slice(0,5)
+}
+async function claim() {
+  error.value=''; sending.value=true
+  try {
+    const r = await fetch('/api/leads',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:'Hero game player',business:'',email:email.value,phone:'',message:`Won a free consultation in the hero Breakout game. Score: ${score.value.toLocaleString()}. Source: adamstirtan.net hero game`,website:''})})
+    if(!r.ok) throw new Error('That did not go through. Check your email and try again.')
+    phase.value='thanks'
+  } catch(e){ error.value = e instanceof Error ? e.message : 'That did not go through.' } finally { sending.value=false }
 }
 function start() {
   if (playing.value) return
@@ -316,7 +325,7 @@ onBeforeUnmount(() => {
           <span class="hint-app">Adam Stirtan</span>
           <span class="hint-time">now</span>
         </div>
-        <span class="hint-title">Tap to play Breakout!</span>
+        <span class="hint-title">Tap to play breakout and win a free consultation!</span>
       </div>
     </div>
     <div v-if="phase === 'playing'" class="hud">
@@ -330,8 +339,18 @@ onBeforeUnmount(() => {
           <span>{{ i+1 }}. {{ row.name }}</span><span>{{ row.score.toLocaleString() }}</span>
         </li>
       </ol>
-      <p class="high-score">Your high score: {{ highScore.toLocaleString() }}</p>
-      <button type="button" class="claim" @click="start">Play again</button>
+      <button type="button" class="claim" @click="phase='claim'">Claim your free consultation</button>
+    </div>
+    <form v-else-if="phase === 'claim'" class="panel" @click.stop @submit.prevent="claim">
+      <h3>You win!</h3>
+      <p>Leave your email and I will be in touch about your free consultation.</p>
+      <input v-model="email" type="email" required placeholder="you@example.com" autocomplete="email" />
+      <p v-if="error" class="err">{{ error }}</p>
+      <button type="submit" class="claim" :disabled="sending">{{ sending ? 'Sending...' : 'Claim it' }}</button>
+    </form>
+    <div v-else-if="phase === 'thanks'" class="panel" @click.stop>
+      <h3>Thanks for playing</h3>
+      <p>I will contact you soon about your free consultation.</p>
     </div>
     <button
       v-if="phase === 'idle' || phase === 'playing'"
