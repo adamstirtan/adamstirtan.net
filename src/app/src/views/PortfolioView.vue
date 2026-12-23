@@ -1,15 +1,14 @@
 <script setup lang="ts">
 import { shallowRef, useTemplateRef } from 'vue'
 import { RouterLink } from 'vue-router'
-import SlotMachine from '../components/SlotMachine.vue'
 import TechLogos from '../components/TechLogos.vue'
 import { portfolioProjects, type ProjectScreenshot } from './portfolioProjects'
 
 const capabilities = [
-  { name: 'Custom software', description: 'Apps shaped around the work, not the other way around.', icon: 'M4 5h16v14H4zM4 9h16m-12 4-2 2 2 2m8-4 2 2-2 2' },
+  { name: 'Useful software', description: 'Apps shaped around real people and real work.', icon: 'M4 5h16v14H4zM4 9h16m-12 4-2 2 2 2m8-4 2 2-2 2' },
   { name: 'Automation', description: 'Paperwork, reminders, and handoffs that run on their own.', icon: 'm13 3-8 11h6l-1 7 9-11h-6l1-7z' },
   { name: 'Integrations', description: 'Tools that share updates without double entry.', icon: 'm10 13 4-4m-6 6-1 1a3 3 0 0 1-4-4l4-4a3 3 0 0 1 4 0m2 2a3 3 0 0 0 4 0l4-4a3 3 0 0 0-4-4l-1 1' },
-  { name: 'Technical advice', description: 'A clear second opinion on what to keep, change, or replace.', icon: 'M5 5h14v11h-8l-4 4v-4H5zM8 9h8m-8 3h5' },
+  { name: 'Teaching', description: 'Workshops and mentoring that help people build their first real thing.', icon: 'M5 5h14v11h-8l-4 4v-4H5zM8 9h8m-8 3h5' },
 ]
 
 const screenshotDialog = useTemplateRef<HTMLDialogElement>('screenshotDialog')
@@ -25,12 +24,12 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
   <section class="hero portfolio-hero" aria-labelledby="portfolio-title">
     <div class="wrap hero-grid">
       <div>
-        <p class="eyebrow">Portfolio / Selected work</p>
+        <p class="eyebrow">Portfolio</p>
         <h1 id="portfolio-title">Things I&rsquo;ve built.</h1>
-        <p class="lede">Selected projects, case studies, and experiments. This is the work behind the pitch: practical software, built and supported by me.</p>
+        <p class="lede">Projects, experiments, games, and useful things I have made over the years.</p>
       </div>
       <div class="capabilities glass-panel">
-        <h2 class="eyebrow">What I do</h2>
+        <h2 class="eyebrow">What I like making</h2>
         <ul class="capability-grid" role="list">
           <li v-for="capability in capabilities" :key="capability.name">
             <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
@@ -46,8 +45,8 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
 
   <section id="case-studies" class="section section-tint" aria-labelledby="case-studies-title">
     <div class="wrap">
-      <p class="eyebrow">Case studies</p>
-      <h2 id="case-studies-title">A closer look at the work.</h2>
+      <p class="eyebrow">Projects</p>
+      <h2 id="case-studies-title">A closer look.</h2>
       <div class="case-studies">
         <details v-for="project in portfolioProjects" :id="project.anchor" :key="project.name" :open="project.initiallyOpen" class="project-panel" :data-tone="project.tone">
           <summary class="project-summary">
@@ -103,13 +102,12 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
 
   <section class="section">
     <div class="wrap">
-      <h2>Have a software job in mind?</h2>
-      <p class="section-intro">I take on select projects. Tell me what you are trying to build, fix, or connect.</p>
-      <RouterLink class="btn btn-primary" to="/contact">Contact</RouterLink>
+      <h2>Want to talk about something I made?</h2>
+      <p class="section-intro">Questions, ideas, speaking invitations, and kind notes are welcome.</p>
+      <RouterLink class="btn btn-primary" to="/contact">Say hello</RouterLink>
     </div>
   </section>
 
-  <SlotMachine />
 
   <dialog ref="screenshotDialog" class="screenshot-dialog" aria-label="Enlarged screenshot" @click="screenshotDialog?.close()" @close="activeScreenshot = undefined">
     <button type="button" autofocus aria-label="Close enlarged screenshot">

@@ -6,14 +6,12 @@ import ContactForm from './ContactForm.vue'
   <section class="section contact" id="contact">
     <div class="wrap home-split home-contact">
       <div>
-        <p class="eyebrow">Work with me</p>
-        <h2>Have a software job in mind?</h2>
-        <p class="section-intro">Answer two quick questions and leave your email. I&rsquo;ll reply by email.</p>
+        <p class="eyebrow">Say hello</p>
+        <h2>Want to talk code, speaking, or a project?</h2>
+        <p class="section-intro">Speaking and mentoring invitations, interesting problems, replies to the blog, and kind notes are all welcome.</p>
         <div class="contact-direct">
-          <h3>Prefer to reach out directly?</h3>
-          <p><a href="tel:+13657781337">(365) 778-1337</a></p>
           <p><a href="mailto:adamstirtan@gmail.com">adamstirtan@gmail.com</a></p>
-          <p class="muted">Burlington, Ontario<br />Serving the GTA and beyond, in person and remote.</p>
+          <p class="muted">Burlington, Ontario</p>
         </div>
       </div>
       <ContactForm />
