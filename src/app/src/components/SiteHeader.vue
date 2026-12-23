@@ -3,6 +3,7 @@ import { computed, ref } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import { seasonalTheme, type SeasonalTheme } from '../seasonal'
 import SeasonalDecor from './SeasonalDecor.vue'
+import SiteBrand from './SiteBrand.vue'
 
 const navOpen = ref(false)
 const route = useRoute()
@@ -32,9 +33,7 @@ function closeNav(): void {
 <template>
   <header class="site-header">
     <div class="wrap header-inner">
-      <RouterLink class="logo" to="/" aria-label="Adam Stirtan home" @click="closeNav"
-        ><span class="logo-mark">Adam Stirtan</span></RouterLink
-      >
+      <SiteBrand @click="closeNav" />
       <nav class="site-nav" :class="{ open: navOpen }" aria-label="Main navigation">
         <RouterLink to="/" @click="closeNav">Home</RouterLink>
         <RouterLink to="/portfolio" @click="closeNav">Portfolio</RouterLink>

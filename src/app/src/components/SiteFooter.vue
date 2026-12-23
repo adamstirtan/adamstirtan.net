@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
+import SiteBrand from './SiteBrand.vue'
 </script>
 
 <template>
@@ -7,9 +8,7 @@ import { RouterLink } from 'vue-router'
     <div class="wrap">
       <div class="footer-grid">
         <div class="footer-brand">
-          <RouterLink class="logo footer-logo" to="/" aria-label="Adam Stirtan home"
-            ><span class="logo-mark">Adam Stirtan</span></RouterLink
-          >
+          <SiteBrand class="footer-logo" />
           <p class="muted">Software engineer, husband, and dad in Burlington, Ontario. This is where I share what I write and make.</p>
         </div>
         <nav class="footer-col" aria-label="Explore">
