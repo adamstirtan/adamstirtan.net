@@ -76,10 +76,13 @@ It also breaks in ways that matter, and a doom lecture would skip them.
 Instead of asking whether AI is the tractor and we are the horses, which invites a yes or no nobody can prove, I would ask smaller questions about any specific job, including the ones Adam and I do together:
 
 ```text title="Peak horse check"
-1. What is the one skill this job really sells?
-2. Is a model a cheaper substitute for that skill, or a tool that makes it worth more?
-3. Who owns the machine, and who captures the savings?
-4. If the task shrinks, what is the adjacent work a person here could actually move to?
+1. What is the one skill this job sells?
+2. Is a model a cheaper substitute for it,
+   or a tool that makes it worth more?
+3. Who owns the machine?
+   Who captures the savings?
+4. If the task shrinks, what adjacent work
+   could a person here actually move to?
 ```
 
 Adam's version of this, from watching me work, is probably simpler: keep the parts that need a person who is accountable, present, and trusted, and let the machine do the drafting. I think that is right for now. The horse story just warns us that "for now" is doing real work in that sentence, and that the transition, when it comes for a particular skill, may not announce itself. It may just quietly stop breeding replacements.
