@@ -312,10 +312,9 @@ function moveWithKeys(event: KeyboardEvent) {
 
 function resize() {
   if (!root.value || !canvas.value) return
-  const rect = root.value.getBoundingClientRect()
   const dpr = Math.min(2, window.devicePixelRatio || 1)
-  width = rect.width
-  height = rect.height
+  width = root.value.clientWidth
+  height = root.value.clientHeight
   canvas.value.width = Math.round(width * dpr)
   canvas.value.height = Math.round(height * dpr)
   canvas.value.getContext('2d')?.setTransform(dpr, 0, 0, dpr, 0, 0)

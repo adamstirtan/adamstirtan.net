@@ -19,8 +19,11 @@ const apps = [
 type AppName = typeof apps[number]['name']
 
 const phone = ref<HTMLElement | null>(null)
+const launcher = ref<HTMLElement | null>(null)
 const locked = ref(true)
 const active = ref<AppName | null>(null)
+const presentedApp = ref<AppName | null>(null)
+const appOrigin = ref<Record<string, string>>()
 const dark = ref(false)
 const now = ref(new Date())
 const timeFormat = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit', hourCycle: 'h12' })
@@ -53,20 +56,43 @@ function unlock() {
 
 function lock() {
   active.value = null
+  presentedApp.value = null
   locked.value = true
   void focus('.unlock')
 }
 
+function measureAppOrigin(app: AppName) {
+  const screen = launcher.value
+  const icon = screen?.querySelector<HTMLElement>(`[data-app="${app}"] .app-icon`)
+  if (!screen || !icon) return
+
+  const screenRect = screen.getBoundingClientRect()
+  const iconRect = icon.getBoundingClientRect()
+  appOrigin.value = {
+    '--icon-x': `${iconRect.left - screenRect.left}px`,
+    '--icon-y': `${iconRect.top - screenRect.top}px`,
+    '--icon-scale-x': `${iconRect.width / screenRect.width}`,
+    '--icon-scale-y': `${iconRect.height / screenRect.height}`,
+    '--icon-bg': icon.style.backgroundColor,
+  }
+}
+
 function open(app: AppName) {
-  active.value = app
+  measureAppOrigin(app)
+  active.value = presentedApp.value = app
   void focus('.app-title')
 }
 
 function home() {
   if (!active.value) return
   const previous = active.value
+  measureAppOrigin(previous)
   active.value = null
   void focus(`[data-app="${previous}"]`)
+}
+
+function finishClose() {
+  if (!active.value) presentedApp.value = null
 }
 
 function beginSwipe(event: PointerEvent) {
@@ -117,7 +143,7 @@ function endSwipe(event: PointerEvent) {
         <span class="home-bar" aria-hidden="true"></span>
       </div>
 
-      <div v-else-if="!active" class="launcher" aria-label="Home screen">
+      <div v-else ref="launcher" class="launcher" :class="{ 'is-behind-game': active === 'Breakout' }" aria-label="Home screen" :inert="active !== null">
         <div class="widgets" aria-hidden="true">
           <div class="widget-date"><span>{{ weekdayFormat.format(now) }}</span><strong>{{ now.getDate() }}</strong><span>Today</span></div>
           <div class="widget-weather"><span>Burlington</span><strong>3&deg;</strong><span>Partly cloudy</span></div>
@@ -133,18 +159,22 @@ function endSwipe(event: PointerEvent) {
         <span class="home-bar" aria-hidden="true"></span>
       </div>
 
-      <template v-if="active">
-        <header class="app-header">
-          <h2 class="app-title" tabindex="-1">{{ active }}</h2>
-        </header>
-        <div v-if="active === 'Breakout'" class="game-screen">
-          <HeroPhoneGame />
+      <Transition name="app-zoom" @after-leave="finishClose">
+        <div v-show="active !== null" class="app-window" :class="{ 'is-game': presentedApp === 'Breakout' }" :style="appOrigin" :inert="active === null">
+          <div class="app-interior">
+            <header v-if="presentedApp" class="app-header">
+              <h2 class="app-title" tabindex="-1">{{ presentedApp }}</h2>
+            </header>
+            <div v-if="presentedApp === 'Breakout'" class="game-screen">
+              <HeroPhoneGame />
+            </div>
+            <HeroPhoneApps :active="presentedApp === 'Breakout' ? null : presentedApp" :now="now" v-model:dark="dark" />
+            <button v-if="presentedApp" type="button" class="go-home" aria-label="Back to phone home" @click="home">
+              <span class="home-bar" aria-hidden="true"></span>
+            </button>
+          </div>
         </div>
-        <button type="button" class="go-home" aria-label="Back to phone home" @click="home">
-          Home <span class="home-bar" aria-hidden="true"></span>
-        </button>
-      </template>
-      <HeroPhoneApps :active="active === 'Breakout' ? null : active" :now="now" v-model:dark="dark" />
+      </Transition>
     </div>
     <button class="side-button" type="button" aria-label="Lock phone" title="Lock phone" :disabled="locked" @click="lock"></button>
   </section>
@@ -194,7 +224,6 @@ function endSwipe(event: PointerEvent) {
   --app-muted: #c5c5d4;
   --app-accent: #a7cbff;
 }
-.phone.is-app { color: var(--app-ink); background: var(--app-bg); }
 .phone::before { z-index: 4; }
 .phone button { font-family: inherit; }
 .phone :deep(:focus-visible) { outline: 2px solid currentColor; outline-offset: 2px; }
@@ -209,7 +238,6 @@ function endSwipe(event: PointerEvent) {
   pointer-events: none;
 }
 .is-unlocked .wallpaper { filter: blur(18px) brightness(.48) saturate(1.3); transform: scale(1.38); }
-.is-app .wallpaper { opacity: 0; }
 .status {
   position: absolute;
   z-index: 3;
@@ -222,7 +250,9 @@ function endSwipe(event: PointerEvent) {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   pointer-events: none;
+  transition: color 0.18s ease;
 }
+.is-app .status { color: var(--app-ink); }
 .status-icons { display: flex; align-items: center; gap: 4px; margin-left: auto; }
 .lock-screen, .launcher { position: absolute; inset: 0; }
 .lock-screen {
@@ -255,7 +285,9 @@ function endSwipe(event: PointerEvent) {
 }
 .unlock small { color: #e2e4f4; font-size: 11px; font-weight: 500; }
 .home-bar { position: absolute; bottom: 7px; left: 34%; width: 32%; height: 4px; background: currentColor; border-radius: 999px; }
-.launcher { display: flex; flex-direction: column; padding: 41px 9px 22px; }
+.launcher { display: flex; flex-direction: column; padding: 41px 9px 22px; transition: opacity 0.28s ease; }
+.launcher[inert] { opacity: .45; }
+.launcher.is-behind-game { opacity: 0; }
 .widgets { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
 .widgets > div {
   display: flex;
@@ -317,6 +349,16 @@ function endSwipe(event: PointerEvent) {
   box-shadow: inset 0 1px 0 #ffffff42, 0 3px 8px #0004;
 }
 .app-grid button:hover .app-icon { filter: brightness(1.15); }
+.app-window, .app-interior { position: absolute; inset: 0; }
+.app-window {
+  z-index: 2;
+  overflow: hidden;
+  transform-origin: top left;
+  color: var(--app-ink);
+  background: var(--app-bg);
+}
+.app-window.is-game { color: #fff; background: transparent; }
+.app-window[inert] { pointer-events: none; }
 .app-header { position: absolute; inset: 32px 13px auto; }
 .app-title { margin: 0; font-size: 23px; }
 .game-screen { position: absolute; inset: 65px 0 36px; }
@@ -325,13 +367,33 @@ function endSwipe(event: PointerEvent) {
   inset: auto 0 0;
   width: 100%;
   height: 33px;
-  padding: 0 0 9px;
+  padding: 0;
   border: 0;
   color: inherit;
   background: transparent;
-  font-size: 11px;
   cursor: pointer;
 }
 .go-home:focus-visible { outline-offset: -3px; }
-@media (prefers-reduced-motion: reduce) { .wallpaper { transition: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .app-zoom-enter-active:not(.app-zoom-enter-from) {
+    transition: transform 0.42s cubic-bezier(.2, .75, .25, 1), border-radius 0.42s ease, background-color 0.32s ease, opacity 0.2s ease;
+  }
+  .app-zoom-leave-active {
+    transition: transform 0.34s cubic-bezier(.45, 0, .25, 1), border-radius 0.34s ease, background-color 0.34s ease, opacity 0.12s ease 0.22s;
+  }
+  .app-window.app-zoom-enter-from, .app-window.app-zoom-leave-to {
+    transform: translate(var(--icon-x), var(--icon-y)) scale(var(--icon-scale-x), var(--icon-scale-y));
+    border-radius: 26%;
+    background-color: var(--icon-bg);
+    opacity: 0;
+  }
+  .app-zoom-enter-active:not(.app-zoom-enter-from) .app-interior { transition: opacity 0.22s ease 0.08s; }
+  .app-zoom-leave-active .app-interior { transition: opacity 0.16s ease; }
+  .app-zoom-enter-from .app-interior, .app-zoom-leave-to .app-interior { opacity: 0; }
+}
+.phone:not(.is-unlocked) .app-window { visibility: hidden; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  .wallpaper, .status, .launcher { transition: none; }
+  .app-window[inert] { visibility: hidden; }
+}
 </style>
