@@ -1,6 +1,7 @@
 import { createRouter, createMemoryHistory, createWebHistory, type RouteRecordRaw } from 'vue-router'
 import { archivePageCount, archivePath } from '../blog/archive'
 import { postPath, posts } from '../blog/posts'
+import { portfolioCaseStudyRoutes } from './portfolioCaseStudyRoutes'
 
 const BlogListView = () => import('../views/BlogListView.vue')
 const BlogPostView = () => import('../views/BlogPostView.vue')
@@ -27,6 +28,7 @@ export const routes: RouteRecordRaw[] = [
       description: 'Explore software projects, games, and creative coding experiments built by Burlington, Ontario software engineer Adam Stirtan.',
     } },
   },
+  ...portfolioCaseStudyRoutes,
   {
     path: '/contact', name: 'contact', component: () => import('../views/ContactView.vue'),
     meta: { seo: {

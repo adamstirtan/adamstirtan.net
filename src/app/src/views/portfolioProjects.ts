@@ -146,6 +146,7 @@ export const portfolioProjects: readonly Project[] = [
   },
   {
     name: 'Genetic Creatures 3D',
+    anchor: 'genetic-creatures-3d',
     category: 'Side project / Simulation',
     logo: { src: '/assets/icons/genetic-creatures-3d.webp' },
     tone: 'teal',

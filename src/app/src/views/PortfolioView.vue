@@ -2,6 +2,7 @@
 import { shallowRef, useTemplateRef, watchPostEffect } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import TechLogos from '../components/TechLogos.vue'
+import { caseStudyLocation, portfolioCaseStudies } from './portfolioCaseStudies'
 import { featuredProjects, portfolioProjects, type ProjectScreenshot } from './portfolioProjects'
 
 const route = useRoute()
@@ -50,6 +51,12 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
           <p>{{ project.synopsis }}</p>
         </article>
       </div>
+      <nav class="study-index" aria-label="Project case studies">
+        <strong>Case studies</strong>
+        <RouterLink v-for="study in portfolioCaseStudies" :key="study.slug" :to="caseStudyLocation(study.slug)">
+          {{ study.project.name }} <span aria-hidden="true">&rarr;</span>
+        </RouterLink>
+      </nav>
     </div>
   </section>
 
@@ -138,6 +145,8 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
 }
 .featured-project h3 { margin-bottom: 0.4em; }
 .featured-project > :last-child { margin-bottom: 0; }
+.study-index { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 24px; margin-top: 24px; }
+.study-index a { padding: 8px 0; font-weight: 600; }
 .case-studies { display: grid; gap: 14px; margin-top: 28px; }
 .project-panel {
   --project-ink: #343e93;

@@ -30,7 +30,7 @@ const timeFormat = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '
 const dateFormat = new Intl.DateTimeFormat('en-CA', { weekday: 'long', month: 'long', day: 'numeric' })
 const weekdayFormat = new Intl.DateTimeFormat('en-CA', { weekday: 'long' })
 const time = computed(() => {
-  if (!now.value) return { display: '', label: '' }
+  if (!now.value) return
   const parts = timeFormat.formatToParts(now.value)
   return {
     display: parts.filter(part => part.type !== 'dayPeriod').map(part => part.value).join('').trim(),
@@ -119,7 +119,7 @@ function endSwipe(event: PointerEvent) {
     <div class="hero-portrait phone" :class="{ 'is-unlocked': !locked, 'is-app': active && active !== 'Breakout', 'is-dark': dark }">
       <img class="wallpaper" src="/adam-photo.png" alt="Adam Stirtan" width="516" height="1058" fetchpriority="high" draggable="false" />
       <div class="status">
-        <time v-if="!locked" :aria-label="time.label">{{ time.display }}</time>
+        <time v-if="!locked && time" :aria-label="time.label">{{ time.display }}</time>
         <div class="status-icons" aria-hidden="true">
           <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
             <path d="M1 3.7a11 11 0 0 1 14 0M3.5 6.1a7 7 0 0 1 9 0M6 8.5a3.2 3.2 0 0 1 4 0" />
@@ -138,10 +138,11 @@ function endSwipe(event: PointerEvent) {
           <path d="M8 10V7a4 4 0 0 1 8 0v3" /><rect x="5" y="10" width="14" height="11" rx="3" />
         </svg>
         <span class="lock-date">{{ date }}</span>
-        <time class="lock-time" :aria-label="time.label">{{ time.display }}</time>
+        <time class="lock-time" :aria-label="time?.label">{{ time?.display }}</time>
         <button class="unlock" type="button" @click="unlock">
           <svg width="16" height="10" viewBox="0 0 16 10" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m2 8 6-6 6 6" /></svg>
-          Unlock
+          <span class="unlock-desktop">Unlock</span>
+          <span class="unlock-compact">Tap to play</span>
           <small>Swipe up or tap</small>
         </button>
         <span class="home-bar" aria-hidden="true"></span>
@@ -149,7 +150,7 @@ function endSwipe(event: PointerEvent) {
 
       <div v-else ref="launcher" class="launcher" :class="{ 'is-behind-game': active === 'Breakout' }" aria-label="Home screen" :inert="active !== null">
         <div class="widgets" aria-hidden="true">
-          <div class="widget-date"><span>{{ now && weekdayFormat.format(now) }}</span><strong>{{ now?.getDate() }}</strong><span>Today</span></div>
+          <div v-if="now" class="widget-date"><span>{{ weekdayFormat.format(now) }}</span><strong>{{ now.getDate() }}</strong><span>Today</span></div>
           <div class="widget-weather"><span>Burlington</span><strong>3&deg;</strong><span>Partly cloudy</span></div>
         </div>
         <div class="app-grid">
@@ -288,6 +289,25 @@ function endSwipe(event: PointerEvent) {
   cursor: pointer;
 }
 .unlock small { color: #e2e4f4; font-size: 11px; font-weight: 500; }
+.unlock-compact { display: none; }
+@media (max-width: 640px) {
+  .phone:not(.is-unlocked) { aspect-ratio: 2 / 1; border-radius: 26px; }
+  .phone:not(.is-unlocked) .wallpaper { object-position: center 56%; }
+  .lock-screen {
+    background: linear-gradient(#10152a60, transparent 35%, #10152ac9);
+    touch-action: pan-y;
+  }
+  .lock-screen > :is(.lock-icon, .lock-date, .lock-time, .home-bar),
+  .unlock > :is(svg, small, .unlock-desktop) { display: none; }
+  .unlock {
+    bottom: 12px;
+    min-height: 44px;
+    align-items: center;
+    background: #e8eaff;
+    color: #202653;
+  }
+  .unlock-compact { display: inline; }
+}
 .home-bar { position: absolute; bottom: 7px; left: 34%; width: 32%; height: 4px; background: currentColor; border-radius: 999px; }
 .launcher { display: flex; flex-direction: column; padding: 41px 9px 22px; transition: opacity 0.28s ease; }
 .launcher[inert] { opacity: .45; }
