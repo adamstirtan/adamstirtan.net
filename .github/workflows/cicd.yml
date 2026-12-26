@@ -36,6 +36,9 @@ jobs:
       - name: Build frontend
         run: pnpm --dir src/app build
 
+      - name: Verify static pages
+        run: node src/app/scripts/verify-static.mjs
+
       - name: Publish Functions API
         run: >-
           dotnet publish src/api/AdamStirtan.Api/AdamStirtan.Api.csproj

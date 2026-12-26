@@ -94,6 +94,10 @@ export function getPost(slug: string): BlogPost | undefined {
   return posts.find((post) => post.slug === slug)
 }
 
+export function postPath(slug: string): string {
+  return `/blog/${slug}`
+}
+
 export function formatDate(iso: string): string {
   return new Date(`${iso}T12:00:00`).toLocaleDateString('en-CA', {
     year: 'numeric',

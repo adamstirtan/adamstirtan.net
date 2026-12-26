@@ -1,6 +1,7 @@
 # Node / Vite
 node_modules/
 src/app/dist/
+src/app/.prerender/
 src/app/.vite/
 
 # .NET build output

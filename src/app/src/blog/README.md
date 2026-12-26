@@ -54,9 +54,9 @@ so nothing on the site depends on Airtable.)
    reference them as `/blog/<file>`. Use tables for sourced figures
    before making chart images.
 
-3. Add the header image (below), add the article URL to
-   `public/sitemap.xml`, commit, and push to main. The GitHub Actions
-   deploy publishes it. No second system to update.
+3. Add the header image (below), commit, and push to main. The GitHub
+   Actions build generates article HTML and the sitemap from published
+   posts, then deploys them. No second system to update.
 
 To unpublish, set `status: "Draft"` (or delete the file) and deploy. To
 edit, edit the file and deploy.
@@ -81,8 +81,8 @@ For the automated Mon/Wed/Fri blog cron: generate one image per article
 with the media tools (wide landscape banner illustration of the topic,
 flat illustration style, muted indigo palette, no text), save it as
 `public/blog/<slug>.jpg`, write the article file with `image` set to
-`/blog/<slug>.jpg` and `status: "Published"`, add the sitemap entry,
-commit, push, and verify the deploy and the live article.
+`/blog/<slug>.jpg` and `status: "Published"`, commit, push, and verify
+the deploy and the live article.
 
 ## How the pieces fit
 
@@ -93,6 +93,9 @@ commit, push, and verify the deploy and the live article.
 - **`src/blog/markdown.ts`** renders the body Markdown.
 - **`BlogListView` / `BlogPostView`** render synchronously from the
   bundled posts. No fetch, no loading state, no cache to wait out.
+- **Archive URLs** are `/blog` for page one and `/blog/page/N` for later
+  pages, each with its own HTML and canonical. Old `/blog?page=N` links
+  still work by normalizing in the browser after hydration.
 - There is no blog API. The old `GET /api/blog` endpoint and the Airtable
   client were removed from `src/api/` in the same migration.
 

@@ -25,22 +25,26 @@ const active = ref<AppName | null>(null)
 const presentedApp = ref<AppName | null>(null)
 const appOrigin = ref<Record<string, string>>()
 const dark = ref(false)
-const now = ref(new Date())
+const now = ref<Date>()
 const timeFormat = new Intl.DateTimeFormat('en-CA', { hour: 'numeric', minute: '2-digit', hourCycle: 'h12' })
 const dateFormat = new Intl.DateTimeFormat('en-CA', { weekday: 'long', month: 'long', day: 'numeric' })
 const weekdayFormat = new Intl.DateTimeFormat('en-CA', { weekday: 'long' })
 const time = computed(() => {
+  if (!now.value) return { display: '', label: '' }
   const parts = timeFormat.formatToParts(now.value)
   return {
     display: parts.filter(part => part.type !== 'dayPeriod').map(part => part.value).join('').trim(),
     label: parts.map(part => part.value).join(''),
   }
 })
-const date = computed(() => dateFormat.format(now.value))
+const date = computed(() => now.value ? dateFormat.format(now.value) : '')
 let timer: number
 let drag: { id: number; x: number; y: number } | undefined
 
-onMounted(() => { timer = window.setInterval(() => { now.value = new Date() }, 1000) })
+onMounted(() => {
+  now.value = new Date()
+  timer = window.setInterval(() => { now.value = new Date() }, 1000)
+})
 onBeforeUnmount(() => window.clearInterval(timer))
 
 async function focus(selector: string) {
@@ -145,7 +149,7 @@ function endSwipe(event: PointerEvent) {
 
       <div v-else ref="launcher" class="launcher" :class="{ 'is-behind-game': active === 'Breakout' }" aria-label="Home screen" :inert="active !== null">
         <div class="widgets" aria-hidden="true">
-          <div class="widget-date"><span>{{ weekdayFormat.format(now) }}</span><strong>{{ now.getDate() }}</strong><span>Today</span></div>
+          <div class="widget-date"><span>{{ now && weekdayFormat.format(now) }}</span><strong>{{ now?.getDate() }}</strong><span>Today</span></div>
           <div class="widget-weather"><span>Burlington</span><strong>3&deg;</strong><span>Partly cloudy</span></div>
         </div>
         <div class="app-grid">
@@ -168,7 +172,7 @@ function endSwipe(event: PointerEvent) {
             <div v-if="presentedApp === 'Breakout'" class="game-screen">
               <HeroPhoneGame />
             </div>
-            <HeroPhoneApps :active="presentedApp === 'Breakout' ? null : presentedApp" :now="now" v-model:dark="dark" />
+            <HeroPhoneApps v-if="now" :active="presentedApp === 'Breakout' ? null : presentedApp" :now="now" v-model:dark="dark" />
             <button v-if="presentedApp" type="button" class="go-home" aria-label="Back to phone home" @click="home">
               <span class="home-bar" aria-hidden="true"></span>
             </button>

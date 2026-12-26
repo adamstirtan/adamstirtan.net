@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { RouterLink } from 'vue-router'
-import { formatDate, posts } from '../blog/posts'
+import { formatDate, postPath, posts } from '../blog/posts'
 import HeroSection from '../components/HeroSection.vue'
 import AboutSection from '../components/AboutSection.vue'
 import ContactSection from '../components/ContactSection.vue'
@@ -35,7 +35,7 @@ const latestPosts = posts.slice(0, 3)
         <li v-for="post in latestPosts" :key="post.slug">
           <article>
             <p class="row-meta"><time :datetime="post.date">{{ formatDate(post.date) }}</time></p>
-            <h3><RouterLink :to="{ name: 'blog-post', params: { slug: post.slug } }">{{ post.title }}</RouterLink></h3>
+            <h3><RouterLink :to="postPath(post.slug)">{{ post.title }}</RouterLink></h3>
           </article>
         </li>
       </ul>

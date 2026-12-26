@@ -40,6 +40,23 @@ the Unlock button. The phone's right-side button locks it from any app. The apps
 reset when you reload the page; only the Breakout high score is saved in the browser.
 Music plays three original synthwave tracks bundled with the site.
 
+### Static pages and SEO
+
+The frontend build prerenders each public page and published article into
+`src/app/dist/`, where Vue hydrates it on load. Sitemap, robots rules, and
+Azure routes are generated alongside the HTML; they aren't maintained by hand.
+To add an indexable page, register a top-level static Vue route with
+`meta: { seo: { title: 'Full page title', description: 'Unique description' } }`
+(optionally `image`, an absolute URL or a root-relative asset path). No
+separate sitemap or Azure entry is needed. Legacy redirects live in
+`src/app/src/router/index.ts`.
+
+Check production routing locally with
+`npx @azure/static-web-apps-cli start src/app/dist --swa-config-location src/app/dist`
+after the frontend build. Run `node src/app/scripts/verify-static.mjs` to
+check generated HTML, sitemap coverage, and routing config without a server.
+Vite's dev server does not emulate Azure redirects or hard 404s.
+
 ## Contact delivery
 
 The API delivers notes through Gmail SMTP. Set `GMAIL_SMTP_APP_PASSWORD` to
