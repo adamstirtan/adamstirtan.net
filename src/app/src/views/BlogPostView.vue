@@ -62,12 +62,6 @@ async function copyCode(event: MouseEvent): Promise<void> {
         </aside>
       </template>
 
-      <style scoped>
-      .blog-related { margin-top: 2em; padding-top: 1.5em; border-top: 1px solid var(--line); }
-      .blog-related h2 { font-size: 1.25rem; margin-bottom: .75em; }
-      .blog-related ul { padding-left: 1.25em; }
-      .blog-related li + li { margin-top: .5em; }
-      </style>
       <template v-else>
         <h1>That article doesn&rsquo;t exist.</h1>
         <p>It may have moved &mdash; <RouterLink to="/blog">browse all articles</RouterLink>.</p>
@@ -75,3 +69,10 @@ async function copyCode(event: MouseEvent): Promise<void> {
     </div>
   </section>
 </template>
+
+<style scoped>
+.blog-related { margin-top: 2em; padding-top: 1.5em; border-top: 1px solid var(--line); }
+.blog-related h2 { font-size: 1.25rem; margin-bottom: .75em; }
+.blog-related ul { padding-left: 1.25em; }
+.blog-related li + li { margin-top: .5em; }
+</style>
