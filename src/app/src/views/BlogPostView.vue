@@ -1,12 +1,16 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
+import { getRelatedPosts } from '../blog/discovery'
 import { formatDate, getPost } from '../blog/posts'
 import { renderMarkdown } from '../blog/markdown'
+import { caseStudyLocation, portfolioCaseStudies } from './portfolioCaseStudies'
 
 const props = defineProps<{ slug: string }>()
 const post = computed(() => getPost(props.slug) ?? null)
 const renderedBody = computed(() => (post.value ? renderMarkdown(post.value.body) : ''))
+const relatedPosts = computed(() => getRelatedPosts(props.slug))
+const relatedStudy = computed(() => portfolioCaseStudies.find(study => study.article === props.slug))
 
 async function copyCode(event: MouseEvent): Promise<void> {
   const button = (event.target as HTMLElement).closest<HTMLButtonElement>('[data-copy-code]')
@@ -45,7 +49,25 @@ async function copyCode(event: MouseEvent): Promise<void> {
             </li>
           </ul>
         </aside>
+        <aside v-if="relatedPosts.length || relatedStudy" class="blog-related" aria-labelledby="related-title">
+          <h2 id="related-title">Related reading and projects</h2>
+          <ul>
+            <li v-if="relatedStudy">
+              <RouterLink :to="caseStudyLocation(relatedStudy.slug)">{{ relatedStudy.project.name }} case study</RouterLink>
+            </li>
+            <li v-for="related in relatedPosts" :key="related.slug">
+              <RouterLink :to="`/blog/${related.slug}`">{{ related.title }}</RouterLink>
+            </li>
+          </ul>
+        </aside>
       </template>
+
+      <style scoped>
+      .blog-related { margin-top: 2em; padding-top: 1.5em; border-top: 1px solid var(--line); }
+      .blog-related h2 { font-size: 1.25rem; margin-bottom: .75em; }
+      .blog-related ul { padding-left: 1.25em; }
+      .blog-related li + li { margin-top: .5em; }
+      </style>
       <template v-else>
         <h1>That article doesn&rsquo;t exist.</h1>
         <p>It may have moved &mdash; <RouterLink to="/blog">browse all articles</RouterLink>.</p>

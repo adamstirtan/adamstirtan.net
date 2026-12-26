@@ -4,12 +4,14 @@ import PortfolioView from '../views/PortfolioView.vue'
 import ContactView from '../views/ContactView.vue'
 import BlogListView from '../views/BlogListView.vue'
 import BlogPostView from '../views/BlogPostView.vue'
+import { portfolioCaseStudyRoutes } from './portfolioCaseStudyRoutes'
 
 const routes: RouteRecordRaw[] = [
   { path: '/', name: 'home', component: HomeView },
   { path: '/about', redirect: { name: 'home', hash: '#about' } },
   { path: '/services', redirect: { name: 'portfolio', hash: '' } },
   { path: '/portfolio', name: 'portfolio', component: PortfolioView },
+  ...portfolioCaseStudyRoutes,
   { path: '/support', redirect: { name: 'home', hash: '#contact' } },
   { path: '/contact', name: 'contact', component: ContactView },
   { path: '/blog', name: 'blog', component: BlogListView },

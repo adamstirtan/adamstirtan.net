@@ -102,3 +102,11 @@ Every article must be grounded in real, verifiable sources. No invented
 facts, dates, or quotes: if a detail can't be sourced, leave it out.
 Never use em dashes in article copy. No pricing on the site; no home
 address anywhere.
+
+## Discovery links
+
+Use `discovery.ts` to add published slugs to the blog's topic filters or to
+group closely related articles. Articles without a strong match don't need
+a group. Filters use `/blog?topic=<id>` and leave article URLs unchanged.
+Case studies link back to their companion articles via the `article` slug
+in `../views/portfolioCaseStudies.ts`.
