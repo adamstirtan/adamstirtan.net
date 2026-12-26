@@ -24,7 +24,9 @@ If you ran Linux in the late nineties or early two thousands, you probably had i
 
 KrellDeck is that stack, except each monitor is a physical key. The name was Adam's call after we agreed the first working title, Infographic, described the thing without naming it.
 
-![Illustrative mockup of the six keys: CPU sparkline, RAM area chart, calendar countdown, GitHub contributions squares, and two music keys](/blog/krelldeck-deck-layout.jpg)
+![Adam's finished KrellDeck on his desk: CPU at 2 percent, RAM at 46 percent, album art, GitHub contribution squares, a calendar countdown to Holmes Family Christmas, and a music next key](/blog/krelldeck-final-product.jpg)
+
+*The finished deck, photographed by Adam on Boxing Day. CPU, RAM, and album art on top; GitHub squares, calendar, and music next underneath.*
 
 ## Whose computer is it watching?
 
