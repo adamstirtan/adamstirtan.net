@@ -9,25 +9,13 @@ const topics = [
   'Something else',
 ]
 
-const goals = [
-  'Send an invitation',
-  'Ask a question',
-  'Share feedback',
-  'Compare notes',
-  'Get in touch',
-  'Something else',
-]
 const sendFailure = 'The message could not be sent. Please try again.'
-
-const step = ref(1)
-const topic = ref('')
-const goal = ref('')
+const messageLimit = 5000
 
 const form = reactive({
   name: '',
-  business: '',
   email: '',
-  phone: '',
+  topic: '',
   message: '',
   website: '',
 })
@@ -36,52 +24,34 @@ const sending = ref(false)
 const sent = ref(false)
 const error = ref('')
 
-const progress = computed(() => `${(step.value / 3) * 100}%`)
-
-function chooseTopic(value: string): void {
-  topic.value = value
-  error.value = ''
-  step.value = 2
-}
-
-function chooseGoal(value: string): void {
-  goal.value = value
-  error.value = ''
-  step.value = 3
-}
-
-function back(): void {
-  error.value = ''
-  step.value = Math.max(1, step.value - 1)
-}
+const topicPrefix = computed(() => form.topic ? `Topic: ${form.topic}\n\n` : '')
+const messageMaxLength = computed(() => messageLimit - topicPrefix.value.length)
 
 async function submit(): Promise<void> {
+  if (sending.value) return
   error.value = ''
 
-  if (!topic.value) {
-    step.value = 1
-    error.value = 'Choose what you want to talk about first.'
+  const message = form.message.trim()
+  if (!message) {
+    error.value = 'Enter a message before sending.'
     return
   }
-
-  if (!goal.value) {
-    step.value = 2
-    error.value = 'Choose why you’re reaching out.'
+  if (message.length > messageMaxLength.value) {
+    error.value = `Keep your message to ${messageMaxLength.value} characters or fewer.`
     return
   }
-
-  form.message = [
-    `Topic: ${topic.value}`,
-    `Goal: ${goal.value}`,
-    'Source: adamstirtan.net contact wizard',
-  ].join('\n')
 
   sending.value = true
   try {
     const response = await fetch('/api/leads', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(form),
+      body: JSON.stringify({
+        name: form.name,
+        email: form.email,
+        message: topicPrefix.value + message,
+        website: form.website,
+      }),
     })
     const body = (await response.json().catch(() => ({}))) as { message?: string }
     if (!response.ok) {
@@ -114,71 +84,30 @@ async function submit(): Promise<void> {
         aria-hidden="true"
       />
 
-      <div class="wizard-progress" aria-hidden="true">
-        <span :style="{ width: progress }"></span>
-      </div>
-      <p class="wizard-step">Step {{ step }} of 3</p>
-
-      <fieldset v-if="step === 1" class="wizard-panel">
-        <legend>What do you want to talk about?</legend>
-        <div class="choice-grid">
-          <button
-            v-for="option in topics"
-            :key="option"
-            class="choice-button"
-            :class="{ selected: topic === option }"
-            type="button"
-            :aria-pressed="topic === option"
-            @click="chooseTopic(option)"
-          >
-            {{ option }}
-          </button>
-        </div>
-      </fieldset>
-
-      <fieldset v-else-if="step === 2" class="wizard-panel">
-        <legend>Why are you reaching out?</legend>
-        <div class="choice-grid">
-          <button
-            v-for="option in goals"
-            :key="option"
-            class="choice-button"
-            :class="{ selected: goal === option }"
-            type="button"
-            :aria-pressed="goal === option"
-            @click="chooseGoal(option)"
-          >
-            {{ option }}
-          </button>
-        </div>
-        <div class="wizard-actions">
-          <button class="btn btn-ghost" type="button" @click="back">Back</button>
-        </div>
-      </fieldset>
-
-      <div v-else class="wizard-panel">
-        <h3>Where can I reach you?</h3>
-        <div class="wizard-summary" aria-label="Your choices">
-          <span>{{ topic }}</span>
-          <span>{{ goal }}</span>
-        </div>
+      <div class="contact-fields">
         <div class="field">
           <label for="name">Your name</label>
-          <input id="name" v-model="form.name" type="text" autocomplete="name" required />
+          <input id="name" v-model="form.name" type="text" autocomplete="name" maxlength="200" required />
         </div>
         <div class="field">
           <label for="email">Email</label>
-          <input id="email" v-model="form.email" type="email" autocomplete="email" required />
-        </div>
-        <div class="wizard-actions">
-          <button class="btn btn-ghost" type="button" @click="back">Back</button>
-          <button class="btn btn-primary" type="submit" :disabled="sending">
-            {{ sending ? 'Sending…' : 'Send note' }}
-          </button>
+          <input id="email" v-model="form.email" type="email" autocomplete="email" maxlength="320" required />
         </div>
       </div>
-
-      <p class="form-note">Pick what fits and leave your email so I can get back to you.</p>
+      <div class="field">
+        <label for="topic">Topic <span class="optional">(optional)</span></label>
+        <select id="topic" v-model="form.topic">
+          <option value="">Choose a topic</option>
+          <option v-for="topic in topics" :key="topic">{{ topic }}</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" v-model="form.message" :maxlength="messageMaxLength" rows="5" required></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit" :disabled="sending">
+        {{ sending ? 'Sending…' : 'Send message' }}
+      </button>
       <p v-if="error" class="form-error" role="alert">{{ error }}</p>
     </form>
 

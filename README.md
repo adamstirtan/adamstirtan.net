@@ -33,7 +33,7 @@ cp src/api/AdamStirtan.Api/local.settings.example.json src/api/AdamStirtan.Api/l
 cd src/api/AdamStirtan.Api && func start
 ```
 
-The blog works without the API. The contact wizard needs the API to send notes.
+The blog works without the API. The contact form needs the API to send messages.
 
 The homepage demo phone also works without the API. Swipe or drag up, or use
 the Unlock button. The phone's right-side button locks it from any app. The apps

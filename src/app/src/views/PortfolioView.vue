@@ -1,10 +1,22 @@
 <script setup lang="ts">
-import { shallowRef, useTemplateRef } from 'vue'
+import { shallowRef, useTemplateRef, watchPostEffect } from 'vue'
+import { RouterLink, useRoute } from 'vue-router'
 import TechLogos from '../components/TechLogos.vue'
-import { portfolioProjects, type ProjectScreenshot } from './portfolioProjects'
+import { featuredProjects, portfolioProjects, type ProjectScreenshot } from './portfolioProjects'
 
+const route = useRoute()
+const caseStudies = useTemplateRef<HTMLElement>('caseStudies')
 const screenshotDialog = useTemplateRef<HTMLDialogElement>('screenshotDialog')
 const activeScreenshot = shallowRef<ProjectScreenshot>()
+
+function openProject(anchor: string) {
+  const panel = document.getElementById(anchor)
+  if (panel instanceof HTMLDetailsElement && caseStudies.value?.contains(panel)) panel.open = true
+}
+
+watchPostEffect(() => {
+  if (caseStudies.value && route.hash) openProject(route.hash.slice(1))
+})
 
 function enlargeScreenshot(screenshot: ProjectScreenshot) {
   activeScreenshot.value = screenshot
@@ -21,7 +33,27 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
     </div>
   </section>
 
-  <section id="case-studies" class="section section-tint" aria-labelledby="case-studies-title">
+  <section class="section section-tint" aria-labelledby="featured-projects-title">
+    <div class="wrap">
+      <h2 id="featured-projects-title">Featured work</h2>
+      <div class="featured-projects">
+        <article v-for="project in featuredProjects" :key="project.anchor" class="card featured-project">
+          <img
+            :src="project.screenshot.src"
+            :alt="project.screenshot.title"
+            :width="project.screenshot.width"
+            :height="project.screenshot.height"
+            loading="lazy"
+          />
+          <p class="eyebrow">{{ project.category }}</p>
+          <h3><RouterLink :to="{ name: 'portfolio', hash: `#${project.anchor}` }" @click="openProject(project.anchor)">{{ project.name }}</RouterLink></h3>
+          <p>{{ project.synopsis }}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="case-studies" ref="caseStudies" class="section" aria-labelledby="case-studies-title">
     <div class="wrap">
       <h2 id="case-studies-title">Projects and experiments</h2>
       <div class="case-studies">
@@ -89,6 +121,23 @@ function enlargeScreenshot(screenshot: ProjectScreenshot) {
 .portfolio-hero .eyebrow { color: var(--indigo-light); }
 .portfolio-hero .lede { margin-bottom: 0; }
 
+.featured-projects { display: grid; gap: 20px; margin-top: 24px; }
+@media (min-width: 800px) {
+  .featured-projects { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.featured-project img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+  background: var(--bg-soft);
+  margin-bottom: 18px;
+}
+.featured-project h3 { margin-bottom: 0.4em; }
+.featured-project > :last-child { margin-bottom: 0; }
 .case-studies { display: grid; gap: 14px; margin-top: 28px; }
 .project-panel {
   --project-ink: #343e93;

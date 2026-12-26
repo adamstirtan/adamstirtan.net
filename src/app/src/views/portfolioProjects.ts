@@ -244,3 +244,12 @@ export const portfolioProjects: readonly Project[] = [
     url: 'https://github.com/adamstirtan/mario-pso-agent',
   },
 ]
+
+const featuredAnchors = ['classzoo', 'nes-championship', 'shader-loop-evolver']
+
+export const featuredProjects = portfolioProjects.flatMap((project) => {
+  const { anchor, media } = project
+  if (!anchor || !featuredAnchors.includes(anchor) || media.kind !== 'screenshots') return []
+  const screenshot = media.images[0]
+  return screenshot ? [{ ...project, anchor, screenshot }] : []
+})

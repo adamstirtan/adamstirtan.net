@@ -100,20 +100,22 @@ function onPageLink(
 
   <section ref="listEl" class="section section-tint" aria-label="Blog articles">
     <div class="wrap">
-      <article v-if="featured && page === 1" class="card blog-card blog-featured">
+      <article v-if="featured && page === 1" class="card blog-card blog-featured" :class="{ 'has-image': featured.image }">
+        <div>
+          <p class="eyebrow">Latest article</p>
+          <p class="blog-date">{{ formatDate(featured.date) }}</p>
+          <h2>
+            <RouterLink :to="`/blog/${featured.slug}`">{{ featured.title }}</RouterLink>
+          </h2>
+          <p>{{ featured.excerpt }}</p>
+          <RouterLink :to="`/blog/${featured.slug}`" class="blog-read">Read the article &rarr;</RouterLink>
+        </div>
         <img
           v-if="featured.image"
           :src="featured.image"
-          :alt="`Illustrative image for: ${featured.title}`"
-          class="blog-card-image"
+          alt=""
+          class="blog-featured-image"
         />
-        <p class="eyebrow">Latest article</p>
-        <p class="blog-date">{{ formatDate(featured.date) }}</p>
-        <h2>
-          <RouterLink :to="`/blog/${featured.slug}`">{{ featured.title }}</RouterLink>
-        </h2>
-        <p>{{ featured.excerpt }}</p>
-        <RouterLink :to="`/blog/${featured.slug}`" class="blog-read">Read the article &rarr;</RouterLink>
       </article>
 
       <h2

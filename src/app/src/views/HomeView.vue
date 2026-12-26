@@ -4,7 +4,7 @@ import { formatDate, posts } from '../blog/posts'
 import HeroSection from '../components/HeroSection.vue'
 import AboutSection from '../components/AboutSection.vue'
 import ContactSection from '../components/ContactSection.vue'
-import { portfolioProjects } from './portfolioProjects'
+import { featuredProjects } from './portfolioProjects'
 
 const interests = [
   { name: 'AI and local models', description: 'Building with AI and finding out what I can run on my own hardware.' },
@@ -20,13 +20,42 @@ const talks = [
 ]
 
 const latestPosts = posts.slice(0, 3)
-const favouriteBuilds = portfolioProjects.filter(
-  (project) => project.anchor === 'classzoo' || project.anchor === 'nes-championship' || project.anchor === 'shader-loop-evolver',
-)
 </script>
 
 <template>
   <HeroSection />
+
+  <section class="section" aria-labelledby="writing-title">
+    <div class="wrap home-split">
+      <div>
+        <h2 id="writing-title">Latest writing</h2>
+        <RouterLink :to="{ name: 'blog' }">All posts <span aria-hidden="true">&rarr;</span></RouterLink>
+      </div>
+      <ul class="editorial-list" role="list">
+        <li v-for="post in latestPosts" :key="post.slug">
+          <article>
+            <p class="row-meta"><time :datetime="post.date">{{ formatDate(post.date) }}</time></p>
+            <h3><RouterLink :to="{ name: 'blog-post', params: { slug: post.slug } }">{{ post.title }}</RouterLink></h3>
+          </article>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-tint" aria-labelledby="builds-title">
+    <div class="wrap">
+      <h2 id="builds-title">Things I&rsquo;ve made</h2>
+      <p class="section-intro">A few favourites from work and play.</p>
+      <ul class="build-list" role="list">
+        <li v-for="project in featuredProjects" :key="project.anchor">
+          <img v-if="typeof project.logo !== 'string'" :src="project.logo.src" width="64" height="64" alt="" loading="lazy" />
+          <h3><RouterLink :to="{ name: 'portfolio', hash: `#${project.anchor}` }">{{ project.name }}</RouterLink></h3>
+          <p>{{ project.synopsis }}</p>
+        </li>
+      </ul>
+      <RouterLink :to="{ name: 'portfolio' }">See the full portfolio <span aria-hidden="true">&rarr;</span></RouterLink>
+    </div>
+  </section>
 
   <section class="section" aria-labelledby="interests-title">
     <div class="wrap home-split">
@@ -56,38 +85,6 @@ const favouriteBuilds = portfolioProjects.filter(
           </article>
         </li>
       </ul>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="writing-title">
-    <div class="wrap home-split">
-      <div>
-        <h2 id="writing-title">Latest writing</h2>
-        <RouterLink :to="{ name: 'blog' }">All posts <span aria-hidden="true">&rarr;</span></RouterLink>
-      </div>
-      <ul class="editorial-list" role="list">
-        <li v-for="post in latestPosts" :key="post.slug">
-          <article>
-            <p class="row-meta"><time :datetime="post.date">{{ formatDate(post.date) }}</time></p>
-            <h3><RouterLink :to="{ name: 'blog-post', params: { slug: post.slug } }">{{ post.title }}</RouterLink></h3>
-          </article>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section-tint" aria-labelledby="builds-title">
-    <div class="wrap">
-      <h2 id="builds-title">Things I&rsquo;ve made</h2>
-      <p class="section-intro">A few favourites from work and play.</p>
-      <ul class="build-list" role="list">
-        <li v-for="project in favouriteBuilds" :key="project.anchor">
-          <img v-if="typeof project.logo !== 'string'" :src="project.logo.src" width="64" height="64" alt="" loading="lazy" />
-          <h3><RouterLink :to="{ name: 'portfolio', hash: `#${project.anchor}` }">{{ project.name }}</RouterLink></h3>
-          <p>{{ project.synopsis }}</p>
-        </li>
-      </ul>
-      <RouterLink :to="{ name: 'portfolio' }">See the full portfolio <span aria-hidden="true">&rarr;</span></RouterLink>
     </div>
   </section>
 
