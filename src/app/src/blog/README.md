@@ -49,7 +49,10 @@ so nothing on the site depends on Airtable.)
    terminal panels with a Copy button. Raw HTML is escaped, not rendered.
    A line containing only `[demo: Title](https://adamstirtan.github.io/...)`
    embeds that GitHub Pages demo in an iframe with an open-full-demo
-   link. In-article images use normal Markdown image syntax with
+   link. A line containing only `[video: Caption](/blog/<file>.mp4)`
+   embeds a muted, looping, autoplaying video with controls; commit the
+   MP4 under `public/blog/` along with a poster frame named
+   `<file>-poster.jpg` beside it. In-article images use normal Markdown image syntax with
    descriptive alt text; commit image files under `public/blog/` and
    reference them as `/blog/<file>`. Use tables for sourced figures
    before making chart images.

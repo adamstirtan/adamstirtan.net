@@ -42,21 +42,33 @@ md.renderer.rules.link_open = (tokens, idx, options, env, self) => {
 export function renderMarkdown(body: string | string[]): string {
   const markdown = Array.isArray(body) ? body.join('\n\n') : body
   const embeds: string[] = []
-  const withTokens = markdown.replace(
+  const withDemoTokens = markdown.replace(
     /^\[demo(?::\s*([^\]]+))?\]\((https:\/\/adamstirtan\.github\.io\/[^\s)]+)\)[ \t]*$/gim,
     (_match, label: string | undefined, url: string) => {
       const title = label?.trim() || 'Live demo'
-      const token = `@@DEMO_EMBED_${embeds.length}@@`
+      const token = `@@BLOG_EMBED_${embeds.length}@@`
       embeds.push(
         `<figure class="demo-embed"><iframe src="${escapeHtml(url)}" title="${escapeHtml(title)}" loading="lazy" sandbox="allow-scripts allow-same-origin allow-pointer-lock" allowfullscreen></iframe><figcaption><span>${escapeHtml(title)}</span><a href="${escapeHtml(url)}" target="_blank" rel="noopener">Open full demo</a></figcaption></figure>`,
       )
       return `\n\n${token}\n\n`
     },
   )
+  const withTokens = withDemoTokens.replace(
+    /^\[video(?::\s*([^\]]+))?\]\((\/blog\/[A-Za-z0-9._-]+\.mp4)\)[ \t]*$/gim,
+    (_match, label: string | undefined, url: string) => {
+      const caption = label?.trim() || 'Video'
+      const poster = url.replace(/\.mp4$/i, '-poster.jpg')
+      const token = `@@BLOG_EMBED_${embeds.length}@@`
+      embeds.push(
+        `<figure class="video-embed"><video src="${escapeHtml(url)}" poster="${escapeHtml(poster)}" aria-label="${escapeHtml(caption)}" autoplay muted loop playsinline controls preload="metadata"></video><figcaption>${escapeHtml(caption)}</figcaption></figure>`,
+      )
+      return `\n\n${token}\n\n`
+    },
+  )
   let html = md.render(withTokens)
   embeds.forEach((embed, i) => {
-    html = html.replace(`<p>@@DEMO_EMBED_${i}@@</p>`, embed)
-    html = html.replaceAll(`@@DEMO_EMBED_${i}@@`, embed)
+    html = html.replace(`<p>@@BLOG_EMBED_${i}@@</p>`, embed)
+    html = html.replaceAll(`@@BLOG_EMBED_${i}@@`, embed)
   })
   return html
 }

@@ -688,6 +688,23 @@ a.page-btn.active:hover { color: #fff; }
   color: var(--muted);
 }
 .demo-embed figcaption a { font-weight: 700; white-space: nowrap; }
+.video-embed { margin: 1.6em auto; max-width: 420px; }
+.video-embed video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #26365e;
+  border-radius: 14px;
+  background: #0d1526;
+  box-shadow: 0 16px 36px rgba(13, 21, 38, 0.16);
+}
+.video-embed figcaption {
+  margin-top: 8px;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--muted);
+  text-align: center;
+}
 .code-terminal {
   margin: 1.5em 0;
   border-radius: 14px;
