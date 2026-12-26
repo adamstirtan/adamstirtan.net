@@ -1,8 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute, useRouter } from 'vue-router'
-import { ARCHIVE_PAGE_SIZE, archivePageCount, archivePath, parseArchivePage } from '../blog/archive'
-import { blogTopics, getBlogTopic } from '../blog/discovery'
+import { ARCHIVE_PAGE_SIZE, archivePageCount as pageCount, archivePath, parseLegacyPage } from '../blog/archive'
 import { formatDate, postPath, posts } from '../blog/posts'
 
 // Sticky site header is 64px; leave a little breathing room above the list.
@@ -11,32 +10,18 @@ const SCROLL_OFFSET = 84
 const route = useRoute()
 const router = useRouter()
 
-// The initial archive HTML is unfiltered; activate URL filters after hydration.
-const mounted = ref(false)
-const topic = computed(() => mounted.value ? getBlogTopic(route.query.topic) : undefined)
-const featured = computed(() => topic.value ? undefined : posts[0])
-const rest = computed(() => {
-  const selected = topic.value
-  return selected ? posts.filter(post => selected.slugs.includes(post.slug)) : posts.slice(1)
-})
-const pageCount = computed(() => topic.value
-  ? Math.max(1, Math.ceil(rest.value.length / ARCHIVE_PAGE_SIZE))
-  : archivePageCount)
-const page = computed(() => topic.value
-  ? parseArchivePage(route.query.page, pageCount.value)
-  : route.meta.archivePage ?? 1)
+// posts is newest first: the first article is featured on page 1 only, the
+// rest fill a paginated 2-column grid, also newest first. Pages 2+ show
+// only their own grid, so a page change never repeats page 1 content.
+const featured = computed(() => posts[0])
+const rest = computed(() => posts.slice(1))
+const page = computed(() => route.meta.archivePage ?? 1)
 const pagePosts = computed(() =>
   rest.value.slice((page.value - 1) * ARCHIVE_PAGE_SIZE, page.value * ARCHIVE_PAGE_SIZE),
 )
 
 const listEl = ref<HTMLElement | null>(null)
 const headingEl = ref<HTMLElement | null>(null)
-
-function pageLocation(n: number) {
-  return topic.value
-    ? { name: 'blog', query: { topic: topic.value.id, page: n > 1 ? String(n) : undefined } }
-    : archivePath(n)
-}
 
 async function scrollToListTop(): Promise<void> {
   await nextTick()
@@ -53,29 +38,23 @@ async function scrollToListTop(): Promise<void> {
 // Scroll after the new page has rendered (flush: 'post'), including when
 // the change comes from browser back/forward. The router's scrollBehavior
 // leaves same-route blog page changes to this component.
-watch([page, topic], ([newPage, newTopic], [oldPage, oldTopic]) => {
-  if (newTopic === oldTopic && newPage !== oldPage) void scrollToListTop()
-}, { flush: 'post' })
+watch(
+  page,
+  (newPage, oldPage) => {
+    if (oldPage !== undefined && newPage !== oldPage) void scrollToListTop()
+  },
+  { flush: 'post' },
+)
 
-// Query links normalize only after hydrating the unfiltered static HTML.
-function normalizeQuery(): void {
-  if (!mounted.value || !route.meta.archivePage) return
-  const { page: rawPage, topic: rawTopic, ...query } = route.query
-  if (rawPage === undefined && rawTopic === undefined) return
-
-  const topicId = topic.value?.id
-  const path = topicId ? archivePath(1) : route.name === 'blog'
-    ? archivePath(parseArchivePage(rawPage))
-    : archivePath(route.meta.archivePage)
-  const pageQuery = topicId && page.value > 1 ? String(page.value) : undefined
-  if (route.path === path && rawPage === pageQuery && rawTopic === topicId) return
-  void router.replace({ path, query: { ...query, topic: topicId, page: pageQuery }, hash: route.hash })
+// Old query links must hydrate the first archive page before moving to the
+// requested page: the static host serves the same HTML for every query.
+function normalizeLegacyQuery(): void {
+  if (route.name !== 'blog' || route.query.page === undefined) return
+  const { page: legacyPage, ...query } = route.query
+  void router.replace({ path: archivePath(parseLegacyPage(legacyPage)), query, hash: route.hash })
 }
-onMounted(() => {
-  mounted.value = true
-  normalizeQuery()
-})
-watch(() => route.fullPath, normalizeQuery)
+onMounted(normalizeLegacyQuery)
+watch(() => route.fullPath, normalizeLegacyQuery)
 
 function onPageLink(
   n: number,
@@ -104,18 +83,6 @@ function onPageLink(
 
   <section ref="listEl" class="section section-tint" aria-label="Blog articles">
     <div class="wrap">
-      <nav class="blog-topics" aria-label="Browse by topic">
-        <RouterLink custom :to="{ name: 'blog' }" v-slot="{ href, navigate }">
-          <a :href="href" :aria-current="!topic ? 'true' : undefined" @click="navigate">All topics</a>
-        </RouterLink>
-        <RouterLink
-          v-for="item in blogTopics" :key="item.id" custom
-          :to="{ name: 'blog', query: { topic: item.id } }" v-slot="{ href, navigate }"
-        >
-          <a :href="href" :aria-current="topic?.id === item.id ? 'true' : undefined" @click="navigate">{{ item.label }}</a>
-        </RouterLink>
-      </nav>
-
       <article v-if="featured && page === 1" class="card blog-card blog-featured" :class="{ 'has-image': featured.image }">
         <div>
           <p class="eyebrow">Latest article</p>
@@ -135,13 +102,13 @@ function onPageLink(
       </article>
 
       <h2
-        v-if="rest.length > 0 || topic"
+        v-if="rest.length > 0"
         ref="headingEl"
         class="blog-list-heading"
         tabindex="-1"
         aria-live="polite"
       >
-        {{ page === 1 ? (topic?.label ?? 'More articles') : `${topic?.label ?? 'Articles'}: page ${page} of ${pageCount}` }}
+        {{ page === 1 ? 'More articles' : `Articles: page ${page} of ${pageCount}` }}
       </h2>
 
       <div v-if="rest.length > 0" id="more-articles" class="blog-grid">
@@ -149,10 +116,8 @@ function onPageLink(
           <img
             v-if="post.image"
             :src="post.image"
-            alt=""
+            :alt="`Illustrative image for: ${post.title}`"
             class="blog-card-image"
-            loading="lazy"
-            decoding="async"
           />
           <p class="blog-date">{{ formatDate(post.date) }}</p>
           <h2>
@@ -162,9 +127,8 @@ function onPageLink(
           <RouterLink :to="postPath(post.slug)" class="blog-read">Read the article &rarr;</RouterLink>
         </article>
       </div>
-      <p v-else-if="topic">No published articles in this topic yet.</p>
 
-      <nav v-if="pageCount > 1" class="pagination" aria-label="Blog pages">
+      <nav v-if="rest.length > 0" class="pagination" aria-label="Blog pages">
         <span v-if="page === 1" class="page-btn disabled" aria-disabled="true">
           &larr; Prev
         </span>
@@ -173,7 +137,7 @@ function onPageLink(
         <RouterLink
           v-else
           custom
-          :to="pageLocation(page - 1)"
+          :to="archivePath(page - 1)"
           v-slot="{ href, navigate }"
         >
           <a class="page-btn" :href="href" aria-label="Previous page" @click="navigate">
@@ -184,7 +148,7 @@ function onPageLink(
           v-for="n in pageCount"
           :key="n"
           custom
-          :to="pageLocation(n)"
+          :to="archivePath(n)"
           v-slot="{ href, navigate }"
         >
           <a
@@ -204,7 +168,7 @@ function onPageLink(
         <RouterLink
           v-else
           custom
-          :to="pageLocation(page + 1)"
+          :to="archivePath(page + 1)"
           v-slot="{ href, navigate }"
         >
           <a class="page-btn" :href="href" aria-label="Next page" @click="navigate">
@@ -215,10 +179,3 @@ function onPageLink(
     </div>
   </section>
 </template>
-
-<style scoped>
-.blog-topics { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-bottom: 24px; border-bottom: 1px solid var(--line-strong); }
-.blog-topics a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border-bottom: 2px solid transparent; font-weight: 600; }
-.blog-topics a[aria-current] { color: var(--text); border-color: var(--indigo); }
-.blog-topics + .blog-list-heading { margin-top: 0; }
-</style>

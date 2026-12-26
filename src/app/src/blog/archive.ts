@@ -7,8 +7,8 @@ export function archivePath(page: number): string {
   return page <= 1 ? '/blog' : `/blog/page/${page}`
 }
 
-export function parseArchivePage(raw: unknown, maxPage = archivePageCount): number {
+export function parseLegacyPage(raw: unknown): number {
   const n = Number(Array.isArray(raw) ? raw[0] : raw)
   if (!Number.isFinite(n)) return 1
-  return Math.min(Math.max(1, Math.trunc(n)), maxPage)
+  return Math.min(Math.max(1, Math.trunc(n)), archivePageCount)
 }

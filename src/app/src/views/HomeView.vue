@@ -25,7 +25,7 @@ const latestPosts = posts.slice(0, 3)
 <template>
   <HeroSection />
 
-  <section class="section latest-writing" aria-labelledby="writing-title">
+  <section class="section" aria-labelledby="writing-title">
     <div class="wrap home-split">
       <div>
         <h2 id="writing-title">Latest writing</h2>
@@ -105,7 +105,6 @@ const latestPosts = posts.slice(0, 3)
 .build-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 26px 0; }
 .build-list img { display: block; width: 64px; height: 64px; margin-bottom: 12px; border-radius: 12px; }
 @media (max-width: 600px) {
-  .latest-writing { padding-top: 36px; }
   .interests, .build-list { grid-template-columns: minmax(0, 1fr); }
 }
 </style>

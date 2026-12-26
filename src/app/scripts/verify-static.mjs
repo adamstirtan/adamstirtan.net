@@ -15,9 +15,6 @@ const paths = new Set(urls.map(({ pathname }) => pathname))
 
 assert.equal(paths.size, urls.length, 'Sitemap has duplicate paths')
 for (const path of ['/', '/portfolio', '/contact', '/blog']) assert(paths.has(path), path)
-for (const path of ['/portfolio/nes-championship', '/portfolio/genetic-creatures-3d']) {
-  assert(paths.has(path), `Case study missing from sitemap: ${path}`)
-}
 
 for (const { origin, pathname, search, hash, href } of urls) {
   assert.equal(origin, site)
@@ -42,7 +39,7 @@ for (const { origin, pathname, search, hash, href } of urls) {
   } else if (pathname.startsWith('/blog/')) {
     articlePaths.add(pathname)
     assert(html.includes('<meta data-seo property="og:type" content="article">'), pathname)
-    assert.match(html, /<div class="blog-body"[^>]*><(?:p|h[2-6]|ul|ol|table|div|blockquote|figure)[\s>]/)
+    assert.match(html, /<div class="blog-body"><(?:p|h[2-6]|ul|ol|table|div|blockquote|figure)[\s>]/)
     const data = JSON.parse(html.match(/<script data-seo type="application\/ld\+json">(.+?)<\/script>/)?.[1])
     assert.equal(data['@type'], 'BlogPosting')
     assert.equal(data.mainEntityOfPage, href)
