@@ -13,6 +13,14 @@ const articleLinks = new Set()
 const articlePaths = new Set()
 const paths = new Set(urls.map(({ pathname }) => pathname))
 
+assert.equal(config.trailingSlash, 'never')
+const azureRoutes = new Set()
+for (const { route } of config.routes) {
+  const normalized = route.replace(/\/+$/, '') || '/'
+  assert(!azureRoutes.has(normalized), `Duplicate Azure route after trailing slash normalization: ${route}`)
+  azureRoutes.add(normalized)
+}
+
 assert.equal(paths.size, urls.length, 'Sitemap has duplicate paths')
 for (const path of ['/', '/portfolio', '/contact', '/blog']) assert(paths.has(path), path)
 

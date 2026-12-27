@@ -38,15 +38,15 @@ await writeFile(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /a
 const configPath = join(dist, 'staticwebapp.config.json')
 const config = JSON.parse(await readFile(configPath, 'utf8'))
 config.routes = [
-  ...legacyRedirects.flatMap(({ path, destination }) => [path, `${path}/`].map((path) => ({
+  // Let Azure's trailingSlash setting handle slash variants.
+  ...legacyRedirects.map(({ path, destination }) => ({
     route: path, redirect: destination, statusCode: 301,
-  }))),
+  })),
   // Keep page files separate from public URLs so a missing route never
   // resolves to an intermediate directory in the rendered output.
-  ...[...paths].filter((path) => path !== '/').flatMap((path) => [
-    { route: path, rewrite: htmlPath(path) },
-    { route: `${path}/`, redirect: path, statusCode: 301 },
-  ]),
+  ...[...paths].filter((path) => path !== '/').map((path) => ({
+    route: path, rewrite: htmlPath(path),
+  })),
   ...(config.routes ?? []),
 ]
 const configJson = `${JSON.stringify(config)}\n`

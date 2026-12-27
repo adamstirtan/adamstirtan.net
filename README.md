@@ -49,7 +49,8 @@ To add an indexable page, register a top-level static Vue route with
 `meta: { seo: { title: 'Full page title', description: 'Unique description' } }`
 (optionally `image`, an absolute URL or a root-relative asset path). No
 separate sitemap or Azure entry is needed. Legacy redirects live in
-`src/app/src/router/index.ts`.
+`src/app/src/router/index.ts`. Azure handles trailing slashes through
+`trailingSlash: "never"`; don't add both `/path` and `/path/` route rules.
 
 Check production routing locally with
 `npx @azure/static-web-apps-cli start src/app/dist --swa-config-location src/app/dist`
