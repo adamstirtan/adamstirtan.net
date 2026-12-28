@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from 'vue'
 
-const topics = [
-  'Speaking or workshops',
-  'Mentoring',
-  'Something I wrote',
-  'Something I made',
-  'Something else',
+const stamps = [
+  { emoji: '👋', label: 'wave' },
+  { emoji: '💡', label: 'light bulb' },
+  { emoji: '🐛', label: 'bug' },
+  { emoji: '🎮', label: 'game controller' },
+  { emoji: '☕', label: 'coffee' },
+  { emoji: '🚀', label: 'rocket' },
+  { emoji: '❤️', label: 'heart' },
+  { emoji: '🤔', label: 'thinking face' },
 ]
 
 const sendFailure = 'The message could not be sent. Please try again.'
@@ -15,17 +18,21 @@ const messageLimit = 5000
 const form = reactive({
   name: '',
   email: '',
-  topic: '',
   message: '',
   website: '',
 })
 
+const stamp = ref('')
 const sending = ref(false)
 const sent = ref(false)
 const error = ref('')
 
-const topicPrefix = computed(() => form.topic ? `Topic: ${form.topic}\n\n` : '')
-const messageMaxLength = computed(() => messageLimit - topicPrefix.value.length)
+const stampPrefix = computed(() => stamp.value ? `Stamp: ${stamp.value}\n\n` : '')
+const messageMaxLength = computed(() => messageLimit - stampPrefix.value.length)
+
+function toggleStamp(emoji: string): void {
+  stamp.value = stamp.value === emoji ? '' : emoji
+}
 
 async function submit(): Promise<void> {
   if (sending.value) return
@@ -49,7 +56,7 @@ async function submit(): Promise<void> {
       body: JSON.stringify({
         name: form.name,
         email: form.email,
-        message: topicPrefix.value + message,
+        message: stampPrefix.value + message,
         website: form.website,
       }),
     })
@@ -95,15 +102,25 @@ async function submit(): Promise<void> {
         </div>
       </div>
       <div class="field">
-        <label for="topic">Topic <span class="optional">(optional)</span></label>
-        <select id="topic" v-model="form.topic">
-          <option value="">Choose a topic</option>
-          <option v-for="topic in topics" :key="topic">{{ topic }}</option>
-        </select>
-      </div>
-      <div class="field">
         <label for="message">Message</label>
         <textarea id="message" v-model="form.message" :maxlength="messageMaxLength" rows="5" required></textarea>
+      </div>
+      <div class="field stamp-field">
+        <span class="stamp-label" id="stamp-label">Stamp it <span class="optional">(optional)</span></span>
+        <div class="stamp-row" role="group" aria-labelledby="stamp-label">
+          <button
+            v-for="option in stamps"
+            :key="option.emoji"
+            type="button"
+            class="stamp-btn"
+            :class="{ 'stamp-selected': stamp === option.emoji }"
+            :aria-pressed="stamp === option.emoji"
+            :aria-label="`Stamp with ${option.label}`"
+            @click="toggleStamp(option.emoji)"
+          >
+            <span aria-hidden="true">{{ option.emoji }}</span>
+          </button>
+        </div>
       </div>
       <button class="btn btn-primary" type="submit" :disabled="sending">
         {{ sending ? 'Sending…' : 'Send message' }}

@@ -443,7 +443,6 @@ section[id] { scroll-margin-top: 84px; }
 .field label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
 .field .optional { color: var(--muted); font-weight: 400; }
 .field input,
-.field select,
 .field textarea {
   width: 100%;
   background: #ffffff;
@@ -455,13 +454,39 @@ section[id] { scroll-margin-top: 84px; }
   padding: 11px 14px;
 }
 .field input:focus,
-.field select:focus,
 .field textarea:focus {
   outline: none;
   border-color: var(--indigo);
   box-shadow: 0 0 0 3px rgba(63, 81, 181, 0.25);
 }
 .field textarea { resize: vertical; min-height: 120px; }
+.stamp-label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 6px; }
+.stamp-label .optional { color: var(--muted); font-weight: 400; }
+.stamp-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.stamp-btn {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: #ffffff;
+  border: 1px solid var(--line-strong);
+  border-radius: 12px;
+  font-size: 1.45rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.12s ease, border-color 0.12s ease, background 0.12s ease;
+}
+.stamp-btn:hover { border-color: var(--lavender); transform: translateY(-2px) rotate(-3deg); }
+.stamp-btn.stamp-selected {
+  background: var(--indigo-soft);
+  border: 2px dashed var(--indigo);
+  transform: rotate(-6deg) scale(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .stamp-btn { transition: none; }
+  .stamp-btn:hover { transform: none; }
+  .stamp-btn.stamp-selected { transform: none; }
+}
 .honeypot { display: none; }
 .contact-fields { display: grid; gap: 0 16px; }
 @media (min-width: 900px) {
