@@ -3,6 +3,7 @@ import { RouterLink } from 'vue-router'
 import { formatDate, postPath, posts } from '../blog/posts'
 import HeroSection from '../components/HeroSection.vue'
 import AboutSection from '../components/AboutSection.vue'
+import ClayInterests from '../components/ClayInterests.vue'
 import ContactSection from '../components/ContactSection.vue'
 import { featuredProjects } from './portfolioProjects'
 
@@ -59,7 +60,10 @@ const latestPosts = posts.slice(0, 3)
 
   <section class="section" aria-labelledby="interests-title">
     <div class="wrap home-split">
-      <h2 id="interests-title">What I&rsquo;m into</h2>
+      <div>
+        <h2 id="interests-title">What I&rsquo;m into</h2>
+        <ClayInterests />
+      </div>
       <dl class="interests">
         <div v-for="interest in interests" :key="interest.name">
           <dt>{{ interest.name }}</dt>
