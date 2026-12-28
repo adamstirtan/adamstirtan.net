@@ -83,7 +83,7 @@ onBeforeUnmount(() => {
     <div
       class="clay-stage"
       role="img"
-      aria-label="A clay diorama of a desk with an ultrawide monitor, a six-key control deck and a home-lab rack, with a small round clay figure beside it under a crescent moon."
+      aria-label="A clay diorama of a desk with an ultrawide monitor showing animated code, a keyboard, a mouse and a steaming mug, beside a home-lab rack."
     >
       <canvas v-if="!failed" ref="canvas" aria-hidden="true"></canvas>
       <button
@@ -96,10 +96,6 @@ onBeforeUnmount(() => {
         {{ playing ? '❚❚' : '▶' }}
       </button>
     </div>
-    <p class="clay-credit">
-      Clay, sculpted in your browser with
-      <a href="https://github.com/fournarin/claymation">claymation</a>.
-    </p>
   </div>
 </template>
 
@@ -130,7 +126,6 @@ onBeforeUnmount(() => {
   box-shadow: 0 3px 10px rgba(26, 34, 51, 0.12);
 }
 .clay-toggle:hover { background: #fff; }
-.clay-credit { margin: 6px 0 0; color: var(--muted); font-size: 0.85rem; }
 @media (max-width: 700px) {
   .clay-stage { height: 270px; }
 }
